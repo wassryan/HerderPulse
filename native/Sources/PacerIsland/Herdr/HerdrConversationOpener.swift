@@ -15,6 +15,12 @@ enum HerdrConversationOpener {
         }
     }
 
+    @MainActor static func openLocalTerminal(_ agent: HerdrAgent, provider: AgentProvider) async -> ActivityOpenOutcome {
+        await focusAndActivate(provider: provider) {
+            try HerdrAppClient.focusLocalTerminal(agent, socketPath: HerdrAppClient.socketPath())
+        }
+    }
+
     @MainActor private static func focusAndActivate(provider: AgentProvider, _ focus: @escaping @Sendable () throws -> Void) async -> ActivityOpenOutcome {
         guard let application = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "dev.herdr.app") else {
             return .failed(L10n.text("activity.host_app_missing", "Herdr"))

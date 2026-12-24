@@ -24,6 +24,19 @@ public struct MacHostApplication: Equatable, Sendable {
         resolve(sessions: sessions, provider: .claude, home: claudeHome)
     }
 
+    /// 查找在非 Herdr 终端或编辑器中运行指定 Antigravity CLI 会话的宿主应用。
+    public static func antigravityCLIHost(session: String, home: URL) -> MacHostApplication? {
+        let sessionFiles = HerdrLocalAntigravityRoute.existingSessionFiles(session: session, home: home)
+        guard !sessionFiles.isEmpty else { return nil }
+        let names = HerdrLocalAntigravityRoute.sessionFileNames(for: session)
+        guard let pid = HerdrLocalAntigravityRoute.holderPID(sessionFiles: sessionFiles,
+            processes: CodexRolloutOwners.userProcesses(),
+            files: { CodexRolloutOwners.openFiles($0) { names.contains($0) } }),
+              let app = application(above: pid),
+              app.bundleIdentifier != "com.google.antigravity" else { return nil }
+        return app
+    }
+
     public static func application(above pid: pid_t) -> MacHostApplication? {
         guard let owner = ProcessOwnership.owner(of: pid, isApplication: {
                   NSRunningApplication(processIdentifier: $0)?.activationPolicy == .regular }),
