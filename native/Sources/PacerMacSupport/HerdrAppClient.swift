@@ -65,7 +65,7 @@ public enum HerdrAppError: Error, Sendable, Equatable {
 }
 
 public enum HerdrSnapshot {
-    public static func decode(_ data: Data) throws -> [HerdrAgent] {
+    public static func decode(_ data: Data, includeIdle: Bool = false) throws -> [HerdrAgent] {
         let snapshot: Snapshot
         do {
             snapshot = try JSONDecoder().decode(Snapshot.self, from: data)
@@ -75,13 +75,20 @@ public enum HerdrSnapshot {
         return snapshot.spaces.flatMap { space in
             space.tabs.flatMap { tab in
                 tab.terminals.compactMap { terminal -> HerdrAgent? in
-                    guard let status = terminal.status else { return nil }
+                    let statusValue: HerdrAgent.Status
+                    if let status = terminal.status {
+                        statusValue = HerdrAgent.Status(rawValue: status) ?? .unknown
+                    } else if includeIdle {
+                        statusValue = .unknown
+                    } else {
+                        return nil
+                    }
                     let components = [space.id, tab.id, terminal.pane, terminal.terminal]
                     let id = components.map { "\($0.utf8.count):\($0)" }.joined()
                     return HerdrAgent(id: id, terminal: terminal.terminal, app: terminal.app,
                                       name: terminal.name, machine: space.machine,
                                       space: space.name, tab: tab.name,
-                                      status: HerdrAgent.Status(rawValue: status) ?? .unknown, title: terminal.title)
+                                      status: statusValue, title: terminal.title)
                 }
             }
         }
@@ -205,6 +212,30 @@ public enum HerdrAppClient {
             processes: CodexRolloutOwners.userProcesses())
     }
 
+    /// 点击本地 Antigravity CLI 卡片时定位会话所属的现有 Herdr 终端。
+    public static func localAntigravityAgent(session: String, home: URL,
+                                             socketPath: String = HerdrAppClient.socketPath(),
+                                             coreSocketPath: String = HerdrAppClient.coreSocketPath()) throws -> HerdrAgent? {
+        guard !Thread.isMainThread else { throw HerdrAppError.mainThreadIO }
+        let sessionFiles = HerdrLocalAntigravityRoute.existingSessionFiles(session: session, home: home)
+        guard !sessionFiles.isEmpty, FileManager.default.fileExists(atPath: socketPath) else { return nil }
+        let agents = try HerdrSnapshot.decode(readResponse(socketPath: socketPath, request: "{\"ls\":true}\n"), includeIdle: true)
+        guard agents.contains(where: { $0.machine?.isEmpty != false && ($0.app == nil || $0.app == "antigravity") }) else { return nil }
+        let data = try readResponse(socketPath: coreSocketPath,
+            request: "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"terminal.list\",\"params\":{}}\n")
+        guard let response = try? JSONDecoder().decode(CoreResponse.self, from: data), response.id == 1 else {
+            throw HerdrAppError.invalidResponse
+        }
+        let pids = Dictionary(response.result.terminals.compactMap { terminal -> (String, pid_t)? in
+            guard let pid = terminal.pid else { return nil }
+            return (terminal.address, pid)
+        }, uniquingKeysWith: { _, latest in latest })
+        let names = HerdrLocalAntigravityRoute.sessionFileNames(for: session)
+        return try HerdrLocalAntigravityRoute.agent(sessionFiles: sessionFiles, agents: agents, terminalPIDs: pids,
+            processes: CodexRolloutOwners.userProcesses(),
+            files: { CodexRolloutOwners.openFiles($0) { names.contains($0) } })
+    }
+
     /// 只切换服务类型仍匹配的远端终端；确认 Herdr 的实际焦点后才算跳转成功。
     public static func focus(terminal: String, provider: AgentProvider = .codex, socketPath: String) throws {
         try focusTerminal(terminal, socketPath: socketPath) { $0.machine?.isEmpty == false && $0.provider == provider }
@@ -215,12 +246,19 @@ public enum HerdrAppClient {
         try focusTerminal(agent.terminal, socketPath: socketPath) { $0.id == agent.id && $0.app == agent.app }
     }
 
-    private static func focusTerminal(_ terminal: String, socketPath: String, matches: (HerdrAgent) -> Bool) throws {
+    /// 定位并聚焦通过进程树验证的本地 Herdr 终端（兼容无 status 的普通终端或空闲终端）。
+    public static func focusLocalTerminal(_ agent: HerdrAgent, socketPath: String) throws {
+        try focusTerminal(agent.terminal, socketPath: socketPath, includeIdle: true) {
+            $0.id == agent.id && $0.machine?.isEmpty != false && ($0.app == nil || $0.app == agent.app)
+        }
+    }
+
+    private static func focusTerminal(_ terminal: String, socketPath: String, includeIdle: Bool = false, matches: (HerdrAgent) -> Bool) throws {
         guard !Thread.isMainThread else { throw HerdrAppError.mainThreadIO }
         guard !terminal.isEmpty, terminal.utf8.count <= 512,
               !terminal.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) else { throw HerdrAppError.focusFailed }
         try Task.checkCancellation()
-        let agents = try HerdrSnapshot.decode(readResponse(socketPath: socketPath, request: "{\"ls\":true}\n"))
+        let agents = try HerdrSnapshot.decode(readResponse(socketPath: socketPath, request: "{\"ls\":true}\n"), includeIdle: includeIdle)
         guard agents.contains(where: { $0.terminal == terminal && matches($0) }) else {
             throw HerdrAppError.focusFailed
         }

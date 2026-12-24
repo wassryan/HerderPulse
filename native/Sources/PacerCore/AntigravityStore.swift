@@ -26,7 +26,7 @@ struct AntigravityStore {
         let background: Bool
         let inputTime: Date?
         let inputIndex: Int
-        var runState: RunState? { RunState(status, prefix: "CASCADE_RUN_STATUS_") }
+        var runState: RunState? { status.isEmpty ? .idle : RunState(status, prefix: "CASCADE_RUN_STATUS_") }
         var running: Bool { runState == .running }
     }
 
@@ -79,7 +79,7 @@ struct AntigravityStore {
             return try query(db, """
                 SELECT conversation_id, substr(title,1,240), step_count, last_modified_time, status,
                        parent_conversation_id, nesting_depth, last_user_input_time, \(optional.joined(separator: ", "))
-                FROM conversation_summaries ORDER BY status != 'CASCADE_RUN_STATUS_IDLE' DESC, last_modified_time DESC, conversation_id LIMIT 512
+                FROM conversation_summaries ORDER BY (status != '' AND status != 'CASCADE_RUN_STATUS_IDLE') DESC, last_modified_time DESC, conversation_id LIMIT 512
                 """) { s in
                 let count = Int(sqlite3_column_int64(s, 2))
                 guard let id = Self.uuid(text(s, 0)),
