@@ -38,7 +38,7 @@ extension ProviderInstallationDetection {
         func localData(_ definition: LocalHarnessDefinition) -> Bool {
             let chosen = [harnessHomes[definition.descriptor.id.rawValue], environment[definition.homeEnvironmentKey]]
                 .compactMap { $0.map { ($0 as NSString).expandingTildeInPath } }.filter { $0.hasPrefix("/") }
-            return ([definition.defaultHome(userHome: userHome)] + chosen.map { URL(fileURLWithPath: $0, isDirectory: true) })
+            return (definition.defaultHomes(userHome: userHome) + chosen.map { URL(fileURLWithPath: $0, isDirectory: true) })
                 .contains(where: definition.hasLocalData)
         }
         // Without a known bundle ID, an app of that name that declares the
@@ -59,7 +59,7 @@ extension ProviderInstallationDetection {
                 definition.macApplicationNames.contains {
                     appInstalled(definition.descriptor.id, bundleID: identifier, name: $0)
                 }
-            } || namedApp(definition) || localData(definition)
+            } || namedApp(definition) || definition.cliExecutables.contains(where: cliInstalled) || localData(definition)
         }.map(\.descriptor.id)
         return Self(codexInstalled: codex, claudeInstalled: claude, deepseekInstalled: deepseek, additional: Set(additional))
     }
