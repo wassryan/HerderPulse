@@ -7,6 +7,7 @@ import PacerMacSupport
 enum ConversationRouter {
     enum Destination {
         case herdr(HerdrActivityState.Route)
+        case antigravity
         case harnessApplication
         case harnessConversation
         case claude
@@ -20,6 +21,10 @@ enum ConversationRouter {
             return model.herdrRoute(for: target).map(Destination.herdr)
         }
         guard !target.isIgnoredCodexSession else { return nil }
+        if target.provider == .antigravity {
+            return (model.desktopApplications[.antigravity] != nil ||
+                    target.threadID.flatMap(UUID.init(uuidString:)) != nil) ? .antigravity : nil
+        }
         if target.provider.opensApplicationForTasks {
             return model.desktopApplications[target.provider] == nil ? nil : .harnessApplication
         }
@@ -48,6 +53,13 @@ enum ConversationRouter {
         case .herdr(let route):
             model.close()
             return await HerdrConversationOpener.open(terminal: route.terminal, provider: target.provider)
+        case .antigravity:
+            let home = model.localHarnessHome(.antigravity) ??
+                FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".gemini/antigravity", isDirectory: true)
+            let outcome = await AntigravityConversationOpener.open(target, home: home)
+            if case .failed = outcome { return outcome }
+            model.close()
+            return outcome
         case .harnessApplication:
             guard await MacLocalHarnessApplication.openApplication(provider: target.provider) else { return failure }
             model.close()
