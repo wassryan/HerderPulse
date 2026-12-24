@@ -1714,4 +1714,35 @@ extension AntigravityTests {
         XCTAssertEqual(quotaSwitches, 2)
         await monitor.stop()
     }
+
+    func testEmptySummaryStatusProjectsSettledConversationAsCompleted() async throws {
+        let f = try Fixture(), m = try f.monitor(), updates = Updates()
+        try f.write([Step("USER_INPUT", "DONE", -20), Step("PLANNER_RESPONSE", "DONE", -18)], state: "IDLE", at: -14, id: childID)
+        try f.sql("UPDATE conversation_summaries SET status='' WHERE conversation_id='\(childID)'")
+        try f.write([input, Step("PLANNER_RESPONSE", "GENERATING", 2)], state: "RUNNING", at: 3, id: rootID)
+        let summaries = try f.store.summaries()
+        XCTAssertEqual(summaries.first?.id, rootID, "Running rows must sort ahead of empty-status historical rows")
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        let snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == childID }?.phase, .completed)
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == rootID }?.phase, .running)
+        await m.stop()
+    }
+
+    func testAheadOfWALRPCStepsKeepRunningTurnVisibleWithoutUnknown() async throws {
+        let f = try Fixture(), m = try f.monitor(), updates = Updates()
+        try f.write([input, planner], state: "RUNNING", at: 4)
+        f.host.install("RUNNING", steps: [input, planner, Step("RUN_COMMAND", "RUNNING", 5)], id: rootID, parent: nil)
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        var snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first?.phase, .running)
+        XCTAssertEqual(snapshot.activities.first?.stage, .tool)
+
+        f.host.install("RUNNING", steps: [input, planner, Step("RUN_COMMAND", "WAITING", 5, "permission")], id: rootID, parent: nil)
+        await m.refresh()
+        snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first?.phase, .waitingForInput)
+        XCTAssertEqual(snapshot.requests.first?.kind, .approval)
+        await m.stop()
+    }
 }

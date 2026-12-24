@@ -206,7 +206,7 @@ package actor AntigravityLocalClient {
         case .steps(let id, let offset):
             guard (0...Int(Int32.max)).contains(offset) else { throw Failure.unsupported }
             service = "exa.language_server_pb.LanguageServerService"; name = "GetCascadeTrajectorySteps"
-            body = ["cascadeId": id.uuidString.lowercased(), "stepOffset": offset]; cap = 2 * 1024 * 1024
+            body = ["cascadeId": id.uuidString.lowercased(), "stepOffset": offset]; cap = 8 * 1024 * 1024
         case .metadata(let id):
             service = "exa.language_server_pb.LanguageServerService"; name = "GetConversationMetadata"
             body = ["conversationId": id.uuidString.lowercased()]; cap = 256 * 1024

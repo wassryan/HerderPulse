@@ -75,7 +75,7 @@ struct AntigravityProjection {
 
     static func typedSteps(_ data: Data, offset: Int, anchor: Int?, cascade: String, trajectory: String) throws -> [TypedStep] {
         guard let list = try JSONFieldView.document(data).fields(["steps"])["steps"] else { throw JSONFieldView.Failure.malformed }
-        return try list.elements(maximumCount: 128).enumerated().map { position, element in
+        return try list.elements(maximumCount: 256).enumerated().map { position, element in
             let index = offset + position
             let fields = try element.fields(["type", "status", "metadata", "requestedInteraction", "generic", "mcpTool"])
             guard let meta = try fields["metadata"]?.fields(["sourceTrajectoryStepInfo", "executionId", "createdAt", "viewableAt",
@@ -313,15 +313,20 @@ struct AntigravityProjection {
             typed[step.index]?.status ?? Status(database: step.status)
         }
         // An API transition can arrive before its integer reaches SQLite (and vice versa).
-        // Keep unresolved DB steps older than the bounded API tail, too.
+        // Keep unresolved DB steps older than the bounded API tail, and live RPC steps ahead of WAL.
         let offset = trajectory.tail[0].index
-        let open = trajectory.unresolved.filter { $0.index < offset } + trajectory.tail.filter { status($0)?.settled != true }
+        let extraLive = live.fresh ? typed.values.filter { $0.index > last.index }.sorted { $0.index < $1.index } : []
+        let extraOpen = extraLive.compactMap { step -> AntigravityStore.Step? in
+            step.status?.settled == true ? nil : AntigravityStore.Step(index: step.index, type: step.type, status: 2)
+        }
+        let open = trajectory.unresolved.filter { $0.index < offset } + trajectory.tail.filter { status($0)?.settled != true } + extraOpen
+        let effectiveLast = extraLive.last.map { AntigravityStore.Step(index: $0.index, type: $0.type, status: 2) } ?? last
         let runState = live.runState ?? row.runState
         let active = runState == .running || (live.runState == nil && !open.isEmpty)
         guard let anchor = trajectory.anchor else {
             guard active else { return unknown() }
             if open.contains(where: { $0.type == 132 }) { return Result(activity: session(.tool)) }
-            return Result(activity: session(last.type == 15 ? .thinking : .starting))
+            return Result(activity: session(effectiveLast.type == 15 ? .thinking : .starting))
         }
         let record = transcript.records[anchor.index]
         let recorded = record?.type == (anchor.type == 14 ? "USER_INPUT" : "SYSTEM_MESSAGE") ? record?.created : nil
@@ -360,9 +365,9 @@ struct AntigravityProjection {
             if dependent || (row.runState == .idle && row.background) {
                 guard live.fresh || dependent else { return unknown() }
                 state = .working(.tool); background = dependent ? "subagent" : "background"
-            } else if status(last) == .canceled {
+            } else if status(effectiveLast) == .canceled {
                 state = .interrupted(failed: false)
-            } else if last.type == 15, status(last) == .done {
+            } else if effectiveLast.type == 15, status(effectiveLast) == .done {
                 state = .finished
             } else { return unknown() }
         } else if active {
@@ -381,14 +386,14 @@ struct AntigravityProjection {
                 toolSince = open.filter { $0.type == 132 }.compactMap { typed[$0.index] }.compactMap { $0.transition ?? $0.created }.min()
             } else if open.isEmpty, dependent {
                 state = .working(.tool); background = "subagent"
-            } else if open.contains(where: { $0.type == 15 }) || [15, 132].contains(last.type) {
+            } else if open.contains(where: { $0.type == 15 }) || [15, 132].contains(effectiveLast.type) {
                 state = .working(.thinking)
             } else { state = .working(.starting) }
         } else { return unknown(recheck: live.runState == .idle && !open.isEmpty) }
 
         switch state {
         case .finished, .interrupted:
-            let phase: ActivityPhase = status(last) == .canceled ? .interrupted : .completed
+            let phase: ActivityPhase = status(effectiveLast) == .canceled ? .interrupted : .completed
             if let previous, previous.turnID == turn, previous.phase == phase, let ended = previous.phaseChangedAt {
                 at = ended
             } else if previous?.turnID == turn, previous?.currentBackgroundWait != nil, let dependentEnded {
