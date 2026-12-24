@@ -219,7 +219,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             dirty = false
             let retryIDs = disagreements
             disagreements.removeAll(); retryFiles = false
-            let observation = await reconcile(generation: current, rechecking: retryIDs)
+            let observation = await reconcile(generation: current, rechecking: retryIDs, allowRetrySoon: attempts < 3)
             guard current == generation else { return }
             if !disagreements.isEmpty && !rechecked {
                 rechecked = true
@@ -230,6 +230,10 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             if let observation, !dirty, observation != previous { previous = observation; await publish(observation) }
             guard current == generation else { return }
             if !dirty || attempts >= 3 { break }
+            if retryFiles {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+                guard current == generation else { return }
+            }
         } while true
         reading = false
         let active = previous?.activities.contains { [.running, .waitingForInput].contains($0.phase) } == true ||
@@ -242,7 +246,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         }
     }
 
-    private func reconcile(generation current: UInt64, rechecking: Set<String>) async -> HarnessActivity? {
+    private func reconcile(generation current: UInt64, rechecking: Set<String>, allowRetrySoon: Bool) async -> HarnessActivity? {
         for index in sources.indices {
             let session = await sources[index].client.discover()
             guard current == generation else { return nil }
@@ -274,7 +278,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         var results: [SourcePass] = []
         results.reserveCapacity(sources.count)
         for index in sources.indices {
-            guard let result = await reconcileSource(index, generation: current, rechecking: rechecking) else { return nil }
+            guard let result = await reconcileSource(index, generation: current, rechecking: rechecking, allowRetrySoon: allowRetrySoon) else { return nil }
             guard current == generation else { return nil }
             results.append(result)
         }
@@ -357,7 +361,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         return (candidate.lastObserved ?? .distantPast) > (existing.lastObserved ?? .distantPast)
     }
 
-    private func reconcileSource(_ index: Int, generation current: UInt64, rechecking: Set<String>) async -> SourcePass? {
+    private func reconcileSource(_ index: Int, generation current: UInt64, rechecking: Set<String>, allowRetrySoon: Bool) async -> SourcePass? {
         let source = sources[index]
         let store = source.store, client = source.client, session = source.hubGeneration
         let summaryFiles = [store.summariesURL, sidecar(store.summariesURL),
@@ -369,7 +373,10 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             if let summaryCache = source.summaryCache, summaryCache.stamps == summaryStamps { rows = summaryCache.rows }
             else { rows = try store.summaries(includeDatabaseDates: false) }
         } catch {
-            if error as? AntigravityStore.Failure == .retrySoon { retryFiles = true }
+            if error as? AntigravityStore.Failure == .retrySoon {
+                retryFiles = true
+                if allowRetrySoon { dirty = true; return nil }
+            }
             var status = HarnessSourceStatus.unavailable
             if let failure = error as? AntigravityStore.Failure {
                 switch failure { case .missing: status = .missing; case .incompatible: status = .incompatible; default: break }
@@ -413,8 +420,14 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
                 let trajectory: AntigravityStore.Trajectory?
                 do { trajectory = try store.trajectory(row) }
                 catch {
+                    let failure = error as? AntigravityStore.Failure
+                    if failure == .retrySoon, allowRetrySoon {
+                        retryFiles = true
+                        dirty = true
+                        return nil
+                    }
                     trajectory = nil
-                    item.retryTrajectory = error as? AntigravityStore.Failure == .unavailable || error as? AntigravityStore.Failure == .retrySoon
+                    item.retryTrajectory = failure == .unavailable || failure == .retrySoon
                     if item.retryTrajectory { retryFiles = true }
                 }
                 let replaced = item.trajectory?.id != trajectory?.id ||
@@ -531,11 +544,18 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             let data = try await client.call(.steps(id, offset: offset), generation: session)
             live.conflictingState = true
             var steps = try AntigravityProjection.typedSteps(data, offset: offset, anchor: trajectory.anchor?.index, cascade: row.id, trajectory: trajectory.id)
-            guard steps.count == trajectory.tail.count else { return }
-            for index in steps.indices {
+            guard steps.count >= trajectory.tail.count else { return }
+            for index in trajectory.tail.indices {
                 let local = trajectory.tail[index]
                 guard steps[index].index == local.index, steps[index].type == local.type else { return }
                 if steps[index].status == nil { steps[index].status = AntigravityProjection.Status(database: local.status) }
+            }
+            if steps.count > trajectory.tail.count {
+                // `agy` CLI may execute new steps in memory before flushing them to SQLite WAL.
+                // Accept ahead-of-WAL steps only while the same turn is confirmed running.
+                let ahead = steps[trajectory.tail.count...]
+                guard live.runState == .running,
+                      ahead.allSatisfy({ $0.type != 14 && $0.type != 101 }) else { return }
             }
             live.steps = Dictionary(uniqueKeysWithValues: steps.map { ($0.index, $0) })
             live.conflictingState = false
