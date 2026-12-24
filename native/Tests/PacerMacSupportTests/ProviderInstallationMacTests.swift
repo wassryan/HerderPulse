@@ -53,7 +53,25 @@ final class ProviderInstallationMacTests: XCTestCase {
         try Data().write(to: standard.appendingPathComponent(workbuddy.dataFile))
         XCTAssertTrue(ProviderInstallationDetection.detect(userHome: home, environment: [:], applicationURLs: noApps,
             systemBinDirectories: []).isInstalled(.workbuddy))
-        // A fresh Antigravity profile is discoverable before its summaries database exists.
+        // A fresh Antigravity profile is discoverable before its summaries database exists,
+        // including the sibling Antigravity CLI home or the `agy` binary alone.
+        let cliOnlyHome = FileManager.default.temporaryDirectory.appendingPathComponent("provider-install-agy-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: cliOnlyHome) }
+        let cliData = cliOnlyHome.appendingPathComponent(".gemini/antigravity-cli")
+        XCTAssertFalse(ProviderInstallationDetection.detect(userHome: cliOnlyHome, environment: [:], applicationURLs: noApps,
+            systemBinDirectories: []).isInstalled(.antigravity))
+        try FileManager.default.createDirectory(at: cliData, withIntermediateDirectories: true)
+        XCTAssertTrue(ProviderInstallationDetection.detect(userHome: cliOnlyHome, environment: [:], applicationURLs: noApps,
+            systemBinDirectories: []).isInstalled(.antigravity))
+        try FileManager.default.removeItem(at: cliData)
+        let agyBin = cliOnlyHome.appendingPathComponent(".local/bin")
+        try FileManager.default.createDirectory(at: agyBin, withIntermediateDirectories: true)
+        let agy = agyBin.appendingPathComponent("agy")
+        try Data("#!/bin/sh\nexit 99\n".utf8).write(to: agy)
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: agy.path)
+        XCTAssertTrue(ProviderInstallationDetection.detect(userHome: cliOnlyHome, environment: [:], applicationURLs: noApps,
+            systemBinDirectories: []).isInstalled(.antigravity))
+
         let antigravity = AntigravityHarness.definition.defaultHome(userHome: home)
         XCTAssertFalse(managed.isInstalled(.antigravity))
         try FileManager.default.createDirectory(at: antigravity, withIntermediateDirectories: true)

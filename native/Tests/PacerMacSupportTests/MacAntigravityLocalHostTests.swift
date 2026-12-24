@@ -45,4 +45,21 @@ final class MacAntigravityLocalHostTests: XCTestCase {
         XCTAssertEqual(denied, 403)
         XCTAssertTrue(body.isEmpty)
     }
+
+    func testTrustedExecutableMatchesDesktopAndCLIDaemons() {
+        let desktopHub = URL(fileURLWithPath: "/tmp/daemon/hub_34001.json")
+        let cliHub = URL(fileURLWithPath: "/tmp/daemon/cli_50718.json")
+        let desktopServer = URL(fileURLWithPath: "/Applications/Antigravity.app/Contents/Resources/language_server_macos_arm")
+        let agyCLI = URL(fileURLWithPath: "/Users/example/.local/bin/agy")
+        let agyUpdated = URL(fileURLWithPath: "/Users/example/.local/bin/agy.1798099324810656000.old")
+        let unrelated = URL(fileURLWithPath: "/usr/bin/python3")
+
+        XCTAssertTrue(MacAntigravityLocalHost.isTrustedExecutable(desktopServer, hub: desktopHub))
+        XCTAssertFalse(MacAntigravityLocalHost.isTrustedExecutable(agyCLI, hub: desktopHub))
+        XCTAssertTrue(MacAntigravityLocalHost.isTrustedExecutable(agyCLI, hub: cliHub))
+        XCTAssertTrue(MacAntigravityLocalHost.isTrustedExecutable(agyUpdated, hub: cliHub))
+        XCTAssertTrue(MacAntigravityLocalHost.isTrustedExecutable(desktopServer, hub: cliHub))
+        XCTAssertFalse(MacAntigravityLocalHost.isTrustedExecutable(unrelated, hub: desktopHub))
+        XCTAssertFalse(MacAntigravityLocalHost.isTrustedExecutable(unrelated, hub: cliHub))
+    }
 }

@@ -114,14 +114,20 @@ package actor AntigravityLocalClient {
         return true
     }
 
+    package static func hubPort(for filename: String) -> UInt16? {
+        for prefix in ["hub_", "cli_"] where filename.hasPrefix(prefix) && filename.hasSuffix(".json") {
+            let digits = filename.dropFirst(prefix.count).dropLast(5)
+            if let port = UInt16(digits), port > 0, filename == "\(prefix)\(port).json" { return port }
+        }
+        return nil
+    }
+
     private func discoverBinding() -> Binding? {
         guard let host = io.antigravity, let stamp = io.files.metadata(directory), stamp.isDirectory else { return nil }
         if directoryStamp != stamp {
             guard let entries = try? io.files.entries(in: directory, maximum: host.maximumHubDirectoryEntries) else { return nil }
             hubFiles = entries.compactMap { url in
-                let name = url.lastPathComponent
-                guard name.hasPrefix("hub_"), name.hasSuffix(".json"),
-                      let port = UInt16(name.dropFirst(4).dropLast(5)), port > 0, name == "hub_\(port).json" else { return nil }
+                guard let port = Self.hubPort(for: url.lastPathComponent) else { return nil }
                 return (url, port)
             }
             directoryStamp = stamp

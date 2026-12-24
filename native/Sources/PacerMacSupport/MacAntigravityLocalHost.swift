@@ -26,6 +26,15 @@ package struct MacAntigravityLocalHost: AntigravityLocalHost {
         processInfo(pid).map { identity(pid, $0) }
     }
 
+    static func isTrustedExecutable(_ executable: URL, hub: URL) -> Bool {
+        let name = executable.lastPathComponent
+        if hub.lastPathComponent.hasPrefix("cli_") {
+            // `agy` renames the running binary to `agy.<timestamp>.old` during self-update.
+            return name == "agy" || name.hasPrefix("agy.") || name.hasPrefix("antigravity") || name.hasPrefix("language_server")
+        }
+        return name.hasPrefix("language_server") && executable.pathComponents.contains("Antigravity.app")
+    }
+
     package func serverIdentity(hub: URL, pid: Int32, httpPort: UInt16) -> String? {
         var file = stat()
         guard lstat(hub.path, &file) == 0, file.st_uid == geteuid(), (file.st_mode & S_IFMT) == S_IFREG,
@@ -33,8 +42,7 @@ package struct MacAntigravityLocalHost: AntigravityLocalHost {
         var path = [CChar](repeating: 0, count: 4096)
         guard proc_pidpath(pid, &path, UInt32(path.count)) > 0 else { return nil }
         let executable = URL(fileURLWithPath: String(cString: path))
-        guard executable.lastPathComponent.hasPrefix("language_server"),
-              executable.pathComponents.contains("Antigravity.app"),
+        guard Self.isTrustedExecutable(executable, hub: hub),
               trustedServer(pid), ownsListener(pid, port: httpPort) else { return nil }
         return identity(pid, info)
     }
