@@ -13,6 +13,7 @@ package protocol AntigravityLocalHost: Sendable {
     func hubChangeTime(_ hub: URL) -> UInt64?
     func processIdentity(pid: Int32) -> String?
     func serverIdentity(hub: URL, pid: Int32, httpPort: UInt16) -> String?
+    func ownedConversations(pid: Int32, home: URL) -> Set<String>
     func post(_ request: AntigravityLocalRequest) async throws -> (Int, Data)
 }
 
@@ -21,6 +22,7 @@ package protocol AntigravityLocalHost: Sendable {
 extension AntigravityLocalHost {
     package var maximumHubDirectoryEntries: Int { 4096 }
     package var hubCandidateLimit: AntigravityHubCandidateLimit { .newest(32) }
+    package func ownedConversations(pid: Int32, home: URL) -> Set<String> { [] }
 }
 
 package struct AntigravityLocalRequest: Sendable {
@@ -47,6 +49,7 @@ package actor AntigravityLocalClient {
         let token: String
     }
 
+    private let home: URL
     private let directory: URL
     private let uptime: @Sendable () -> TimeInterval
     private var directoryStamp: PlatformFileMetadata?
@@ -56,6 +59,9 @@ package actor AntigravityLocalClient {
     private var inactive: [URL: (stamp: PlatformFileMetadata, pid: Int32)] = [:]
     private let io: LocalHarnessIO
     private var binding: Binding?
+    /// Multiple concurrent `cli_*.json` processes can share one CLI profile;
+    /// conversation RPCs route to the process holding that conversation's lock/DB.
+    private var cliBindings: [Binding] = []
     private var catalog = AntigravityModelCatalog()
     private var catalogAttempt: Date?
     private var catalogMisses: Set<String> = []
@@ -78,6 +84,7 @@ package actor AntigravityLocalClient {
     private var pending: [UUID: Task<(Int, Data), Error>] = [:]
     private(set) var generation: UInt64 = 0
     init(home: URL, io: LocalHarnessIO, uptime: @escaping @Sendable () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }) {
+        self.home = home
         self.uptime = uptime
         directory = home.appendingPathComponent("daemon", isDirectory: true); self.io = io
     }
@@ -85,14 +92,19 @@ package actor AntigravityLocalClient {
     func revoke() {
         generation &+= 1
         binding = nil
+        cliBindings = []
         catalog = AntigravityModelCatalog(); catalogAttempt = nil; catalogMisses.removeAll()
         for task in pending.values { task.cancel() }
         pending.removeAll()
     }
 
     @discardableResult func discover() -> UInt64? {
-        let candidate = discoverBinding()
-        if candidate != binding { revoke(); binding = candidate }
+        let (candidate, multiCLI) = discoverBindings()
+        if candidate != binding || multiCLI != cliBindings {
+            revoke()
+            binding = candidate
+            cliBindings = multiCLI
+        }
         return candidate == nil ? nil : generation
     }
 
@@ -100,11 +112,14 @@ package actor AntigravityLocalClient {
     /// choosing a replacement or scanning the daemon directory again.
     func isCurrent(_ expected: UInt64, checkDirectory: Bool = false) -> Bool {
         guard generation == expected, let binding else { return false }
-        guard io.files.metadata(binding.file) == binding.stamp,
-              io.antigravity?.hubChangeTime(binding.file) == binding.changeTime,
-              io.antigravity?.processIdentity(pid: binding.pid) == binding.process else {
-            revoke()
-            return false
+        let active = cliBindings.isEmpty ? [binding] : cliBindings
+        for current in active {
+            guard io.files.metadata(current.file) == current.stamp,
+                  io.antigravity?.hubChangeTime(current.file) == current.changeTime,
+                  io.antigravity?.processIdentity(pid: current.pid) == current.process else {
+                revoke()
+                return false
+            }
         }
         // A newly created hub or an in-place edit to a competitor can make
         // the selection ambiguous during an HTTP read. Let activity rediscover.
@@ -122,10 +137,10 @@ package actor AntigravityLocalClient {
         return nil
     }
 
-    private func discoverBinding() -> Binding? {
-        guard let host = io.antigravity, let stamp = io.files.metadata(directory), stamp.isDirectory else { return nil }
+    private func discoverBindings() -> (Binding?, [Binding]) {
+        guard let host = io.antigravity, let stamp = io.files.metadata(directory), stamp.isDirectory else { return (nil, []) }
         if directoryStamp != stamp {
-            guard let entries = try? io.files.entries(in: directory, maximum: host.maximumHubDirectoryEntries) else { return nil }
+            guard let entries = try? io.files.entries(in: directory, maximum: host.maximumHubDirectoryEntries) else { return (nil, []) }
             hubFiles = entries.compactMap { url in
                 guard let port = Self.hubPort(for: url.lastPathComponent) else { return nil }
                 return (url, port)
@@ -141,7 +156,7 @@ package actor AntigravityLocalClient {
         let count: Int
         switch host.hubCandidateLimit {
         case .all(let maximum):
-            guard candidates.count <= maximum else { return nil }
+            guard candidates.count <= maximum else { return (nil, []) }
             count = candidates.count
         case .newest(let maximum):
             count = maximum
@@ -150,12 +165,13 @@ package actor AntigravityLocalClient {
             if lhs.2.modified == rhs.2.modified { return lhs.1 < rhs.1 }
             return lhs.2.modified > rhs.2.modified
         }
-        var result: Binding?
+        let existingByFile = Dictionary((cliBindings.isEmpty ? [binding].compactMap { $0 } : cliBindings).map { ($0.file, $0) },
+                                        uniquingKeysWith: { first, _ in first })
+        var live: [Binding] = []
         for (file, port, stamp) in newest.prefix(count) {
-            if let binding, binding.file == file, binding.stamp == stamp,
-               host.hubChangeTime(file) == binding.changeTime, host.processIdentity(pid: binding.pid) == binding.process {
-                guard result == nil else { return nil }
-                result = binding
+            if let existing = existingByFile[file], existing.stamp == stamp,
+               host.hubChangeTime(file) == existing.changeTime, host.processIdentity(pid: existing.pid) == existing.process {
+                live.append(existing)
                 continue
             }
             if let prior = inactive[file], prior.stamp == stamp, host.processIdentity(pid: prior.pid) == nil { continue }
@@ -169,18 +185,50 @@ package actor AntigravityLocalClient {
                 continue
             }
             if let refused, refused.file == file, refused.stamp == stamp, refused.process == process, uptime() < refused.retry {
-                return nil
+                return (nil, [])
             }
             guard let token = fields["csrfToken"]?.string(limit: 257), (1...256).contains(token.utf8.count),
                   token.utf8.allSatisfy({ (33...126).contains($0) }),
                   let identity = host.serverIdentity(hub: file, pid: pid, httpPort: port), identity == process,
                   host.processIdentity(pid: pid) == identity, io.files.metadata(file) == stamp,
                   host.hubChangeTime(file) == changeTime else { continue }
-            guard result == nil else { return nil }
-            result = Binding(file: file, stamp: stamp, changeTime: changeTime, pid: pid, port: port, process: identity, token: token)
+            live.append(Binding(file: file, stamp: stamp, changeTime: changeTime, pid: pid, port: port, process: identity, token: token))
         }
-        otherHubs = stamped.compactMap { $0.0 == result?.file ? nil : ($0.0, $0.2) }
-        return result
+        guard !live.isEmpty else {
+            otherHubs = stamped.map { ($0.0, $0.2) }
+            return (nil, [])
+        }
+        if live.count == 1 {
+            let single = live[0]
+            otherHubs = stamped.compactMap { $0.0 == single.file ? nil : ($0.0, $0.2) }
+            return (single, [])
+        }
+        // Desktop `hub_*.json` still enforces strict single-server ambiguity rejection.
+        // Multiple concurrent `cli_*.json` processes share one CLI profile and route per conversation.
+        guard live.allSatisfy({ $0.file.lastPathComponent.hasPrefix("cli_") }) else {
+            otherHubs = stamped.map { ($0.0, $0.2) }
+            return (nil, [])
+        }
+        let activeFiles = Set(live.map(\.file))
+        otherHubs = stamped.compactMap { activeFiles.contains($0.0) ? nil : ($0.0, $0.2) }
+        return (live[0], live)
+    }
+
+    private func bindingFor(_ method: Method, host: any AntigravityLocalHost) throws -> Binding {
+        guard let primary = binding else { throw Failure.revoked }
+        guard cliBindings.count > 1 else { return primary }
+        let conversationID: UUID?
+        switch method {
+        case .conversation(let id), .steps(let id, _), .metadata(let id), .generators(let id):
+            conversationID = id
+        case .userStatus, .quota, .list:
+            conversationID = nil
+        }
+        guard let id = conversationID else { return primary }
+        let target = id.uuidString.lowercased()
+        let owners = cliBindings.filter { host.ownedConversations(pid: $0.pid, home: home).contains(target) }
+        guard owners.count == 1, let owner = owners.first else { throw Failure.unsupported }
+        return owner
     }
 
     private func connectionLost(_ current: Binding) {
@@ -189,7 +237,8 @@ package actor AntigravityLocalClient {
     }
 
     func call(_ method: Method, generation expected: UInt64) async throws -> Data {
-        guard isCurrent(expected), let current = binding, let host = io.antigravity else { throw Failure.revoked }
+        guard isCurrent(expected), let host = io.antigravity else { throw Failure.revoked }
+        let current = try bindingFor(method, host: host)
         let service: String, name: String, body: [String: Any], cap: Int
         switch method {
         case .userStatus, .quota:

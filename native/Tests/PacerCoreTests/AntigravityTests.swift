@@ -70,11 +70,15 @@ private final class FakeHost: AntigravityLocalHost, @unchecked Sendable {
     private var started = 1
     private var verifications = 0
     private var status: Int?
+    private var livePIDs: Set<Int32> = [42]
+    private var ownedByPID: [Int32: Set<String>] = [:]
     var verificationCount: Int { lock.withLock { verifications } }
     func restart() { lock.withLock { started += 1 } }
     func reject(_ code: Int?) { lock.withLock { status = code; refused = false } }
+    func setOwned(_ conversations: Set<String>, for pid: Int32) { lock.withLock { livePIDs.insert(pid); ownedByPID[pid] = conversations } }
     func hubChangeTime(_ hub: URL) -> UInt64? { 1 }
-    func processIdentity(pid: Int32) -> String? { lock.withLock { pid == 42 ? String(started) : nil } }
+    func processIdentity(pid: Int32) -> String? { lock.withLock { livePIDs.contains(pid) ? "\(pid):\(started)" : nil } }
+    func ownedConversations(pid: Int32, home: URL) -> Set<String> { lock.withLock { ownedByPID[pid] ?? [] } }
     func serverIdentity(hub: URL, pid: Int32, httpPort: UInt16) -> String? {
         lock.withLock { verifications += 1 }
         return processIdentity(pid: pid)
@@ -1743,6 +1747,36 @@ extension AntigravityTests {
         snapshot = await updates.last
         XCTAssertEqual(snapshot.activities.first?.phase, .waitingForInput)
         XCTAssertEqual(snapshot.requests.first?.kind, .approval)
+        await m.stop()
+    }
+
+    func testMultipleCLIDaemonsRoutePerConversationAndKeepIdleBackgroundOpenStepRunning() async throws {
+        let f = try Fixture(createHub: false), m = try f.monitor(), updates = Updates()
+        _ = try f.hub(50718, pid: 42, token: "cli-a", prefix: "cli_")
+        _ = try f.hub(62591, pid: 43, token: "cli-b", prefix: "cli_")
+        f.host.setOwned([rootID], for: 42)
+        f.host.setOwned([childID], for: 43)
+
+        try f.write([input, Step("RUN_COMMAND", "RUNNING", 3)], state: "RUNNING", at: 3, id: rootID)
+        // Background task still running (step 1 RUNNING) after planner ended (step 2 DONE) with summary IDLE + not_fully_idle=1.
+        try f.write([input, Step("GENERIC", "RUNNING", 4), planner], state: "IDLE", at: 5, id: childID, hold: true)
+
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        let snapshot = await updates.last
+        let first = try XCTUnwrap(snapshot.activities.first { $0.threadID == rootID })
+        let second = try XCTUnwrap(snapshot.activities.first { $0.threadID == childID })
+        XCTAssertEqual(first.phase, .running)
+        XCTAssertEqual(first.stage, .tool)
+        XCTAssertEqual(second.phase, .running)
+        XCTAssertEqual(second.stage, .tool)
+        XCTAssertEqual(second.currentBackgroundWait?.kinds, ["background"])
+
+        let rootCalls = f.host.requests.filter { String(decoding: $0.body, as: UTF8.self).contains(rootID) }
+        let childCalls = f.host.requests.filter { String(decoding: $0.body, as: UTF8.self).contains(childID) }
+        XCTAssertFalse(rootCalls.isEmpty)
+        XCTAssertFalse(childCalls.isEmpty)
+        XCTAssertTrue(rootCalls.allSatisfy { $0.port == 50718 })
+        XCTAssertTrue(childCalls.allSatisfy { $0.port == 62591 })
         await m.stop()
     }
 }

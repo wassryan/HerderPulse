@@ -360,9 +360,10 @@ struct AntigravityProjection {
         var pending: PendingAttentionRequest?, background: String?, toolSince: Date?
         var at = updated
 
+        let backgroundWait = dependent || (row.runState == .idle && row.background)
         if runState == .idle, open.isEmpty {
             if unconfirmedDependent && !dependent { return unknown() }
-            if dependent || (row.runState == .idle && row.background) {
+            if backgroundWait {
                 guard live.fresh || dependent else { return unknown() }
                 state = .working(.tool); background = dependent ? "subagent" : "background"
             } else if status(effectiveLast) == .canceled {
@@ -370,7 +371,7 @@ struct AntigravityProjection {
             } else if effectiveLast.type == 15, status(effectiveLast) == .done {
                 state = .finished
             } else { return unknown() }
-        } else if active {
+        } else if active || (runState == .idle && !open.isEmpty && backgroundWait && (live.fresh || dependent)) {
             let waits = open.compactMap { step in status(step) == .waiting ? typed[step.index] : nil }
             let waiting = waits.first(where: \.requestsProgressApproval) ?? waits.first { $0.wait != nil }
             if let waiting, let kind = waiting.wait {
@@ -383,6 +384,7 @@ struct AntigravityProjection {
                 state = .waiting(kind)
             } else if open.contains(where: { $0.type == 132 }) {
                 state = .working(.tool)
+                if runState == .idle && backgroundWait { background = dependent ? "subagent" : "background" }
                 toolSince = open.filter { $0.type == 132 }.compactMap { typed[$0.index] }.compactMap { $0.transition ?? $0.created }.min()
             } else if open.isEmpty, dependent {
                 state = .working(.tool); background = "subagent"
