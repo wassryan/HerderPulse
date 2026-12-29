@@ -1,6 +1,6 @@
 # 在 macOS 上编译和运行 HerdrPulse
 
-HerdrPulse 支持 macOS 14 及以上版本。建议使用 Xcode 26 或更高版本进行开发。首次编译需要联网下载依赖。
+HerdrPulse 支持 macOS 14 及以上版本（Apple 芯片与 Intel 机型）。仅安装 Command Line Tools 即可执行 `make build`、`PACER_UNIVERSAL=1 make build` 与 `make dmg`；运行完整 `make test` 需要安装 Xcode 26 或更高版本（提供 `XCTest`）。首次编译需要联网下载依赖。
 
 **启动前请先退出正在运行的 HerdrPulse 和 Codex Pacer。** 两者共用单实例锁。如果旧版还在运行，新编译的应用可能会直接退出。收起灵动岛不会退出应用。
 

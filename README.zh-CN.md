@@ -16,7 +16,7 @@ HerdrPulse 替你盯着每个任务的进度，你不再分心，效率自然更
 </picture>
 </p>
 
-HerdrPulse 基于 [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer) 开发。Mac 版支持 Apple 芯片，也可以[从源码构建](docs/development.md#build-run-and-demo)。Windows 按钮指向上游 Codex Pacer。
+HerdrPulse 基于 [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer) 开发。Mac 版支持 Apple 芯片与 Intel 机型，也可以[从源码构建](docs/development.md#build-run-and-demo)。Windows 按钮指向上游 Codex Pacer。
 
 <a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.zh-CN.png" height="56" alt="免费下载 macOS 版"></a>
 &nbsp;
@@ -151,7 +151,7 @@ Codex 和 Claude 一个圆环同时看 5 小时和每周额度，刻度告诉你
 
 退出旧版，打开 DMG，将 **HerdrPulse.app** 拖入「应用程序」。首次启动会复制旧版常用设置，保留原有文件。
 
-<sub>macOS 14 及以上，Apple 芯片。此版本采用本地签名，未经 Apple 公证。</sub>
+<sub>macOS 14 及以上，支持 Apple 芯片与 Intel。此版本采用本地签名，未经 Apple 公证。</sub>
 
 </td>
 <td width="50%" valign="top">

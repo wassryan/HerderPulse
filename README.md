@@ -16,7 +16,7 @@ HerdrPulse keeps an eye on every task for you, so you stay focused and get more 
 </picture>
 </p>
 
-HerdrPulse is based on [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer). Download the Apple silicon build or [build from source](docs/development.md#build-run-and-demo). The Windows button links to upstream Codex Pacer.
+HerdrPulse is based on [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer). Download the macOS build (Apple silicon & Intel) or [build from source](docs/development.md#build-run-and-demo). The Windows button links to upstream Codex Pacer.
 
 <a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.png" height="56" alt="Download for macOS"></a>
 &nbsp;
@@ -151,7 +151,7 @@ Keep it at the top center of the screen, or drag it anywhere and let it snap to 
 
 Quit the earlier version, open the DMG and drag **HerdrPulse.app** into Applications. HerdrPulse copies common settings on first launch and keeps the original files.
 
-<sub>macOS 14 or later, Apple silicon. This build is ad hoc signed and has not been notarized by Apple.</sub>
+<sub>macOS 14 or later, Apple silicon or Intel. This build is ad hoc signed and has not been notarized by Apple.</sub>
 
 </td>
 <td width="50%" valign="top">
