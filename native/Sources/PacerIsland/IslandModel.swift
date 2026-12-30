@@ -2150,10 +2150,10 @@ final class IslandModel: ObservableObject {
         combineActivities()
     }
 
-    // 远端 Claude 由 Herdr 提供，不要求本机启用 Claude 模块。
+    // 远端 Claude 和 Antigravity 由 Herdr 提供，不要求本机启用对应模块。
     private var terminalProviders: Set<AgentProvider> {
         guard monitorsSSH else { return [] }
-        return isModuleEnabled(.codex) ? [.codex, .claude] : [.claude]
+        return isModuleEnabled(.codex) ? [.codex, .claude, .antigravity] : [.claude, .antigravity]
     }
 
     private func combineActivities() {

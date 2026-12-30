@@ -15,6 +15,17 @@ final class HerdrAppClientTests: XCTestCase {
         XCTAssertEqual(enriched.map(\.provider), [.claude, .claude, .claude, .claude])
     }
 
+    func testAntigravityTitlesRequireMatchingProviderAndFullRemoteAddress() {
+        let agents = ["a/t1", "b/t1", "c/t1", "t1"].map { terminal in
+            HerdrAgent(id: terminal, terminal: terminal, app: "antigravity", name: nil,
+                machine: terminal == "t1" ? nil : "remote", space: "Workspace", tab: "1", status: .working)
+        }
+        let response = Data(#"{"id":1,"result":{"terminals":[{"address":"a/t1","title":"Antigravity Alpha","status":{"app":"antigravity"}},{"address":"b/t1","title":"Antigravity Beta","status":{"app":"antigravity"}},{"address":"c/t1","title":"Wrong provider","status":{"app":"codex"}},{"address":"t1","title":"Local Antigravity","status":{"app":"antigravity"}}]}}"#.utf8)
+        let enriched = HerdrAppClient.applyingTerminalTitles(response, to: agents)
+        XCTAssertEqual(enriched.map(\.displayTitle), ["Antigravity Alpha", "Antigravity Beta", "Workspace", "Workspace"])
+        XCTAssertEqual(enriched.map(\.provider), [.antigravity, .antigravity, .antigravity, .antigravity])
+    }
+
     func testRemoteSessionTitleIsMatchedByFullTerminalAddress() {
         let agents = ["a/t1", "b/t1", "t1"].map { terminal in
             HerdrAgent(id: terminal, terminal: terminal, app: "codex", name: nil,

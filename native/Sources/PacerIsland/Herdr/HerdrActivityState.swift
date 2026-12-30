@@ -76,13 +76,16 @@ struct HerdrActivityState {
 
     private func makeEntry(_ agent: HerdrAgent, at now: Date) -> Entry? {
         guard [.working, .blocked].contains(agent.status), let machine = agent.machine, let provider = agent.provider else { return nil }
-        // 保留已有 Codex 任务标识；Claude 使用独立标识，避免终端切换服务后混淆完成卡。
-        let session = provider == .codex ? agent.id : "claude:" + agent.id
-        // Herdr 没有提供服务端会话 ID，不能从终端标识推断，否则多个 Claude 任务会合并。
+        // 保留已有 Codex 任务标识；其余服务带 provider 前缀，避免终端切换服务后混淆完成卡。
+        let session = provider == .codex ? agent.id : "\(provider.rawValue):\(agent.id)"
+        // Herdr 没有提供服务端会话 ID，不能从终端标识推断，否则同机器多个任务会合并。
         var activity = SessionActivity(id: "herdr:" + session + ":terminal", project: agent.space,
             sourceHost: machine, sourceHostID: "herdr:" + machine, provider: provider, source: .terminal)
-        if provider == .codex { activity.setCodexOrigin(.init(embedded: true, ignored: false)) }
-        else { activity.setClaudeLaunch(embedded: true) }
+        switch provider {
+        case .codex: activity.setCodexOrigin(.init(embedded: true, ignored: false))
+        case .claude: activity.setClaudeLaunch(embedded: true)
+        default: break
+        }
         return Entry(activity: activity, route: Route(terminal: agent.terminal), status: agent.status, started: now)
     }
 }

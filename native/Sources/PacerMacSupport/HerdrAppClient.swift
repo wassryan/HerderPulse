@@ -39,6 +39,7 @@ public struct HerdrAgent: Sendable, Equatable, Identifiable {
         switch app {
         case "codex": .codex
         case "claude-code": .claude
+        case "antigravity": .antigravity
         default: nil
         }
     }
