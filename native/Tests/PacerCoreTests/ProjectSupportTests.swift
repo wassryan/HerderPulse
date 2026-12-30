@@ -22,7 +22,6 @@ final class ProjectSupportTests: XCTestCase {
     }
 
     func testDonationLinksStayOnHTTPS() {
-        XCTAssertFalse(ProjectSupport.donationLinks.isEmpty)
         for link in ProjectSupport.donationLinks {
             XCTAssertEqual(link.url.scheme, "https")
             XCTAssertFalse(link.title.isEmpty)

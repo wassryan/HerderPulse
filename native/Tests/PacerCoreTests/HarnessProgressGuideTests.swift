@@ -91,18 +91,18 @@ final class HarnessProgressGuideTests: XCTestCase {
         XCTAssertNil(custom.action, "The click is in the app; there is nothing to click in Pacer")
         XCTAssertEqual(custom.picture, .customConnector)
         XCTAssertEqual(custom.floatTitle, "Click Custom Connector at the top right of WorkBuddy AI")
-        XCTAssertEqual(custom.floatNext, "Next: click Trust on pacer_progress", "The floating guide names this click and the next")
+        XCTAssertEqual(custom.floatNext, "Next: click Trust on herdrpulse_progress", "The floating guide names this click and the next")
         XCTAssertNil(open.floatTitle, "Until the card opens the app, there is no guide over it")
         XCTAssertEqual(guide(.configured, .needsTrust, app: loaded, view: .connectors)?.stage, .customConnector,
                        "A host that sees the connectors page skips the open step")
 
         let trust = try XCTUnwrap(guide(.configured, .needsTrust, app: loaded, view: .customConnectors))
         XCTAssertEqual(trust.stage, .trust)
-        XCTAssertEqual(trust.steps[4].title, "Click Trust on pacer_progress")
+        XCTAssertEqual(trust.steps[4].title, "Click Trust on herdrpulse_progress")
         XCTAssertEqual(trust.chip, "1 step left")
         XCTAssertEqual(trust.picture, .trust)
         XCTAssertNil(trust.action)
-        XCTAssertEqual(trust.floatTitle, "Click Trust on pacer_progress")
+        XCTAssertEqual(trust.floatTitle, "Click Trust on herdrpulse_progress")
         XCTAssertNil(trust.floatNext, "Starting a new task is no step of its own")
         XCTAssertEqual(trust.steps.count, 5)
         XCTAssertTrue(trust.attention && trust.waiting)
@@ -111,10 +111,10 @@ final class HarnessProgressGuideTests: XCTestCase {
 
         let again = try XCTUnwrap(guide(.configured, .retrust, app: loaded, view: .customConnectors))
         XCTAssertEqual(again.chip, "Trust again")
-        XCTAssertEqual(again.steps[4].title, "Click Trust on pacer_progress again")
+        XCTAssertEqual(again.steps[4].title, "Click Trust on herdrpulse_progress again")
         XCTAssertEqual(again.summary, "Progress ring: trust again")
-        XCTAssertEqual(again.floatTitle, "Click Trust on pacer_progress again")
-        XCTAssertEqual(guide(.configured, .retrust, app: loaded, view: .connectors, opened: true)?.floatNext, "Next: click Trust on pacer_progress again")
+        XCTAssertEqual(again.floatTitle, "Click Trust on herdrpulse_progress again")
+        XCTAssertEqual(guide(.configured, .retrust, app: loaded, view: .connectors, opened: true)?.floatNext, "Next: click Trust on herdrpulse_progress again")
     }
 
     func testTheFirstReportCollapsesTheCard() throws {
@@ -143,7 +143,7 @@ final class HarnessProgressGuideTests: XCTestCase {
     func testProblemsSayWhatToDoInOneLine() throws {
         let off = try XCTUnwrap(guide(.configured, .disabled))
         XCTAssertEqual(off.chip, "Off in WorkBuddy AI")
-        XCTAssertEqual(off.line, "Turn pacer_progress back on in WorkBuddy AI.")
+        XCTAssertEqual(off.line, "Turn herdrpulse_progress back on in WorkBuddy AI.")
         XCTAssertEqual(off.action, .openConnectors)
         XCTAssertNil(off.floatTitle, "A problem closes the floating guide; the card says what to do")
         XCTAssertEqual(guide(.configured, .toolDisabled)?.line, "Turn the report_progress tool back on in WorkBuddy AI.")

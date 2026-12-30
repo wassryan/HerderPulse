@@ -21,7 +21,7 @@
 2. 怎么读懂一个任务：进度环、上下文用量、状态、速度、用时、模型和思考强度。
 3. 选择**灵动岛模式**（贴在屏幕顶部中央，和刘海连在一起）或**自由拖动模式**（可以拖到任意位置），再设置收起后是否隐藏、怎么展开和弹出提醒。
 4. 选择要追踪的服务：Codex、Claude、DeepSeek、Antigravity 和 WorkBuddy（装了海外版 WorkBuddy AI 时也会列出）。这台电脑上找到的服务会自动开启，其余的收在“未在这台电脑上找到”里。
-5. 在 Codex 里允许 **Codex Pacer** 插件运行 hooks（开启 Codex 时）、进度圆环、通知、登录时打开，以及自定义折叠栏的入口。
+5. 在 Codex 里允许 **HerdrPulse** 插件运行 hooks（开启 Codex 时）、进度圆环、通知、登录时打开，以及自定义折叠栏的入口。
 
 之后可以在“帮助与更新”中再次打开引导。每次更新后，会显示一次简短的“更新内容”。
 
@@ -144,7 +144,7 @@ SSH 主机上的 Codex 任务（以及 Windows 上 WSL 里的 Codex 任务）也
 2. WorkBuddy 只在启动时读取新加的工具。如果它已经开着，点“重启 WorkBuddy”：HerdrPulse 会关闭它，再在连接器页重新打开。WorkBuddy 有任务正在进行时，HerdrPulse 会先问你。
 3. 点“打开”，进入 WorkBuddy 的连接器。
 4. 点这一页右上角的“自定义连接器”。
-5. 在 `pacer_progress` 上点“信任”。
+5. 在 `herdrpulse_progress` 上点“信任”。
 
 信任之后，这些步骤会收起，只留一句“在 WorkBuddy 新开的对话里生效”；WorkBuddy 第一次报告进度后，这句话也会去掉。
 
@@ -154,7 +154,7 @@ SSH 主机上的 Codex 任务（以及 Windows 上 WSL 里的 Codex 任务）也
 
 **Windows 上的 WSL。** 需要时在“设置 → 远程”开启 WSL 监测。至少要安装一个发行版。开启后会增加能耗。安装发行版后，或需要查看哪些发行版正在运行时，点“立即刷新”。
 
-**Codex 任务。** HerdrPulse 通过 Codex 的 hook 跟踪任务，第一次需要你在 Codex 里允许。欢迎向导的最后一页（升级的用户是更新说明）会列出两步：Codex 较旧时先更新，再点“打开 Codex”，按旁边小浮窗的提示允许。也可以自己在 Codex 输入框旁点“Review hooks”，或打开“设置 → Hooks”，允许 Codex Pacer 的 hook。允许之前，HerdrPulse 不显示 Codex 任务，收起栏会显示一个 Codex 标记。Codex 页第一行的“任务监测”可以看到跟踪是否正常。
+**Codex 任务。** HerdrPulse 通过 Codex 的 hook 跟踪任务，第一次需要你在 Codex 里允许。欢迎向导的最后一页（升级的用户是更新说明）会列出两步：Codex 较旧时先更新，再点“打开 Codex”，按旁边小浮窗的提示允许。也可以自己在 Codex 输入框旁点“Review hooks”，或打开“设置 → Hooks”，允许 HerdrPulse 的 hook。允许之前，HerdrPulse 不显示 Codex 任务，收起栏会显示一个 Codex 标记。Codex 页第一行的“任务监测”可以看到跟踪是否正常。
 
 ## 主窗口
 
@@ -194,9 +194,9 @@ SSH 主机上的 Codex 任务（以及 Windows 上 WSL 里的 Codex 任务）也
 - **SSH 主机断开。** 确认用 `ssh <主机名>` 连接时不需要输入密码，然后在“远程”页点“重试”。
 - **设置里提示 Claude 的 TPS 为估算值。** 你自己或组织的遥测设置已经占用了 HerdrPulse 需要的同一项 Claude Code 功能，所以 HerdrPulse 保留了它们。速度改为估算，任务运行时仍会持续更新。这些设置移除后，HerdrPulse 会自动恢复。
 - **刚启动时速度偏高。** 第一次读数可能包含之前的输出，稍后就会恢复正常。
-- **在 Windows 上任务停止更新，HerdrPulse 提示重新打开。** 重新打开 HerdrPulse 即可。也请[提交 issue](https://github.com/RyanZhangNTU/codex-pacer/issues)，附上 `%LOCALAPPDATA%\CodexPacer\CrashLogs` 里最新的文件，其中不含任务内容。
+- **在 Windows 上任务停止更新，HerdrPulse 提示重新打开。** 重新打开 HerdrPulse 即可。也请[提交 issue](https://github.com/wassryan/Herder-Pacer-Plugin/issues)，附上 `%LOCALAPPDATA%\CodexPacer\CrashLogs` 里最新的文件，其中不含任务内容。
 - **Windows 提示无法识别安装包。** 点**更多信息 → 仍要运行**。安装包暂未做代码签名。
-- **其他问题。** [提交 issue](https://github.com/RyanZhangNTU/codex-pacer/issues)，写明 HerdrPulse 和系统版本以及复现步骤。截图时请隐去私密的任务标题和账号信息。
+- **其他问题。** [提交 issue](https://github.com/wassryan/Herder-Pacer-Plugin/issues)，写明 HerdrPulse 和系统版本以及复现步骤。截图时请隐去私密的任务标题和账号信息。
 
 ## 卸载
 

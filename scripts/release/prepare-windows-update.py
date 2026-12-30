@@ -34,9 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sparkle_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = "RyanZhangNTU/codex-pacer"
+REPOSITORY = "wassryan/Herder-Pacer-Plugin"
 NAMESPACE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
-PACER_NAMESPACE = "urn:codex-pacer:windows-update"
+PACER_NAMESPACE = "urn:herdrpulse:windows-update"
 XML_LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"
 FEED = "appcast-windows.xml"
 SIGNATURE_PREFIX = b"<!-- pacer-feed-ed25519:"
@@ -53,15 +53,15 @@ def enabled():
 
 
 def asset_name(version, architecture):
-    return f"Codex-Pacer-{version}-windows-{architecture}-setup.exe"
+    return f"HerdrPulse-{version}-windows-{architecture}-setup.exe"
 
 
 def manifest_name(version, architecture):
-    return f"Codex-Pacer-{version}-windows-{architecture}-manifest.json"
+    return f"HerdrPulse-{version}-windows-{architecture}-manifest.json"
 
 
 def patch_name(version, architecture, base_version):
-    return f"Codex-Pacer-{version}-windows-{architecture}-update-from-{base_version}.exe"
+    return f"HerdrPulse-{version}-windows-{architecture}-update-from-{base_version}.exe"
 
 
 def unpack(asset):
@@ -138,7 +138,7 @@ def build_feed(version, build, notes, assets, minimum):
     from (the base build) and baseManifestSHA256."""
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Codex Pacer"
+    ET.SubElement(channel, "title").text = "HerdrPulse"
     prefix = f"https://github.com/{REPOSITORY}/releases/download/v{quote(version, safe='')}/"
     for asset in assets:
         architecture, name, length, signature, manifest, patch = unpack(asset)

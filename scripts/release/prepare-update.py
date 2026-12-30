@@ -15,8 +15,8 @@ import xml.etree.ElementTree as ET
 
 import sparkle_key
 
-REPOSITORY = "RyanZhangNTU/codex-pacer"
-KEY_ACCOUNT = "com.codexpacer.app"
+REPOSITORY = "wassryan/Herder-Pacer-Plugin"
+KEY_ACCOUNT = "com.wassryan.herdrpulse"
 NAMESPACE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 XML_LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"
 ET.register_namespace("sparkle", NAMESPACE)
@@ -55,7 +55,7 @@ def validate_appcast(feed, archive, version, build, download_url):
 def validate_configuration(info, tools):
     expected_feed = f"https://github.com/{REPOSITORY}/releases/latest/download/appcast.xml"
     if info.get("CFBundleIdentifier") != KEY_ACCOUNT or info.get("SUFeedURL") != expected_feed:
-        raise ValueError("Release application identity and update feed must match Codex Pacer.")
+        raise ValueError("Release application identity and update feed must match HerdrPulse.")
     version, build = info["CFBundleShortVersionString"], info["CFBundleVersion"]
     if not build.isdigit() or int(build) < 1:
         raise ValueError("Pacer requires a monotonically increasing integer build number.")

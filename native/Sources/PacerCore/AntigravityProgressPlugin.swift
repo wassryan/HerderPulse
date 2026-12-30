@@ -10,12 +10,13 @@ package protocol ProgressPluginStorage: ClaudeHookStorage {
 package enum ProgressPluginRemovalError: Error { case inUse }
 
 package struct AntigravityProgressPlugin {
-    static let folder = "codex-pacer"
-    package static let server = folder + "_" + CodexProgressEvidence.server
-    static let toolTarget = server + "/" + CodexProgressEvidence.tool
+    static let folder = "herdrpulse"
+    private static let mcpServer = "progress"
+    package static let server = folder + "_" + mcpServer
+    package static let toolTarget = server + "/" + CodexProgressEvidence.tool
     static let rule = Data((ProgressPrompt.ask(tool: "`call_mcp_tool` with ServerName `" + server +
         "`, ToolName `report_progress` and Arguments `{\"percent\": N}`", deferred: false) + "\n").utf8)
-    static let manifest = Data("{\"name\":\"codex-pacer\"}\n".utf8)
+    static let manifest = Data("{\"name\":\"herdrpulse\"}\n".utf8)
 
     let target: LocalHarnessProgressSetup.Target
     let storage: any ProgressPluginStorage
@@ -61,7 +62,7 @@ package struct AntigravityProgressPlugin {
     }
     var recordedCommand: CodexProgressCommand? { try? record()?.command }
     private func configuration(_ command: CodexProgressCommand) throws -> Data {
-        try JSONSerialization.data(withJSONObject: ["mcpServers": [CodexProgressEvidence.server:
+        try JSONSerialization.data(withJSONObject: ["mcpServers": [Self.mcpServer:
             ["command": command.executable, "args": command.arguments] as [String: Any]]], options: [.sortedKeys, .withoutEscapingSlashes]) + Data([10])
     }
     /// Project the plugin switch and the effective grant from the same bounded read.

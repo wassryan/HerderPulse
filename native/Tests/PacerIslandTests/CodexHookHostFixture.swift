@@ -188,10 +188,10 @@ final class CodexHookHostFixture: ChildProcessLauncher, @unchecked Sendable {
         let layout = CodexHookPlugin.Layout(home: home)
         var tables = [
             "[features]\nhooks = true\nplugins = true",
-            "[marketplaces.codex-pacer-hooks]\nsource_type = 'local'\nsource = '\(layout.root.path)'"
+            "[marketplaces.herdrpulse-hooks]\nsource_type = 'local'\nsource = '\(layout.root.path)'"
         ]
         if let set {
-            tables.append("[plugins.\"pacer-hooks@codex-pacer-hooks\"]\nenabled = true")
+            tables.append("[plugins.\"herdrpulse-hooks@herdrpulse-hooks\"]\nenabled = true")
             if trusted {
                 tables += set.stateKeys.map {
                     "[hooks.state.'\($0)']\ntrusted_hash = 'handler'\ntrusted_content_hash = '\(hash)'"

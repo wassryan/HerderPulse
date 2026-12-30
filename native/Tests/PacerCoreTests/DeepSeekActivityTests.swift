@@ -259,7 +259,7 @@ final class DeepSeekActivityTests: XCTestCase {
             try storage.replace(patch, with: original, permissions: 0o600)
             XCTAssertEqual(apply(true), .ready)
             let installed = try storage.read(patch)
-            XCTAssertTrue(try text().contains("serverName: pacer_progress"))
+            XCTAssertTrue(try text().contains("serverName: herdrpulse_progress"))
             XCTAssertEqual(apply(true), .ready)
             XCTAssertEqual(try storage.read(patch), installed)
             XCTAssertNil(apply(false, checkOnly: true))
@@ -281,12 +281,12 @@ final class DeepSeekActivityTests: XCTestCase {
 
         // An earlier Pacer's entry and reporter are replaced in place, then removed.
         let older = "- insert: []\n", olderReporter = DeepSeekProgressSetup.reporterOwner + Data(" Older build.\n".utf8)
-        try storage.replace(patch, with: Data(("- id: other\n\n# BEGIN Codex Pacer DeepSeek progress " + DeepSeekProgressSetup.checksum(older.utf8) +
-            "\n" + older + "# END Codex Pacer DeepSeek progress\n").utf8), permissions: 0o600)
+        try storage.replace(patch, with: Data(("- id: other\n\n# BEGIN HerdrPulse DeepSeek progress " + DeepSeekProgressSetup.checksum(older.utf8) +
+            "\n" + older + "# END HerdrPulse DeepSeek progress\n").utf8), permissions: 0o600)
         try storage.replace(script, with: olderReporter, permissions: 0o600)
         XCTAssertEqual(apply(true), .ready)
-        XCTAssertTrue(try text().hasPrefix("- id: other\n\n# BEGIN Codex Pacer DeepSeek progress "))
-        XCTAssertTrue(try text().contains("serverName: pacer_progress")); XCTAssertFalse(try text().contains("insert: []"))
+        XCTAssertTrue(try text().hasPrefix("- id: other\n\n# BEGIN HerdrPulse DeepSeek progress "))
+        XCTAssertTrue(try text().contains("serverName: herdrpulse_progress")); XCTAssertFalse(try text().contains("insert: []"))
         let reporter = try storage.read(script)
         XCTAssertTrue(DeepSeekProgressSetup.ownsReporter(reporter)); XCTAssertNotEqual(reporter, olderReporter)
         XCTAssertNil(apply(false))

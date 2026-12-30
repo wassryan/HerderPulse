@@ -2,7 +2,7 @@
 
 ## Our standard
 
-We want Codex Pacer to be a respectful, constructive, and technically serious open-source project.
+We want HerdrPulse to be a respectful, constructive, and technically serious open-source project.
 
 Participants are expected to:
 

@@ -54,7 +54,7 @@ MANAGED_PLIST = 'com.anthropic.claudecode.plist'
 # enable and pre-approve its one tool. Turning it off removes exactly those.
 PROGRESS_TOOL = 'mcp__plugin_pacer_pacer__report_progress'
 PLUGIN_KEY = 'pacer@pacer'
-PLUGIN_DESCRIPTION = "Codex Pacer's progress ring and Codex for Claude."
+PLUGIN_DESCRIPTION = "HerdrPulse's progress ring and Codex for Claude."
 
 
 class Failure(Exception):
@@ -451,7 +451,7 @@ def set_plugin(value, manifest, wanted, root, progress_tool):
 def plugin_files(home, root, server_bytes):
     plugin = root / 'pacer'
     script = plugin / 'progress_mcp.py'
-    catalog = {'name': 'pacer', 'owner': {'name': 'Codex Pacer'},
+    catalog = {'name': 'pacer', 'owner': {'name': 'HerdrPulse'},
                'plugins': [{'name': 'pacer', 'source': './pacer', 'description': PLUGIN_DESCRIPTION}]}
     manifest = {'name': 'pacer', 'version': '1.0.0', 'description': PLUGIN_DESCRIPTION}
     if server_bytes:

@@ -7,10 +7,10 @@ import PacerCore
 /// Desktop loads a change when it next registers its executor; Pacer never
 /// signals Desktop's processes.
 public enum MacDurableProgressSetup {
-    private static let market = "codex-pacer-local"
-    private static let plugin = "pacer-progress"
+    private static let market = "herdrpulse-local"
+    private static let plugin = "herdrpulse-progress"
     private static let version = "1.0.0"
-    private static let marker = Data("codex-pacer-durable-progress-v1\n".utf8)
+    private static let marker = Data("herdrpulse-durable-progress-v1\n".utf8)
     private enum Result { case unchanged, changed, failed }
 
     public static func apply(home: URL, reporter: URL?, customExecutable: String) async -> Bool {
@@ -56,13 +56,13 @@ public enum MacDurableProgressSetup {
                 for directory in directories where !storage.exists(directory) { try storage.createDirectory(directory, permissions: 0o700) }
                 try mailbox.prepare()
                 let tool = CodexProgressCommand.durable(executable: reporter, home: home)
-                let server = try JSONSerialization.data(withJSONObject: ["mcpServers": ["pacer_progress": tool.value]], options: [.sortedKeys])
+                let server = try JSONSerialization.data(withJSONObject: ["mcpServers": ["herdrpulse_progress": tool.value]], options: [.sortedKeys])
                 try write(server, to: mcp, storage: storage)
                 try write(JSONSerialization.data(withJSONObject: [
-                    "name": plugin, "version": version, "description": "Progress reporting for Codex Pacer.", "mcpServers": "./.mcp.json"
+                    "name": plugin, "version": version, "description": "Progress reporting for HerdrPulse.", "mcpServers": "./.mcp.json"
                 ], options: [.sortedKeys]), to: pluginFile, storage: storage)
                 try write(JSONSerialization.data(withJSONObject: [
-                    "name": market, "interface": ["displayName": "Codex Pacer (local)"],
+                    "name": market, "interface": ["displayName": "HerdrPulse (local)"],
                     "plugins": [["name": plugin, "source": ["source": "local", "path": "./plugins/" + plugin],
                                  "policy": ["installation": "AVAILABLE", "authentication": "ON_INSTALL"]]]
                 ], options: [.sortedKeys]), to: marketFile, storage: storage)

@@ -252,9 +252,9 @@ final class ClaudeCodexDelegationTests: XCTestCase {
         /// Codex's record of an accepted `report_progress` call in a thread's turn.
         func report(_ id: Int, _ percent: Int) -> [String: Any] {
             ["type": "item_completed", "thread_id": thread(id), "turn_id": "t1", "item": [
-                "type": "McpToolCall", "id": "call-\(id)", "server": "pacer_progress", "tool": "report_progress",
+                "type": "McpToolCall", "id": "call-\(id)", "server": "herdrpulse_progress", "tool": "report_progress",
                 "arguments": ["percent": percent], "status": "completed",
-                "result": ["isError": false, "content": [["type": "text", "text": "pacer-progress:accepted"]]]]]
+                "result": ["isError": false, "content": [["type": "text", "text": "herdrpulse-progress:accepted"]]]]]
         }
         for (id, review) in [(1, false), (2, true)] {
             try (record("session_meta", meta(id, review: review)) + record("event_msg", ["type": "task_started", "turn_id": "t1"])
@@ -718,7 +718,7 @@ final class ClaudeCodexDelegationTests: XCTestCase {
         print(json.dumps(dict(type='thread.started', thread_id=%r)))
         """ % thread
         r.resolve_codex = lambda: [sys.executable, '-c', fake]
-        standing = 'Standing instructions from the user (set in Codex Pacer):\nstanding'
+        standing = 'Standing instructions from the user (set in HerdrPulse):\nstanding'
         for args, brief in [(['task'], 'first brief'), (['resume', thread], 'follow-up')]:
             with redirect_stdout(StringIO()) as output:
                 assert r.run_job(r.parse(args + [brief])) == 0

@@ -19,7 +19,7 @@ public protocol ActivityFileEvents: Sendable {
 /// late events; update can reattach entries invalidated by rename or deletion.
 public final class ActivityLogWatcher: @unchecked Sendable {
     private struct Watch { let identity: UUID; let source: any ActivityFileWatch }
-    private let queue = DispatchQueue(label: "com.codexpacer.request-log-watch", qos: .utility)
+    private let queue = DispatchQueue(label: "com.wassryan.herdrpulse.request-log-watch", qos: .utility)
     private let files: any PlatformFileSystem
     private let events: any ActivityFileEvents
     private var sources: [URL: Watch] = [:]

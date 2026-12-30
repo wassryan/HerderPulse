@@ -59,8 +59,8 @@ final class CodexHookTests: XCTestCase {
 
     func testThePluginDefinesTheFixedHooksAndOnlySessionEndWaits() throws {
         let files = try CodexHookPlugin.files(set: .full, command: "'/home/a/.codex/pacer/bin/codex-hook'", commandWindows: nil)
-        XCTAssertEqual(files.map(\.relativePath), [".agents/plugins/marketplace.json", "plugins/pacer-hooks/.codex-plugin/plugin.json",
-                                                   "plugins/pacer-hooks/hooks/hooks.json"])
+        XCTAssertEqual(files.map(\.relativePath), [".agents/plugins/marketplace.json", "plugins/herdrpulse-hooks/.codex-plugin/plugin.json",
+                                                   "plugins/herdrpulse-hooks/hooks/hooks.json"])
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: files[1].data) as? [String: Any])
         XCTAssertEqual(manifest["version"] as? String, "1.0.0", "A new version makes Codex ask the user to review every hook again")
         XCTAssertEqual(manifest["hooks"] as? String, "./hooks/hooks.json")

@@ -30,7 +30,7 @@ final class CodexProgressSetupTests: XCTestCase {
         return home
     }
     private func enable(_ home: URL, gate: CodexProgressSwitchGate, request: Int) -> Task<CodexProgressSetupStatus?, Never> {
-        let command = CodexProgressCommand.native(executable: URL(fileURLWithPath: "/Applications/Codex Pacer.app/Contents/MacOS/CodexPacerIsland"), home: home)
+        let command = CodexProgressCommand.native(executable: URL(fileURLWithPath: "/Applications/HerdrPulse.app/Contents/MacOS/HerdrPulse"), home: home)
         let script = Self.server, storage = storage
         return Task.detached {
             await CodexProgressSetup.apply(home: home, reporter: command, storage: storage, gate: gate, request: request, owns: { _ in true }) {

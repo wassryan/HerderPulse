@@ -19,7 +19,7 @@ public enum ProjectSupport {
     /// installer: the latest GitHub Release, and a download site that needs no
     /// GitHub access.
     public static let latestRelease = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest")!
-    public static let downloadMirror = URL(string: "https://pacer.bhgmz.com/")!
+    public static let downloadMirror = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/releases")!
     /// The link GitHub's own Star button uses when signed out. A signed-in browser
     /// goes straight to the project; a signed-out one signs in and then returns
     /// there, so either way the next click is Star.
@@ -28,7 +28,7 @@ public enum ProjectSupport {
     public static let featureRequest = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/issues/new?template=feature_request.yml")!
     public static let bugReport = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/issues/new?template=bug_report.yml")!
 
-    public static let donationLinks = [DonationLink(title: "Buy Me a Coffee", url: URL(string: "https://buymeacoffee.com/codexpacer")!)]
+    public static let donationLinks: [DonationLink] = []
     private static let codeResources = [(resource: "support-wechat", titleKey: "support.code.wechat", hintKey: "support.code.wechat_hint")]
 
     /// The QQ group: a number to copy and, when its image ships, a code to scan

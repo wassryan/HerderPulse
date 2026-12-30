@@ -29,11 +29,11 @@ internal static class SettingsPageUnitChecks
         }
         Check(!SettingsPagePolicy.OpenPricing("en", _ => throw new InvalidOperationException()), "A failed browser launch is reported");
 
-        var catalog = Catalog("https://github.com/RyanZhangNTU/codex-pacer");
+        var catalog = Catalog("https://github.com/wassryan/Herder-Pacer-Plugin");
         var backend = new ShareBackend(); int created = 0;
         using var share = new SupportShareSession(() => { created++; return backend; });
         Check(!share.Show(IntPtr.Zero, catalog, UiText.For(false)) && created == 0, "Sharing requires a live owner before creating a system object");
-        foreach (string invalid in new[] { "", "http://github.com/RyanZhangNTU/codex-pacer", "https://github.com/other/private", "https://github.com/RyanZhangNTU/codex-pacer?task=private", "https://github.com/RyanZhangNTU/codex-pacer#private", "https://user@github.com/RyanZhangNTU/codex-pacer" })
+        foreach (string invalid in new[] { "", "http://github.com/wassryan/Herder-Pacer-Plugin", "https://github.com/other/private", "https://github.com/wassryan/Herder-Pacer-Plugin?task=private", "https://github.com/wassryan/Herder-Pacer-Plugin#private", "https://user@github.com/wassryan/Herder-Pacer-Plugin" })
             Check(!share.Show(new(7), Catalog(invalid), UiText.For(false)) && created == 0, "Untrusted or content-bearing links never reach the share backend");
         foreach (bool chinese in new[] { false, true })
         {

@@ -3,7 +3,7 @@ import XCTest
 @testable import PacerCore
 
 final class CodexHookConfigReaderTests: XCTestCase {
-    private let stop = "pacer-hooks@codex-pacer-hooks:hooks/hooks.json:stop:0:0"
+    private let stop = "herdrpulse-hooks@herdrpulse-hooks:hooks/hooks.json:stop:0:0"
 
     private func parse(_ text: String) throws -> CodexHookConfig {
         try CodexHookConfigReader.parse(Data(text.utf8)).get()
@@ -16,7 +16,7 @@ final class CodexHookConfigReaderTests: XCTestCase {
     func testKeysFollowTheInstalledEventsAndHandlerIndices() {
         let legacy = ["user_prompt_submit", "stop", "interrupt", "permission_request", "subagent_start", "subagent_stop", "session_end"]
         func keys(_ names: [String]) -> Set<String> {
-            Set(names.map { "pacer-hooks@codex-pacer-hooks:hooks/hooks.json:\($0):0:0" })
+            Set(names.map { "herdrpulse-hooks@herdrpulse-hooks:hooks/hooks.json:\($0):0:0" })
         }
         XCTAssertEqual(Set(CodexHookSet.legacy.stateKeys), keys(legacy))
         XCTAssertEqual(Set(CodexHookSet.full.stateKeys), keys(legacy + ["pre_compact", "post_compact"]))
@@ -26,13 +26,13 @@ final class CodexHookConfigReaderTests: XCTestCase {
         let document = #"""
         [ 'features' ] # optional feature flags
         'plugins' = true
-        [plugins . "pacer-hooks@codex-pacer-hooks"]
+        [plugins . "herdrpulse-hooks@herdrpulse-hooks"]
         "en\u0061bled" = true
-        ["marketplaces".'codex-pacer-hooks']
+        ["marketplaces".'herdrpulse-hooks']
         source_type = "loc\u0061l"
         source = '\\?\C:\Users\u\.codex\pacer\codex-hooks\marketplace'
         auto_update = false
-        [hooks.state.'pacer-hooks@codex-pacer-hooks:hooks/hooks.json:stop:0:0']
+        [hooks.state.'herdrpulse-hooks@herdrpulse-hooks:hooks/hooks.json:stop:0:0']
         trusted_hash = "a#b\t\\\"\b\f\r\n\U0001F680" # the first hash is inside quotes
         trusted_content_hash = 'C:\future\hash#1'
         """#
@@ -59,16 +59,16 @@ final class CodexHookConfigReaderTests: XCTestCase {
     }
 
     func testUnsupportedDefinitionsNeverProduceAPartialProjection() {
-        let plugin = "[plugins.'pacer-hooks@codex-pacer-hooks']\n"
+        let plugin = "[plugins.'herdrpulse-hooks@herdrpulse-hooks']\n"
         let trust = "[hooks.state.'\(stop)']\n"
         for document in [
             "features.plugins = true", "[features]\nplugins.subfield = true", "[features.plugins]",
-            "plugins = {}", "[plugins]\n'pacer-hooks@codex-pacer-hooks' = { enabled = true }",
+            "plugins = {}", "[plugins]\n'herdrpulse-hooks@herdrpulse-hooks' = { enabled = true }",
             "[hooks]\nstate = {}", "[hooks.state]\n'\(stop)'.enabled = true",
-            "[[hooks]]", "[[hooks.state]]", "[[hooks.state.'\(stop)']]", "[[marketplaces.'codex-pacer-hooks']]",
+            "[[hooks]]", "[[hooks.state]]", "[[hooks.state.'\(stop)']]", "[[marketplaces.'herdrpulse-hooks']]",
             "[plugins]\n[plugins]", "[features]\nhooks = true\n'hooks' = false",
             plugin + "enabled = true\n" + plugin, plugin + "enabled = 'true'", plugin + "extra = true",
-            "[marketplaces.codex-pacer-hooks]\nauto_update = 1", "[marketplaces.codex-pacer-hooks.extra]",
+            "[marketplaces.herdrpulse-hooks]\nauto_update = 1", "[marketplaces.herdrpulse-hooks.extra]",
             trust + "trusted_hash = ''", trust + "trusted_content_hash = true", trust + "scope = 'user'",
             trust + "enabled = true\n'enabled' = false",
             "[hooks.state.'\(stop.replacingOccurrences(of: ":stop:", with: ":new_event:"))']",
@@ -104,9 +104,9 @@ final class CodexHookConfigReaderTests: XCTestCase {
         name = "b"
         [plugins]
         "other@market".enabled = false
-        [plugins."pacer-hooks@codex-pacer-hooks"]
+        [plugins."herdrpulse-hooks@herdrpulse-hooks"]
         enabled = true
-        [marketplaces.codex-pacer-hooks]
+        [marketplaces.herdrpulse-hooks]
         source_type = "local"
         source = "/home/u/.codex/pacer/codex-hooks/marketplace"
         [hooks.state."\(stop)"]
@@ -124,7 +124,7 @@ final class CodexHookConfigReaderTests: XCTestCase {
             assertUnsupported("[features]\n\(reserved).sub = true")
             assertUnsupported("features.\(reserved).sub = true")
         }
-        assertUnsupported("[features]\nhooks = true\n[other]\n[plugins]\n'pacer-hooks@codex-pacer-hooks'.enabled = false")
+        assertUnsupported("[features]\nhooks = true\n[other]\n[plugins]\n'herdrpulse-hooks@herdrpulse-hooks'.enabled = false")
         assertUnsupported("hooks.state.'\(stop)'.enabled = false")
     }
 
@@ -138,7 +138,7 @@ final class CodexHookConfigReaderTests: XCTestCase {
     }
 
     func testDigestUsesLengthsAndDistinguishesAbsentFlagsAndEmptyStrings() throws {
-        let market = "[marketplaces.codex-pacer-hooks]\n"
+        let market = "[marketplaces.herdrpulse-hooks]\n"
         let first = try parse(market + "source_type = 'a+'\nsource = 'b'")
         let second = try parse(market + "source_type = 'a'\nsource = '+b'")
         XCTAssertNotEqual(first.digest(for: .legacy), second.digest(for: .legacy))

@@ -110,7 +110,7 @@ public struct TaskProgressReporter {
                durableReceipts.count < 64 {
                 durableReceipts.append(receipt)
             }
-            let text = valid ? CodexProgressEvidence.acknowledgment : active ? "Expected an integer from 0 to 100." : "Pacer task progress is disabled."
+            let text = valid ? CodexProgressEvidence.acknowledgment : active ? "Expected an integer from 0 to 100." : "HerdrPulse task progress is disabled."
             reply["result"] = ["content": [["type": "text", "text": text]], "isError": !valid]
         default: reply["error"] = ["code": -32601, "message": "Method not found"]
         }
@@ -240,7 +240,7 @@ public enum CodexProgressSetup {
 public struct CodexProgressCommand: Codable, Equatable, Sendable {
     public let executable: String
     public let arguments: [String]
-    private static let owner = ["PACER_CODEX_PROGRESS_OWNER": "codex-pacer-progress-v2"]
+    private static let owner = ["HERDRPULSE_CODEX_PROGRESS_OWNER": "herdrpulse-progress-v2"]
     /// Codex defers MCP tools for models whose metadata supports tool search: the
     /// tool waits behind `tool_search`, and code-mode models are not told about it
     /// unless an experiment describes deferred tools. A provider that uses an OpenAI

@@ -20,8 +20,8 @@ namespace CodexPacer.Windows;
 internal sealed class UpdateRecoveryView : StackPanel
 {
     internal enum Kind { Check, Download }
-    internal static readonly Uri LatestRelease = new("https://github.com/RyanZhangNTU/codex-pacer/releases/latest");
-    internal static readonly Uri DownloadMirror = new("https://pacer.bhgmz.com/");
+    internal static readonly Uri LatestRelease = new("https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest");
+    internal static readonly Uri DownloadMirror = new("https://github.com/wassryan/Herder-Pacer-Plugin/releases");
     internal const string QqGroup = "1131553244";
     private readonly UiText ui;
     private readonly Func<Uri, bool> open;
@@ -129,7 +129,7 @@ internal sealed class UpdateRecoveryView : StackPanel
 
     /// The installer for this computer's architecture, as each GitHub Release names it.
     internal static string InstallerSuffix() => "windows-" + Architecture() + "-setup.exe";
-    internal static string InstallerName(string version) => "Codex-Pacer-" + version + "-" + InstallerSuffix();
+    internal static string InstallerName(string version) => "HerdrPulse-" + version + "-" + InstallerSuffix();
     private static string Architecture() => RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.Arm64 ? "arm64" : "x64";
     /// The QQ group's code ships in Core's resources, next to the app or beside the engine.
     internal static string? QqCodeImage()

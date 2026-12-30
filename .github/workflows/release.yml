@@ -224,7 +224,7 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           output="output/releases/$VERSION"
-          tar -cf "$RUNNER_TEMP/mac-release.tar" -C "$output" "Codex-Pacer-$VERSION-universal.dmg" build.json sparkle-tools
+          tar -cf "$RUNNER_TEMP/mac-release.tar" -C "$output" "HerdrPulse-$VERSION-universal.dmg" build.json sparkle-tools
       - name: Upload the DMG
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
@@ -290,7 +290,7 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           output="output/releases/$VERSION"
-          dmg="$output/Codex-Pacer-$VERSION-universal.dmg"
+          dmg="$output/HerdrPulse-$VERSION-universal.dmg"
           (cd "$output" && shasum -a 256 -c SHA256SUMS.txt)
           python3 scripts/release/prepare-update.py --verify --info-plist native/Info.plist --archive "$dmg" --tools "$output/sparkle-tools"
           python3 scripts/release/prepare-windows-update.py --verify --output "$output" --tools "$output/sparkle-tools"

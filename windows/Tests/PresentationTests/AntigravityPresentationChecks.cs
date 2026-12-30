@@ -164,7 +164,7 @@ internal static class AntigravityPresentationChecks
     }
 
     private static readonly AntigravityApprovalCard EnglishCard = new("Permission", "Allow using this MCP tool?",
-        "codex-pacer_pacer_progress/report_progress", "Yes, allow this time", "Yes, and always allow in this conversation",
+        "herdrpulse_progress/report_progress", "Yes, allow this time", "Yes, and always allow in this conversation",
         "Yes, and always allow", "Deny", "No", "(tell the agent what to do instead)", "Skip", "Submit");
 
     private static void CheckPicture(DependencyObject parent, AntigravityApprovalCard card)

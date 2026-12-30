@@ -194,8 +194,8 @@ final class WorkBuddyHarnessTests: XCTestCase {
         let transcript = workspace.appendingPathComponent(session + ".jsonl")
         let lines = """
             {"type":"message","role":"user","sessionId":"\(session)","id":"u1","timestamp":\(updated - 7000),"providerData":{"conversationRequestId":"r1","startsNewUserRequest":true}}
-            {"type":"function_call","sessionId":"\(session)","id":"p1","parentId":"u1","callId":"pacer1","timestamp":\(updated - 6000),"name":"mcp__pacer_progress__report_progress","arguments":{"percent":43},"providerData":{"conversationRequestId":"r1"}}
-            {"type":"function_call_result","status":"completed","sessionId":"\(session)","id":"p2","parentId":"p1","callId":"pacer1","timestamp":\(updated - 5000),"output":{"type":"text","text":"pacer-progress:accepted"},"providerData":{"conversationRequestId":"r1"}}
+            {"type":"function_call","sessionId":"\(session)","id":"p1","parentId":"u1","callId":"pacer1","timestamp":\(updated - 6000),"name":"mcp__herdrpulse_progress__report_progress","arguments":{"percent":43},"providerData":{"conversationRequestId":"r1"}}
+            {"type":"function_call_result","status":"completed","sessionId":"\(session)","id":"p2","parentId":"p1","callId":"pacer1","timestamp":\(updated - 5000),"output":{"type":"text","text":"herdrpulse-progress:accepted"},"providerData":{"conversationRequestId":"r1"}}
             {"type":"function_call","sessionId":"\(session)","id":"q1","parentId":"p2","callId":"ask1","timestamp":\(updated - 2000),"name":"AskUserQuestion","providerData":{"conversationRequestId":"r1"}}
 
             """
@@ -309,19 +309,19 @@ final class WorkBuddyHarnessTests: XCTestCase {
         try write(["type": "function_call", "name": "TodoWrite", "id": "todo", "parentId": "start", "callId": "todo-call",
                    "arguments": ["todos": [["status": "completed"]]]])
         try write(["type": "function_call_result", "status": "completed", "id": "todo-result", "parentId": "todo",
-                   "callId": "todo-call", "output": ["type": "text", "text": "pacer-progress:accepted"]])
+                   "callId": "todo-call", "output": ["type": "text", "text": "herdrpulse-progress:accepted"]])
         XCTAssertNil(transcript.turn?.progress)
         try write(["type": "function_call", "name": "DeferExecuteTool", "id": "progress", "parentId": "todo-result", "callId": "report-call",
-                   "arguments": #"{"toolName":"mcp__pacer_progress__report_progress","params":{"percent":37}}"#])
+                   "arguments": #"{"toolName":"mcp__herdrpulse_progress__report_progress","params":{"percent":37}}"#])
         XCTAssertNil(transcript.turn?.progress)
         try write(["type": "function_call_result", "status": "completed", "id": "report-result", "parentId": "progress", "callId": "report-call",
-                   "output": ["type": "text", "text": "pacer-progress:accepted"]], milliseconds: -20)
+                   "output": ["type": "text", "text": "herdrpulse-progress:accepted"]], milliseconds: -20)
         XCTAssertEqual(transcript.turn?.progress?.percent, 37)
         XCTAssertEqual(transcript.turn?.progress?.at, at)
-        try write(["type": "function_call", "name": "mcp__pacer_progress__report_progress", "id": "bad", "parentId": "report-result",
+        try write(["type": "function_call", "name": "mcp__herdrpulse_progress__report_progress", "id": "bad", "parentId": "report-result",
                    "callId": "report-bad", "arguments": ["percent": 99]])
         try write(["type": "function_call_result", "status": "failed", "id": "bad-result", "parentId": "bad",
-                   "callId": "report-bad", "output": ["type": "text", "text": "pacer-progress:accepted"]])
+                   "callId": "report-bad", "output": ["type": "text", "text": "herdrpulse-progress:accepted"]])
         XCTAssertEqual(transcript.turn?.progress?.percent, 37)
     }
 
@@ -354,9 +354,9 @@ final class WorkBuddyHarnessTests: XCTestCase {
         XCTAssertNil(before?.currentProgress)
 
         let report = try event("function_call", "call", "user", -2000, ["callId": "p1", "name": "DeferExecuteTool",
-            "arguments": ["toolName": "mcp__pacer_progress__report_progress", "params": ["percent": 40]]])
+            "arguments": ["toolName": "mcp__herdrpulse_progress__report_progress", "params": ["percent": 40]]])
         let result = try event("function_call_result", "result", "call", -1900, ["callId": "p1", "status": "completed",
-            "output": ["type": "text", "text": "pacer-progress:accepted"]])
+            "output": ["type": "text", "text": "herdrpulse-progress:accepted"]])
         let handle = try FileHandle(forWritingTo: file)
         _ = try handle.seekToEnd(); try handle.write(contentsOf: report + result); try handle.close()
         var shown: Int?

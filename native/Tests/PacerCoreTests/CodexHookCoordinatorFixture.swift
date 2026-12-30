@@ -166,7 +166,7 @@ actor HookTestServer {
             value = ["data": [["cwd": home.path, "hooks": rows, "errors": []]]]
         case .marketplaceAdd(let root):
             XCTAssertEqual(root.path, layout.root.path)
-            let remaining = document.replacingOccurrences(of: #"(?ms)^\[marketplaces\.codex-pacer-hooks\].*?(?=^\[|\z)"#,
+            let remaining = document.replacingOccurrences(of: #"(?ms)^\[marketplaces\.herdrpulse-hooks\].*?(?=^\[|\z)"#,
                                                          with: "", options: .regularExpression)
             try p.write(Data((remaining + "\n" + p.tables[2]).utf8), config)
             value = ["marketplaceName": CodexHookPlugin.market, "installedRoot": root.path]

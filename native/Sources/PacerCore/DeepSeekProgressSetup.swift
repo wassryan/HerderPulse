@@ -16,15 +16,15 @@ public enum DeepSeekProgressSetup {
         public init(home: URL, enabled: Bool) { self.home = home; self.enabled = enabled }
     }
 
-    private static let begin = "# BEGIN Codex Pacer DeepSeek progress"
-    private static let end = "# END Codex Pacer DeepSeek progress"
+    private static let begin = "# BEGIN HerdrPulse DeepSeek progress"
+    private static let end = "# END HerdrPulse DeepSeek progress"
     /// Saves an empty file or empty sequence the entry replaced, so disabling restores it.
-    private static let original = "# Codex Pacer original patch: "
+    private static let original = "# HerdrPulse original patch: "
     private static let on = Data("on\n".utf8)
     private static let maximumPatchBytes = 256 * 1024
     private static let newline = UInt8(ascii: "\n")
-    /// The first line of every reporter Pacer ships.
-    static let reporterOwner = Data("// Codex Pacer DeepSeek progress reporter.".utf8)
+    /// The first line of every reporter HerdrPulse ships.
+    static let reporterOwner = Data("// HerdrPulse DeepSeek progress reporter.".utf8)
 
     static func folder(_ home: URL) -> URL {
         home.appendingPathComponent("pacer", isDirectory: true).appendingPathComponent("deepseek-progress", isDirectory: true)
@@ -107,7 +107,7 @@ public enum DeepSeekProgressSetup {
         let arguments = String(decoding: try encoder.encode([script.path]), as: UTF8.self)
         let body = """
         - insert:
-            - id: pacer-deepseek-progress
+            - id: herdrpulse-deepseek-progress
               name: '@deepseek-ai/dsh-mcp-client'
               config:
                 serverName: \(CodexProgressEvidence.server)
@@ -173,7 +173,7 @@ public enum DeepSeekProgressSetup {
             return rest.isEmpty ? .remove : .write(rest)
         case .none:
             guard enabled else { return .keep }
-            guard data.range(of: Data("pacer-deepseek-progress".utf8)) == nil,
+            guard data.range(of: Data("herdrpulse-deepseek-progress".utf8)) == nil,
                   data.range(of: Data(CodexProgressEvidence.server.utf8)) == nil,
                   let text = String(data: data, encoding: .utf8) else { return .conflict }
             let bare = text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text

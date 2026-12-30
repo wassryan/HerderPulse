@@ -22,7 +22,7 @@ namespace CodexPacer.Windows;
 /// </remarks>
 internal sealed class EngineCrashLog
 {
-    internal const string Folder = "CrashLogs", Prefix = "engine-crash-", Title = "Codex Pacer engine crash report 1";
+    internal const string Folder = "CrashLogs", Prefix = "engine-crash-", Title = "HerdrPulse engine crash report 1";
     internal const int Kept = 10;
     internal string Directory { get; }
     internal string Version { get; }

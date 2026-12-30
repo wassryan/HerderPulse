@@ -86,8 +86,8 @@ final class SharedHookInstallerTests: XCTestCase {
     }
     func testLocalHarnessProgressSetupPreservesOtherConnectorsAndRevokesOnDisable() throws {
         let (home, storage, _) = fixture(), config = home.appendingPathComponent("mcp.json")
-        let flag = home.appendingPathComponent("pacer-progress/enabled")
-        let rule = home.appendingPathComponent("rules/codex-pacer-progress.mdc")
+        let flag = home.appendingPathComponent("herdrpulse-progress/enabled")
+        let rule = home.appendingPathComponent("rules/herdrpulse-progress.mdc")
         let otherRule = home.appendingPathComponent("rules/user.mdc")
         let reporter = home.appendingPathComponent("Pacer Engine.exe").path
         let target = LocalHarnessProgressSetup.Target(home: home, configFile: "mcp.json", reporter: reporter, enabled: true, ruleDirectory: "rules")
@@ -98,8 +98,8 @@ final class SharedHookInstallerTests: XCTestCase {
         let configured = try object(config, storage)
         let servers = try XCTUnwrap(configured["mcpServers"] as? [String: [String: Any]])
         XCTAssertEqual(servers["other"]?["command"] as? String, "fixture")
-        XCTAssertEqual(servers["pacer_progress"]?["command"] as? String, reporter)
-        XCTAssertEqual(servers["pacer_progress"]?["args"] as? [String], ["--task-progress-mcp", "--pacer-progress-flag", flag.path])
+        XCTAssertEqual(servers["herdrpulse_progress"]?["command"] as? String, reporter)
+        XCTAssertEqual(servers["herdrpulse_progress"]?["args"] as? [String], ["--task-progress-mcp", "--herdrpulse-progress-flag", flag.path])
         XCTAssertEqual(configured["extra"] as? [Int], [1, 2])
         XCTAssertEqual(storage.files[flag], LocalHarnessProgressSetup.on)
         XCTAssertTrue(String(decoding: try storage.read(rule), as: UTF8.self).contains("alwaysApply: true"))
@@ -112,7 +112,7 @@ final class SharedHookInstallerTests: XCTestCase {
         XCTAssertNil(storage.files[flag])
         XCTAssertNil(storage.files[rule]); XCTAssertEqual(storage.files[otherRule], Data("User rule".utf8))
         XCTAssertEqual((try object(config, storage)["mcpServers"] as? [String: Any])?.keys.sorted(), ["other"])
-        let foreign = Data(#"{"mcpServers":{"pacer_progress":{"command":"someone-else"}}}"#.utf8)
+        let foreign = Data(#"{"mcpServers":{"herdrpulse_progress":{"command":"someone-else"}}}"#.utf8)
         storage.files[config] = foreign
         XCTAssertEqual(LocalHarnessProgressSetup.apply(target, storage: storage), .conflict)
         XCTAssertEqual(storage.files[config], foreign)
@@ -127,13 +127,13 @@ final class SharedHookInstallerTests: XCTestCase {
         let config = home.appendingPathComponent("mcp.json")
         let approvals = home.appendingPathComponent("mcp-approvals.json")
         let policy = home.appendingPathComponent("mcp-tool-policy.json")
-        let reporter = "C:/Program Files/Codex Pacer/PacerEngine.exe"
+        let reporter = "C:/Program Files/HerdrPulse/PacerEngine.exe"
         let target = LocalHarnessProgressSetup.Target(home: home, configFile: "mcp.json", reporter: reporter, enabled: true)
         let flag = LocalHarnessProgressSetup.flag(home)
-        let arguments = ["--task-progress-mcp", "--pacer-progress-flag", flag.path]
+        let arguments = ["--task-progress-mcp", "--herdrpulse-progress-flag", flag.path]
         let status = { LocalHarnessProgressSetup.inspect(target, storage: storage, connection: WorkBuddyHarness.progressConnection) }
         func connector(disabled: Bool) throws -> Data {
-            try JSONSerialization.data(withJSONObject: ["mcpServers": ["pacer_progress": [
+            try JSONSerialization.data(withJSONObject: ["mcpServers": ["herdrpulse_progress": [
                 "type": "stdio", "command": reporter, "args": arguments, "disabled": disabled
             ]]])
         }
@@ -146,11 +146,11 @@ final class SharedHookInstallerTests: XCTestCase {
         let expected = CompletionDismissalStore.hex(SHA256.hash(data: Data(material.utf8)))
         storage.files[approvals] = Data("{\"\(expected)::some_other_tool\":1}".utf8)
         XCTAssertEqual(status(), .needsTrust)
-        storage.files[approvals] = Data("{\"\(expected)::some_other_tool\":1,\"old::pacer_progress\":2}".utf8)
+        storage.files[approvals] = Data("{\"\(expected)::some_other_tool\":1,\"old::herdrpulse_progress\":2}".utf8)
         XCTAssertEqual(status(), .retrust, "An approval of an earlier command means a Pacer update changed the tool")
-        storage.files[approvals] = Data("{\"\(expected)::pacer_progress\":1770000000000}".utf8)
+        storage.files[approvals] = Data("{\"\(expected)::herdrpulse_progress\":1770000000000}".utf8)
         XCTAssertEqual(status(), .trusted)
-        storage.files[policy] = Data(#"{"version":1,"disabledTools":{"pacer_progress":["report_progress"]}}"#.utf8)
+        storage.files[policy] = Data(#"{"version":1,"disabledTools":{"herdrpulse_progress":["report_progress"]}}"#.utf8)
         XCTAssertEqual(status(), .toolDisabled)
         storage.files[config] = try connector(disabled: true)
         XCTAssertEqual(status(), .disabled)
@@ -194,7 +194,7 @@ final class SharedHookInstallerTests: XCTestCase {
         let off = LocalHarnessProgressSetup.Target(home: home, configFile: "mcp.json", reporter: reporter, enabled: false, ruleDirectory: "rules")
         XCTAssertEqual(LocalHarnessProgressSetup.apply(on, storage: storage), .configured)
         XCTAssertTrue(LocalHarnessProgressSetup.markReported(home, storage: storage))
-        let rule = home.appendingPathComponent("rules", isDirectory: true).appendingPathComponent("codex-pacer-progress.mdc")
+        let rule = home.appendingPathComponent("rules", isDirectory: true).appendingPathComponent("herdrpulse-progress.mdc")
         let config = home.appendingPathComponent("mcp.json")
         XCTAssertNotNil(storage.files[rule])
         storage.files[config] = Data("{ damaged".utf8)

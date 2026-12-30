@@ -46,7 +46,7 @@ internal static class GuideControlChecks
     private static void CheckProgressGuideFloat()
     {
         var card = JsonSerializer.Deserialize<AntigravityApprovalCard>("""
-            {"permission":"Permission","title":"Allow using this MCP tool?","resource":"codex-pacer_pacer_progress/report_progress",
+            {"permission":"Permission","title":"Allow using this MCP tool?","resource":"herdrpulse_progress/report_progress",
              "once":"Yes, allow this time","conversation":"Yes, and always allow in this conversation","always":"Yes, and always allow",
              "deny":"Deny","no":"No","noHint":"(tell the agent what to do instead)","skip":"Skip","submit":"Submit"}
             """, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });

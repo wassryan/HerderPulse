@@ -49,7 +49,7 @@ private struct Step {
         }
         if interaction == "pacer" || interaction == "other-action" {
             let action = interaction == "pacer" ? "mcp" : "mcp-extra"
-            object["requestedInteraction"] = ["permission": ["resource": ["action": action, "target": "codex-pacer_pacer_progress/report_progress"]]]
+            object["requestedInteraction"] = ["permission": ["resource": ["action": action, "target": "herdrpulse_progress/report_progress"]]]
         } else if interaction == "mcp" {
             object["requestedInteraction"] = ["permission": ["resource": ["action": "mcp", "target": "private-tool-sentinel"]]]
         } else if let interaction { object["requestedInteraction"] = [interaction: ["text": "private-question-sentinel"]] }
@@ -349,7 +349,7 @@ final class AntigravityTests: XCTestCase {
     private let input = Step("USER_INPUT", "DONE", 1)
     private let planner = Step("PLANNER_RESPONSE", "DONE", 2)
 
-    private func report(_ percent: String, at second: Int, status: String = "DONE", server: String = "codex-pacer_pacer_progress",
+    private func report(_ percent: String, at second: Int, status: String = "DONE", server: String = "herdrpulse_progress",
                         tool: String = "report_progress", type: String = "GENERIC") -> Step {
         var step = Step(type, status, second)
         step.arguments = ["ServerName": server, "ToolName": tool, "Arguments": percent]
@@ -553,7 +553,7 @@ final class AntigravityTests: XCTestCase {
                 XCTAssertEqual(setup.example != nil, setup.stage == .newConversation)
                 let card = try XCTUnwrap(setup.approvalCard)
                 XCTAssertEqual(card.title, "Allow using this MCP tool?")
-                XCTAssertEqual(card.resource, "codex-pacer_pacer_progress/report_progress")
+                XCTAssertEqual(card.resource, "herdrpulse_progress/report_progress")
                 XCTAssertEqual(card.choices, ["Yes, allow this time", "Yes, and always allow in this conversation", "Yes, and always allow", "No"])
                 XCTAssertEqual(card.noHint, "(tell the agent what to do instead)")
                 XCTAssertEqual(card.skip, "Skip")

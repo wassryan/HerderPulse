@@ -55,8 +55,8 @@ struct HookProfile: Sendable {
         #endif
         return [
             "[features]\nhooks = true\nplugins = true",
-            "[plugins.\"pacer-hooks@codex-pacer-hooks\"]\nenabled = true",
-            "[marketplaces.codex-pacer-hooks]\nsource_type = 'local'\nsource = '\(source)'"
+            "[plugins.\"herdrpulse-hooks@herdrpulse-hooks\"]\nenabled = true",
+            "[marketplaces.herdrpulse-hooks]\nsource_type = 'local'\nsource = '\(source)'"
         ] + set.stateKeys.map { key in
             "[hooks.state.'\(key)']\ntrusted_hash = 'handler#\(key)'\ntrusted_content_hash = 'content'"
         }
@@ -218,10 +218,10 @@ final class CodexHookLocalInspectorTests: XCTestCase {
 
     func testOwnerMarkerAndMarketplaceMappingAreRequired() throws {
         let p = try profile(), fingerprint = try p.candidate()
-        try p.write(Data("codex-pacer-hooks-v1".utf8), p.layout.owner)
+        try p.write(Data("herdrpulse-hooks-v1".utf8), p.layout.owner)
         XCTAssertEqual(p.check(fingerprint), .needsVerification(.fingerprintChanged))
         try p.write(CodexHookPlugin.ownerMarker, p.layout.owner)
-        let index = #"{"name":"codex-pacer-hooks","plugins":[{"name":"pacer-hooks","source":{"source":"local","path":"./other"}}]}"#
+        let index = #"{"name":"herdrpulse-hooks","plugins":[{"name":"herdrpulse-hooks","source":{"source":"local","path":"./other"}}]}"#
         try p.write(Data(index.utf8), p.layout.marketplace)
         XCTAssertEqual(p.check(fingerprint), .needsVerification(.fingerprintChanged))
         try p.write(Data("invalid JSON".utf8), p.layout.marketplace)

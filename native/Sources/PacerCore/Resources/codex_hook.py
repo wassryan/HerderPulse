@@ -1,4 +1,4 @@
-"""Codex Pacer's Codex hook: one identifier-only spool row per event.
+"""HerdrPulse's Codex hook: one identifier-only spool row per event.
 
 Codex runs it asynchronously for every event Pacer registers, and SessionEnd
 synchronously within three seconds. It reads stdin, never writes stdout, so it

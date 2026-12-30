@@ -1,11 +1,11 @@
-// Codex Pacer DeepSeek progress reporter. Pacer replaces this file when it updates and removes it when reporting is turned off.
+// HerdrPulse DeepSeek progress reporter. HerdrPulse replaces this file when it updates and removes it when reporting is turned off.
 import { lstatSync, readFileSync } from 'node:fs';
 
 const flag = new URL('enabled', import.meta.url);
 // PacerCore's ProgressPrompt.toolDescription, shared by every module.
-const instructions = "The user turned on Pacer's progress ring and asks you to report your best estimate of how much of their current request is done with this tool: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools.";
-// PacerCore's ProgressPrompt.acknowledgement: the receipt Pacer reads, and a nudge for the next report.
-const accepted = "pacer-progress:accepted. Report again as soon as you make more progress.";
+const instructions = "The user turned on HerdrPulse's progress ring and asks you to report your best estimate of how much of their current request is done with this tool: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools.";
+// PacerCore's ProgressPrompt.acknowledgement: the receipt HerdrPulse reads, and a nudge for the next report.
+const accepted = "herdrpulse-progress:accepted. Report again as soon as you make more progress.";
 const tool = {
     name: 'report_progress',
     description: instructions,
@@ -37,7 +37,7 @@ function respond(line) {
             const supported = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'];
             reply.result = {
                 protocolVersion: supported.includes(version) ? version : '2025-06-18',
-                capabilities: { tools: {} }, serverInfo: { name: 'pacer_progress', version: '2.0.0' },
+                capabilities: { tools: {} }, serverInfo: { name: 'herdrpulse_progress', version: '2.0.0' },
                 ...(active ? { instructions } : {}),
             };
             break;
@@ -48,7 +48,7 @@ function respond(line) {
             const args = request.params?.arguments;
             const valid = active && request.params?.name === tool.name && args && Object.keys(args).length === 1 &&
                 Number.isInteger(args.percent) && args.percent >= 0 && args.percent <= 100;
-            const message = valid ? accepted : active ? 'Expected an integer from 0 to 100.' : 'Pacer task progress is disabled.';
+            const message = valid ? accepted : active ? 'Expected an integer from 0 to 100.' : 'HerdrPulse task progress is disabled.';
             reply.result = { content: [{ type: 'text', text: message }], isError: !valid };
             break;
         }

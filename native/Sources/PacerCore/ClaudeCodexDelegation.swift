@@ -11,7 +11,7 @@ import Foundation
 /// Codex client name, so a thread whose ledger entry is gone never shows on
 /// its own.
 public enum ClaudeCodexDelegation {
-    public static let originator = "Codex Pacer"
+    public static let originator = "HerdrPulse"
     public static func root(home: URL) -> URL { home.appendingPathComponent("pacer/codex", isDirectory: true) }
     public static func configURL(home: URL) -> URL { root(home: home).appendingPathComponent("config.json") }
     public static func runnerURL(home: URL) -> URL { root(home: home).appendingPathComponent("runner.py") }

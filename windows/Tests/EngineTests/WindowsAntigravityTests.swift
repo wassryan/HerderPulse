@@ -525,13 +525,13 @@ final class WindowsAntigravityTests: XCTestCase {
     }
 
     func testInspectReadsOnlyEffectiveProgressGrantsFromTemporaryProfile() async throws {
-        let profile = try directory(), grant = "mcp(codex-pacer_pacer_progress/report_progress)"
+        let profile = try directory(), grant = "mcp(herdrpulse_progress/report_progress)"
         let cases: [([String], [String], LocalHarnessProgressConnection?)] = [
             ([grant], [], .trusted),
-            (["mcp(codex-pacer_pacer_progress/*)"], [], .trusted),
+            (["mcp(herdrpulse_progress/*)"], [], .trusted),
             (["mcp(*)"], [grant], .needsTrust),
             ([grant], ["mcp(*)"], .needsTrust),
-            (["mcp(codex-pacer_pacer_progress/report_progress_extra)"], [], nil)
+            (["mcp(herdrpulse_progress/report_progress_extra)"], [], nil)
         ]
         for (allow, deny, expected) in cases {
             let state = try await inspectGrants(profile: profile, allow: allow, deny: deny)
@@ -552,7 +552,7 @@ final class WindowsAntigravityTests: XCTestCase {
             throw XCTSkip("This token cannot assign the temporary profile to Administrators.")
         }
         XCTAssertEqual(result, DWORD(ERROR_SUCCESS))
-        let state = try await inspectGrants(profile: profile, allow: ["mcp(codex-pacer_pacer_progress/report_progress)"], deny: [])
+        let state = try await inspectGrants(profile: profile, allow: ["mcp(herdrpulse_progress/report_progress)"], deny: [])
         XCTAssertEqual(state?.setup, .configured)
         XCTAssertEqual(state?.connection, .trusted)
     }
@@ -575,10 +575,10 @@ final class WindowsAntigravityTests: XCTestCase {
         try FileManager.default.createDirectory(at: target.home, withIntermediateDirectories: true)
         try sentinel.write(to: config)
         XCTAssertEqual(LocalHarnessProgressSetup.apply(target, storage: storage), .configured)
-        let plugin = target.home.appendingPathComponent("plugins/codex-pacer")
+        let plugin = target.home.appendingPathComponent("plugins/herdrpulse")
         let caches = profile.appendingPathComponent(".gemini/antigravity")
         let mcp = caches.appendingPathComponent("mcp/" + AntigravityProgressPlugin.server)
-        let data = caches.appendingPathComponent("plugin_data/codex-pacer")
+        let data = caches.appendingPathComponent("plugin_data/herdrpulse")
         for dir in [mcp, data] { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true) }
         // As Antigravity 2.35.2 writes them: the tool's schema and the server's instructions.
         try Data(#"{"name":"report_progress","parameters":{"additionalProperties":false,"properties":{"percent":{"maximum":100,"minimum":0,"type":"integer"}},"required":["percent"],"type":"object"}}"#.utf8)

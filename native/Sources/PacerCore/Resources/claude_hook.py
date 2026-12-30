@@ -51,7 +51,7 @@ def read_object(path):
 TOOL='mcp__plugin_pacer_pacer__report_progress'
 TOOLS=(TOOL,'mcp__pacer__report_progress')
 # The wording is PacerCore's ProgressPrompt, shared by every module; keep these copies identical.
-ASK_TEMPLATE="The user turned on Pacer's progress ring and asks you to report your best estimate of how much of their current request is done with {tool}: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools."
+ASK_TEMPLATE="The user turned on HerdrPulse's progress ring and asks you to report your best estimate of how much of their current request is done with {tool}: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools."
 DEFERRED_TEMPLATE=" If {tool} is deferred, find it with tool search first."
 WAKE=('<task-notification>','<side-sessions-event>','[SYSTEM NOTIFICATION','<agent-message')
 # Background work a stopped turn waits on is any task but long-lived monitors

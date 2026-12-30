@@ -27,8 +27,8 @@ final class CodexSessionOriginMacTests: XCTestCase {
             }
         }
         func report(_ percent: Int) -> [String: Any] {
-            ["type": "McpToolCall", "id": "call", "server": "pacer_progress", "tool": "report_progress", "arguments": ["percent": percent],
-             "status": "completed", "result": ["isError": false, "content": [["type": "text", "text": "pacer-progress:accepted"]]]]
+            ["type": "McpToolCall", "id": "call", "server": "herdrpulse_progress", "tool": "report_progress", "arguments": ["percent": percent],
+             "status": "completed", "result": ["isError": false, "content": [["type": "text", "text": "herdrpulse-progress:accepted"]]]]
         }
         let meta: [String: Any] = ["id": session, "originator": "codex-tui", "cwd": "/fixture/project", "history_mode": "paginated"]
         let original = folder.appendingPathComponent("rollout-2026-11-19T05-00-00-" + session + ".jsonl")
@@ -200,7 +200,7 @@ final class CodexSessionOriginMacTests: XCTestCase {
         path=folder/('rollout-2026-11-19T06-00-00-'+tid+'.jsonl')
         stamp=lambda:datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         def record(kind,p):return json.dumps({'timestamp':stamp(),'type':kind,'payload':p})+'\n'
-        def progress(percent):return record('event_msg',{'type':'item_completed','thread_id':tid,'turn_id':'turn-1','item':{'type':'McpToolCall','id':'c','server':'pacer_progress','tool':'report_progress','arguments':{'percent':percent},'status':'completed','result':{'isError':False,'content':[{'type':'text','text':'pacer-progress:accepted'}]}}})
+        def progress(percent):return record('event_msg',{'type':'item_completed','thread_id':tid,'turn_id':'turn-1','item':{'type':'McpToolCall','id':'c','server':'herdrpulse_progress','tool':'report_progress','arguments':{'percent':percent},'status':'completed','result':{'isError':False,'content':[{'type':'text','text':'herdrpulse-progress:accepted'}]}}})
         path.write_text(record('session_meta',{'id':tid,'originator':'codex-tui','cwd':'/fixture/project'})+record('event_msg',{'type':'task_started','turn_id':'turn-1'})+progress(30))
         frames=[snapshot()]
         # About 10 MB in 1 MB steps, a snapshot after each; the last step reports 60%.

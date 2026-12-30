@@ -50,7 +50,7 @@ internal static class ProgressGuidePicture
         var lines = new StackPanel { Margin = new Thickness(0, 0, 12, 0) };
         var name = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 3) };
         name.Children.Add(new Border { Width = 16, Height = 16, CornerRadius = new CornerRadius(4), Background = new SolidColorBrush(Color.FromRgb(48, 176, 199)), Margin = new Thickness(0, 0, 7, 0) });
-        name.Children.Add(Label("pacer_progress", 12.5, FontWeights.SemiBold));
+        name.Children.Add(Label("herdrpulse_progress", 12.5, FontWeights.SemiBold));
         lines.Children.Add(name);
         var caption = Label(ui.Text("progress_guide.trust_card.caption"), 11); caption.SetResourceReference(TextBlock.ForegroundProperty, "SettingsSecondary"); lines.Children.Add(caption);
         var detail = Label(ui.Text("progress_guide.trust_card.detail"), 11.5); detail.TextWrapping = TextWrapping.Wrap; detail.Margin = new Thickness(0, 2, 0, 0); lines.Children.Add(detail);

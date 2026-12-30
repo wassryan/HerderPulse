@@ -244,7 +244,7 @@ struct UpdateFailurePanel: View {
     private var githubDetail: String {
         switch failure {
         case .check: L10n.text("update.route.github_latest", "universal.dmg")
-        case .download(let release): L10n.text("update.route.github_file", "Codex-Pacer-\(release.version)-universal.dmg")
+        case .download(let release): L10n.text("update.route.github_file", "HerdrPulse-\(release.version)-universal.dmg")
         }
     }
 

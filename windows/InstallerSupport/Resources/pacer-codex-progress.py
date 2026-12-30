@@ -1,4 +1,4 @@
-"""Read-only stdio MCP reporter for Windows Pacer."""
+"""Read-only stdio MCP reporter for HerdrPulse."""
 
 import json
 import os
@@ -11,12 +11,12 @@ import time
 
 
 LIMIT = 1024 * 1024
-SERVER = "pacer_progress"
+SERVER = "herdrpulse_progress"
 TOOL = "report_progress"
 # PacerCore's ProgressPrompt.toolDescription, shared by every module.
-GUIDANCE = "The user turned on Pacer's progress ring and asks you to report your best estimate of how much of their current request is done with this tool: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools."
-# PacerCore's ProgressPrompt.acknowledgement: the receipt Pacer reads, and a nudge for the next report.
-ACCEPTED = "pacer-progress:accepted. Report again as soon as you make more progress."
+GUIDANCE = "The user turned on HerdrPulse's progress ring and asks you to report your best estimate of how much of their current request is done with this tool: first, before or with your first other tool call, even if the estimate is still low; again whenever you make progress; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools."
+# PacerCore's ProgressPrompt.acknowledgement: the receipt HerdrPulse reads, and a nudge for the next report.
+ACCEPTED = "herdrpulse-progress:accepted. Report again as soon as you make more progress."
 DEFINITION = {
     "name": TOOL, "description": GUIDANCE,
     "inputSchema": {"type": "object", "properties": {"percent": {"type": "integer", "minimum": 0, "maximum": 100}},
@@ -26,7 +26,7 @@ DEFINITION = {
 PROTOCOLS = ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25")
 UUID = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 CALL_ID = re.compile(r"[a-zA-Z0-9._:-]{1,256}")
-MARKER = b"codex-pacer-durable-progress-v1\n"
+MARKER = b"herdrpulse-durable-progress-v1\n"
 
 
 def ordinary(path, kind):
@@ -157,7 +157,7 @@ def respond(message, flag, durable=False):
             if receipt:
                 record_receipt(receipt, flag)
         text = ACCEPTED if valid else (
-            "Expected an integer from 0 to 100." if active else "Pacer task progress is disabled."
+            "Expected an integer from 0 to 100." if active else "HerdrPulse task progress is disabled."
         )
         result = {"content": [{"type": "text", "text": text}], "isError": not valid}
     else:
@@ -181,7 +181,7 @@ def serve(flag, durable=False):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--pacer-progress-flag":
+    if len(sys.argv) == 3 and sys.argv[1] == "--herdrpulse-progress-flag":
         flag = Path(sys.argv[2])
         if flag.is_absolute():
             serve(flag)

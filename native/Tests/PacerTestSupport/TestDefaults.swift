@@ -1,6 +1,6 @@
 import Foundation
 
-private let testDefaultsFolderPrefix = "codex-pacer-test-defaults."
+private let testDefaultsFolderPrefix = "herdrpulse-test-defaults."
 
 /// A unique `UserDefaults` suite name for a test.
 ///

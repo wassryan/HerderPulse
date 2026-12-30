@@ -38,7 +38,7 @@ internal sealed class DisplayPresence : IDisposable
         SystemEvents.SessionSwitch += SessionSwitched;
         try
         {
-            source = new HwndSource(new HwndSourceParameters("Codex Pacer display presence") { ParentWindow = new IntPtr(-3), WindowStyle = 0 });
+            source = new HwndSource(new HwndSourceParameters("HerdrPulse display presence") { ParentWindow = new IntPtr(-3), WindowStyle = 0 });
             source.AddHook(Message);
             var setting = SessionDisplay;
             registration = RegisterPowerSettingNotification(source.Handle, ref setting, 0);

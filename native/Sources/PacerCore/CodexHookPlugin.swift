@@ -23,14 +23,14 @@ public enum CodexHookSet: String, Codable, Sendable {
 /// an existing seven-event installation until the user chooses to update it.
 /// Both sets use the same plugin identity and fixed platform launcher.
 public enum CodexHookPlugin {
-    public static let market = "codex-pacer-hooks"
-    public static let plugin = "pacer-hooks"
+    public static let market = "herdrpulse-hooks"
+    public static let plugin = "herdrpulse-hooks"
     public static let version = "1.0.0"
     public static var id: String { plugin + "@" + market }
     /// The name Codex shows for the plugin, on its Hooks page among others.
-    public static let displayName = "Codex Pacer"
-    /// Written next to the marketplace so Pacer only ever changes or removes its own copy.
-    public static let ownerMarker = Data("codex-pacer-hooks-v1\n".utf8)
+    public static let displayName = "HerdrPulse"
+    /// Written next to the marketplace so HerdrPulse only ever changes or removes its own copy.
+    public static let ownerMarker = Data("herdrpulse-hooks-v1\n".utf8)
 
     /// Codex runs SessionEnd synchronously and clamps it, and Interrupt, to three seconds.
     public static let shortTimeout = 3
@@ -74,7 +74,7 @@ public enum CodexHookPlugin {
                          "policy": ["installation": "AVAILABLE", "authentication": "ON_INSTALL"]]]
         ]
         let manifest: [String: Any] = [
-            "name": plugin, "version": version, "description": "Task status for Codex Pacer.", "hooks": "./hooks/hooks.json",
+            "name": plugin, "version": version, "description": "Task status for HerdrPulse.", "hooks": "./hooks/hooks.json",
             "interface": ["displayName": displayName]
         ]
         return [(".agents/plugins/marketplace.json", try json(marketplace)),
@@ -171,7 +171,7 @@ public enum CodexHookProgram {
     public static func posixLauncher(home: URL) -> Data {
         Data("""
         #!/bin/sh
-        # Codex Pacer's Codex hook launcher. Each Pacer release may rewrite this file.
+        # HerdrPulse's Codex hook launcher. Each HerdrPulse release may rewrite this file.
         command -v python3 >/dev/null 2>&1 || exit 0
         exec python3 -S -B \(quote(script(home: home).path)) hook \(quote(home.path)) >/dev/null 2>&1
 

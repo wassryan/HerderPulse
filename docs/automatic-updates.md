@@ -10,7 +10,7 @@ The default is one background check per day, followed by user-confirmed download
 
 ## Update source and keys
 
-The stable feed is `https://github.com/RyanZhangNTU/codex-pacer/releases/latest/download/appcast.xml`. Each release supplies an `appcast.xml` asset whose enclosure points to that release's own DMG. The checked-in `SUFeedURL` and `SUPublicEDKey` are embedded in installed versions; changing either requires a compatibility migration.
+The stable feed is `https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest/download/appcast.xml`. Each release supplies an `appcast.xml` asset whose enclosure points to that release's own DMG. The checked-in `SUFeedURL` and `SUPublicEDKey` are embedded in installed versions; changing either requires a compatibility migration.
 
 The application requires Ed25519 signatures for both the feed and the downloaded archive, with archive verification before extraction. The public key is in `native/Info.plist`. The private key stays in the macOS login Keychain under Sparkle's account `com.codexpacer.app`, with a copy in the `release` environment's `SPARKLE_PRIVATE_KEY` secret for the Release workflow ([release secrets](releasing.md#release-secrets)); it must never enter Git, release assets, logs, or command-line arguments. `scripts/release/sparkle_key.py` hands the tools whichever source is present. Apple Developer ID signing/notarization and Sparkle update signatures serve different purposes; the update signature does not make an ad-hoc build notarized.
 
@@ -26,6 +26,6 @@ Pacer drives Sparkle with its own user driver (`AppUpdater`) instead of Sparkle'
 
 ## Windows
 
-The Windows app checks, downloads and verifies updates itself and shows them in Pacer's own update window ([details](windows-automatic-updates.md)). Its feed is `https://github.com/RyanZhangNTU/codex-pacer/releases/latest/download/appcast-windows.xml`, an asset of the same GitHub Release as the Mac DMG. The Mac `appcast.xml` is unchanged. `WindowsUpdateChannel.Production` in `windows/UpdateSupport/UpdateCatalog.cs` embeds this URL and the Mac `SUPublicEDKey`. A contract test keeps both in step with `native/Info.plist`, and installed Windows versions need the same compatibility migration to change either.
+The Windows app checks, downloads and verifies updates itself and shows them in Pacer's own update window ([details](windows-automatic-updates.md)). Its feed is `https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest/download/appcast-windows.xml`, an asset of the same GitHub Release as the Mac DMG. The Mac `appcast.xml` is unchanged. `WindowsUpdateChannel.Production` in `windows/UpdateSupport/UpdateCatalog.cs` embeds this URL and the Mac `SUPublicEDKey`. A contract test keeps both in step with `native/Info.plist`, and installed Windows versions need the same compatibility migration to change either.
 
 The Release workflow signs both Windows installers and `appcast-windows.xml` with the same key. The feed format, signatures, redirect rules and patch updates are described in [Windows automatic updates](windows-automatic-updates.md#network-and-verification); the release steps are in [the release workflow](releasing.md#3-build-and-publish-once).

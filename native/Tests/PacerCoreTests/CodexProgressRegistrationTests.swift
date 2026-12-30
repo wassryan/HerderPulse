@@ -82,7 +82,7 @@ final class CodexProgressRegistrationTests: XCTestCase {
     private func assertWritesCurrentEntry(_ edits: [[String: Any]], file: StaticString = #filePath, line: UInt = #line) throws {
         XCTAssertEqual(edits.count, 1, file: file, line: line)
         let edit = try XCTUnwrap(edits.first, file: file, line: line)
-        XCTAssertEqual(edit["keyPath"] as? String, "mcp_servers.pacer_progress", file: file, line: line)
+        XCTAssertEqual(edit["keyPath"] as? String, "mcp_servers.herdrpulse_progress", file: file, line: line)
         XCTAssertEqual(edit["mergeStrategy"] as? String, "replace", file: file, line: line)
         let value = try XCTUnwrap(edit["value"] as? [String: Any], file: file, line: line)
         XCTAssertEqual(value["omit_tools_from"] as? [String], ["deferred"], "The tool never waits behind tool search", file: file, line: line)
@@ -132,7 +132,7 @@ final class CodexProgressRegistrationTests: XCTestCase {
             let (status, edits) = try await register(nil, existing: entry)
             XCTAssertEqual(status, .ready)
             XCTAssertEqual(edits.count, 1)
-            XCTAssertEqual(edits.first?["keyPath"] as? String, "mcp_servers.pacer_progress")
+            XCTAssertEqual(edits.first?["keyPath"] as? String, "mcp_servers.herdrpulse_progress")
             XCTAssertTrue(edits.first?["value"] is NSNull, "Either shape of Pacer's entry is removed")
         }
     }

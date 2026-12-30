@@ -7,7 +7,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
     private typealias Setup = LocalHarnessProgressSetup
     private let profile = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
     private var config: URL { profile.appendingPathComponent(".gemini/config", isDirectory: true) }
-    private var plugin: URL { config.appendingPathComponent("plugins/codex-pacer", isDirectory: true) }
+    private var plugin: URL { config.appendingPathComponent("plugins/herdrpulse", isDirectory: true) }
     private var storage: MacProgressPluginStorage { .init(profile: profile) }
     private var queue = ProgressSetupQueue<LocalHarnessProgressSetup.Target>()
 
@@ -34,7 +34,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
         XCTAssertEqual(try storage.names(in: plugin), ["rules", "plugin.json", "mcp_config.json"])
         XCTAssertEqual(try storage.read(plugin.appendingPathComponent("plugin.json")), AntigravityProgressPlugin.manifest)
         let rule = String(decoding: try storage.read(plugin.appendingPathComponent("rules/AGENTS.md")), as: UTF8.self)
-        for literal in ["call_mcp_tool", "codex-pacer_pacer_progress", "report_progress", "{\"percent\": N}"] {
+        for literal in ["call_mcp_tool", "herdrpulse_progress", "report_progress", "{\"percent\": N}"] {
             XCTAssertTrue(rule.contains(literal))
         }
         let mcp = plugin.appendingPathComponent("mcp_config.json")
@@ -46,8 +46,8 @@ final class AntigravityProgressPluginTests: XCTestCase {
         XCTAssertEqual(value?.reported, true)
         value = try await sync(reporter: "/fixture/NewPacer")
         XCTAssertEqual(value?.reported, false)
-        let expected = ["mcpServers": ["pacer_progress": ["command": "/fixture/NewPacer",
-            "args": ["--task-progress-mcp", "--pacer-progress-flag", Setup.flag(config).path]]]]
+        let expected = ["mcpServers": ["progress": ["command": "/fixture/NewPacer",
+            "args": ["--task-progress-mcp", "--herdrpulse-progress-flag", Setup.flag(config).path]]]]
         XCTAssertEqual(try JSONSerialization.jsonObject(with: storage.read(mcp)) as? NSDictionary, expected as NSDictionary)
         let sibling = config.appendingPathComponent("plugins/my-plugin")
         try storage.createDirectory(sibling, permissions: 0o700)
@@ -63,7 +63,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
     }
 
     func testRemovalOnlyCleansOwnedGeneratedCaches() async throws {
-        let data = profile.appendingPathComponent(".gemini/antigravity/plugin_data/codex-pacer")
+        let data = profile.appendingPathComponent(".gemini/antigravity/plugin_data/herdrpulse")
         let schemas = profile.appendingPathComponent(".gemini/antigravity/mcp/" + AntigravityProgressPlugin.server)
         let schema = schemas.appendingPathComponent("report_progress.json")
         let sibling = schemas.deletingLastPathComponent().appendingPathComponent("other-server")
@@ -136,7 +136,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
     func testPluginDisabledInAntigravityRevokesReporterWithoutEditingSettings() async throws {
         _ = try await sync()
         let settings = config.appendingPathComponent("config.json")
-        let contents = Data(#"{"plugins":{"codex-pacer":{"enabled":false},"user":{"enabled":true}},"userSettings":{"globalPermissionGrants":{"allow":["mcp(*)"]}},"other":"unrelated"}"#.utf8)
+        let contents = Data(#"{"plugins":{"herdrpulse":{"enabled":false},"user":{"enabled":true}},"userSettings":{"globalPermissionGrants":{"allow":["mcp(*)"]}},"other":"unrelated"}"#.utf8)
         try contents.write(to: settings)
         let target = Setup.Target(pluginProfile: profile, reporter: "/fixture/Pacer", enabled: true)
         XCTAssertEqual(Setup.apply(target, storage: storage, checkOnly: true), .configured)
@@ -147,7 +147,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
         XCTAssertFalse(storage.exists(Setup.flag(config)))
         XCTAssertTrue(storage.exists(plugin))
         XCTAssertFalse(MacProgressPluginStorage.flagEnabled(Setup.flag(config)))
-        try Data(#"{"plugins":{"codex-pacer":{"enabled":true}}}"#.utf8).write(to: settings)
+        try Data(#"{"plugins":{"herdrpulse":{"enabled":true}}}"#.utf8).write(to: settings)
         value = try await sync()
         XCTAssertEqual(value?.setup, .configured)
         XCTAssertTrue(storage.exists(Setup.flag(config)))
@@ -156,7 +156,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
     func testSavedGrantsDriveTheGuideAndSurviveBothSwitches() async throws {
         _ = try await sync()
         let file = config.appendingPathComponent("config.json")
-        let rules = ["mcp(codex-pacer_pacer_progress/report_progress)", "mcp(codex-pacer_pacer_progress/*)", "mcp(*)"]
+        let rules = ["mcp(herdrpulse_progress/report_progress)", "mcp(herdrpulse_progress/*)", "mcp(*)"]
         func write(_ allow: Any, deny: Any? = nil) throws -> Data {
             var grants = ["allow": allow]
             grants["deny"] = deny
@@ -180,7 +180,7 @@ final class AntigravityProgressPluginTests: XCTestCase {
                 XCTAssertEqual(result, .newConversation)
             }
         }
-        for allow: Any in [["mcp(codex-pacer_pacer_progress/report_progress_edited)"], ["mcp(codex-pacer_*/report_progress)"],
+        for allow: Any in [["mcp(herdrpulse_progress/report_progress_edited)"], ["mcp(herdrpulse_*/report_progress)"],
                            ["mcp(*)suffix"], [rules[0], 3] as [Any], rules[0]] {
             _ = try write(allow)
             let result = try await stage()

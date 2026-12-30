@@ -42,7 +42,7 @@ final class EngineHookFixture: CodexHookPlatform, @unchecked Sendable {
 
     static func config(home: URL, set: CodexHookSet, trust: String = "first", plugin: Bool = true) throws {
         let source = CodexHookPlugin.Layout(home: home).root.path
-        var lines = ["[marketplaces.codex-pacer-hooks]", "source_type = 'local'", "source = '\(source)'"]
+        var lines = ["[marketplaces.herdrpulse-hooks]", "source_type = 'local'", "source = '\(source)'"]
         if plugin {
             lines += ["[plugins.'\(CodexHookPlugin.id)']", "enabled = true"]
             for key in set.stateKeys {

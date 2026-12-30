@@ -18,7 +18,7 @@ namespace CodexPacer.Windows;
 internal sealed class CodexHooksGuideFloat : GuideFloatWindow
 {
     /// The plugin's name on Codex's Hooks page (Core's `CodexHookPlugin.displayName`).
-    internal const string PluginName = "Codex Pacer";
+    internal const string PluginName = "HerdrPulse";
     /// The picture's total before the engine reports the installed plugin's count (Core's `CodexHookEvent.Kind`).
     internal const int HookCount = 9;
     private static readonly TimeSpan DoneShown = TimeSpan.FromSeconds(8), Lifetime = TimeSpan.FromMinutes(10);

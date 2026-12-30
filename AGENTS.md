@@ -1,6 +1,6 @@
 # Instructions for agents
 
-Codex Pacer is a native macOS app built with SwiftUI/AppKit, plus a Windows port: a WPF/.NET host over the shared Swift Core engine. Follow the user's current instructions and preserve unrelated work.
+HerdrPulse is a native macOS app built with SwiftUI/AppKit, plus a Windows port: a WPF/.NET host over the shared Swift Core engine. Follow the user's current instructions and preserve unrelated work.
 
 ## Read before working
 
