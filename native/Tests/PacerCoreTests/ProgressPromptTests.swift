@@ -33,7 +33,7 @@ final class ProgressPromptTests: XCTestCase {
         XCTAssertFalse(CodexProgressEvidence.isReceipt(CodexProgressEvidence.receipt + "."), "Only the exact replies count")
         // WorkBuddy's rule names its tool, which may load on demand.
         XCTAssertTrue(String(decoding: LocalHarnessProgressSetup.rule, as: UTF8.self)
-            .contains(ProgressPrompt.ask(tool: "`mcp__pacer_progress__report_progress`") + "\n"))
+            .contains(ProgressPrompt.ask(tool: "`mcp__herdrpulse_progress__report_progress`") + "\n"))
     }
 
     func testTheWordsAskOnlyForTheNumberInAConcreteRhythm() {

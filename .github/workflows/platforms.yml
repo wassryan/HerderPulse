@@ -97,7 +97,7 @@ jobs:
           set -o pipefail
           make build 2>&1 | tee "$RUNNER_TEMP/pacer-build.log"
           app="$(sed -n 's/^App: //p' "$RUNNER_TEMP/pacer-build.log")"
-          python3 -u scripts/diagnostics/test-codex-progress.py --mac-reporter "$app/Contents/MacOS/CodexPacerIsland" --output "$RUNNER_TEMP/pacer-progress"
+          python3 -u scripts/diagnostics/test-codex-progress.py --mac-reporter "$app/Contents/MacOS/HerdrPulse" --output "$RUNNER_TEMP/pacer-progress"
       - name: Upload build log
         if: failure()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5

@@ -1,5 +1,5 @@
 using System.Runtime.InteropServices;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class BackdropChecks
 {

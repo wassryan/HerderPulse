@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public partial class IslandWindow
 {

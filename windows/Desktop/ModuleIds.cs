@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Module IDs as the engine's registry spells them: lowercase words joined by
 /// hyphens. Preferences and the engine client share these rules.

@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class QuotaScheduleChecks
 {

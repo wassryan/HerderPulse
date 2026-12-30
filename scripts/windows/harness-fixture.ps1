@@ -6,7 +6,7 @@ function Get-HarnessMetadataFixture([switch]$Electron) {
     $taskFixtureExe = Join-Path $taskFixtureOutput 'DeepSeek Harness.exe'
     $taskFixtureReceipt = Join-Path $taskFixtureOutput 'source.sha256'
     $taskFixtureHash = ((Get-FileHash -LiteralPath (Join-Path $taskFixtureRoot 'HarnessMetadata.csproj')).Hash + (Get-FileHash -LiteralPath (Join-Path $taskFixtureRoot 'Program.cs')).Hash + $taskFixtureCompany)
-    $taskFixtureMutex = [Threading.Mutex]::new($false, 'Local\CodexPacer.HarnessMetadataFixture')
+    $taskFixtureMutex = [Threading.Mutex]::new($false, 'Local\HerdrPulse.HarnessMetadataFixture')
     $taskFixtureLocked = $false
     $taskPreviousCompany = $env:HarnessFixtureCompany
     try {

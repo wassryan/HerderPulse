@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record SystemSemanticColors(Color Window, Color Text, Color Control, Color ControlText, Color Highlight, Color HighlightText, Color Disabled);
 internal sealed record SystemAppearance(bool Dark, bool Animations, bool HighContrast, bool Transparency, int Build, bool Available, SystemSemanticColors Colors, bool AlwaysShowScrollBars = false);

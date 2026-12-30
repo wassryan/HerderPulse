@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// These process checks inject dispatch callbacks. Actual OS navigation belongs
 /// to the WPF/installed-app checks, not a unit test's arbitrary URI handler.

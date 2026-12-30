@@ -355,8 +355,8 @@ public struct ClaudeHookInstaller {
         let ring = progressRingOn(home: home), delegation = codexDelegationOn(home: home)
         guard ring || delegation else { return nil }
         let root = pluginRoot(home: home), plugin = root.appendingPathComponent("pacer"), script = plugin.appendingPathComponent("progress_mcp.py")
-        let description = "Codex Pacer's progress ring and Codex for Claude."
-        let catalog: [String: Any] = ["name": Self.marketplace, "owner": ["name": "Codex Pacer"],
+        let description = "HerdrPulse's progress ring and Codex for Claude."
+        let catalog: [String: Any] = ["name": Self.marketplace, "owner": ["name": "HerdrPulse"],
             "plugins": [["name": "pacer", "source": "./pacer", "description": description]]]
         var manifest: [String: Any] = ["name": "pacer", "version": "1.0.0", "description": description]
         if ring { manifest["mcpServers"] = ["pacer": ["command": python, "args": ["-S", script.path, "--home", home.path]]] }

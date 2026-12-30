@@ -28,11 +28,11 @@ public final class DeepSeekHistoryCredential: Sendable {
     }
 
     public func fingerprint(source: DeepSeekBalance.Source, identity: String) -> String? {
-        fingerprint(domain: "codex-pacer/deepseek-history/v1\0" + source.rawValue, identity: identity, bytes: 16)
+        fingerprint(domain: "herdrpulse/deepseek-history/v1\0" + source.rawValue, identity: identity, bytes: 16)
     }
 
     func antigravityScope(email: String) -> String? {
-        fingerprint(domain: "codex-pacer/antigravity-quota/v1", identity: email, bytes: 32)
+        fingerprint(domain: "herdrpulse/antigravity-quota/v1", identity: email, bytes: 32)
     }
 
     private func fingerprint(domain: String, identity: String, bytes: Int) -> String? {

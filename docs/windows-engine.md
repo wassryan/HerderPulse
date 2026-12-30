@@ -120,7 +120,7 @@ Always request `PSS_CAPTURE_HANDLE_NAME_INFORMATION` with the basic information.
 
 ## Crash reports
 
-When the engine stops on an unhandled exception, a damaged heap or `abort()`, `CrashReport.c` writes `%LOCALAPPDATA%\CodexPacer\CrashLogs\engine-crash-<identifier>.txt`. The desktop gives each engine start its own identifier with `--crash-log-id`, `--crash-log-directory` and `--app-version`, so a reused process number cannot mix two starts. After the engine's output ends, the desktop's `EngineCrashLog` appends the exit code and running time, or writes the whole report for a fail-fast exit. The ten newest reports are kept.
+When the engine stops on an unhandled exception, a damaged heap or `abort()`, `CrashReport.c` writes `%LOCALAPPDATA%\HerdrPulse\CrashLogs\engine-crash-<identifier>.txt`. The desktop gives each engine start its own identifier with `--crash-log-id`, `--crash-log-directory` and `--app-version`, so a reused process number cannot mix two starts. After the engine's output ends, the desktop's `EngineCrashLog` appends the exit code and running time, or writes the whole report for a fail-fast exit. The ten newest reports are kept.
 
 Reports are meant to be attached to public issues, so they hold a fixed set of fields and no free text:
 
@@ -175,7 +175,7 @@ The package ships the official CPython embeddable runtime for its architecture, 
 
 **Pins.** `windows/InstallerSupport/Resources/python-runtime-lock.json` (x64) and `python-runtime-lock-arm64.json` hold the version, URL, SHA-256, publisher and signed files. The build checks the ZIP hash and the Python Software Foundation Authenticode signatures and writes a per-file manifest. The official ARM64 archive carries an x64 `vcruntime140_1.dll`; `prune-arm64-runtime.py` removes it from the staging copy after confirming nothing references it. To take a security update, update both lock files from the official release, then rerun the shared tests, `test-claude-runtime.ps1` and the installer lifecycle test. Pacer never downloads a runtime at run time.
 
-**Location.** The first time the local Claude module is on, the runtime is deployed to `%LOCALAPPDATA%\CodexPacer\ClaudeRuntime\<version>-<first 12 hex digits of the ZIP SHA-256>\`, shared by every Claude home. Moving the app or using the portable ZIP does not change commands already written. The Codex progress reporter uses the same package under `CodexProgressRuntime`, with its own ownership.
+**Location.** The first time the local Claude module is on, the runtime is deployed to `%LOCALAPPDATA%\HerdrPulse\ClaudeRuntime\<version>-<first 12 hex digits of the ZIP SHA-256>\`, shared by every Claude home. Moving the app or using the portable ZIP does not change commands already written. The Codex progress reporter uses the same package under `CodexProgressRuntime`, with its own ownership.
 - For Codex, the folder name also carries the first 12 hex digits of the reporter's SHA-256. Store Codex can prefer a private AppData copy at the previous path, so a reporter change needs a new path.
 - WorkBuddy trusts a command by its path and arguments, so its reporter lives in the Python-only folder and is replaced in place. Python reads the script and closes it before it runs, so a running reporter doesn't block the replacement. A Pacer update then keeps WorkBuddy's trust; only a new Python pin changes the command.
 

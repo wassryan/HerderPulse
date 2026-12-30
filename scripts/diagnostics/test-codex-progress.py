@@ -22,17 +22,17 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 REPORTS = [63, 41]
-MAC_QA_ID = "com.codexpacer.app.qa.codex-progress"
-MAC_OWNER = {"PACER_CODEX_PROGRESS_OWNER": "codex-pacer-progress-v2"}
-# Pacer keeps its tool out of Codex's tool search. Without this, models whose
+MAC_QA_ID = "com.wassryan.herdrpulse.qa.codex-progress"
+MAC_OWNER = {"HERDRPULSE_CODEX_PROGRESS_OWNER": "herdrpulse-progress-v2"}
+# HerdrPulse keeps its tool out of Codex's tool search. Without this, models whose
 # metadata supports tool search (any provider that uses an OpenAI model name)
 # find the tool only through tool_search, and code-mode models never see it.
 OMITTED = ["deferred"]
-QUALIFIED = "mcp__pacer_progress__report_progress"
+QUALIFIED = "mcp__herdrpulse_progress__report_progress"
 MAC_SWITCH = "Progress Ring"
 MAC_SETUP = {"settingUp": "Configuring",
              "ready": "Ready. Restart Codex for Dot monitoring.",
-             "conflict": "The Codex MCP configuration already has an entry named pacer_progress."}
+             "conflict": "The Codex MCP configuration already has an entry named herdrpulse_progress."}
 MAC_RING = {"working": "Self-reported progress about %d%%", "done": "Request done", "failed": "Failed at a self-reported %d%%"}
 # Lists a process's windows, prints the accessibility text of its windows one
 # element per line, or presses the control a label names (its own label, or a
@@ -195,7 +195,7 @@ def configure_from_engine(executable, codex_executable, profile, work, env):
         wait_setup(engine, lambda status: status == "ready")
         if (profile / "hooks.json").exists() or flag.read_bytes() != b"on\n":
             raise RuntimeError("Unexpected file changes from MCP-only setup")
-        entry = servers()["pacer_progress"]
+        entry = servers()["herdrpulse_progress"]
         if set(entry) != {"command", "args", "env", "omit_tools_from"} or entry["omit_tools_from"] != OMITTED:
             raise RuntimeError("The registration lets Codex hide the reporter behind tool search")
         ready = config.read_bytes()
@@ -206,19 +206,19 @@ def configure_from_engine(executable, codex_executable, profile, work, env):
         # Pacer 4.3 wrote the entry without omit_tools_from; setup updates it in place.
         earlier = re.sub(r"(?m)^omit_tools_from\s*=.*\n", "", config.read_text(encoding="utf-8"))
         config.write_text(earlier, encoding="utf-8")
-        if "omit_tools_from" in servers()["pacer_progress"]:
+        if "omit_tools_from" in servers()["herdrpulse_progress"]:
             raise RuntimeError("Could not write the earlier registration")
         engine.rpc("retryCodexProgressSetup", engine=True)
-        wait_setup(engine, lambda status: status == "ready" and servers()["pacer_progress"].get("omit_tools_from") == OMITTED)
-        if servers()["pacer_progress"] != entry:
+        wait_setup(engine, lambda status: status == "ready" and servers()["herdrpulse_progress"].get("omit_tools_from") == OMITTED)
+        if servers()["herdrpulse_progress"] != entry:
             raise RuntimeError("Setup did not update the earlier registration in place")
         engine.rpc("configure", {"codexProgressRing": False}, engine=True)
-        wait_setup(engine, lambda _: not flag.exists() and "pacer_progress" not in servers())
+        wait_setup(engine, lambda _: not flag.exists() and "herdrpulse_progress" not in servers())
         if servers() != {"unrelated_fixture": {"command": "keep-existing-mcp", "enabled": False}}:
             raise RuntimeError("An unrelated MCP entry changed")
         clean = config.read_bytes()
         with config.open("a", encoding="utf-8") as output:
-            output.write('\n[mcp_servers.pacer_progress]\ncommand = "fixture-owner"\n')
+            output.write('\n[mcp_servers.herdrpulse_progress]\ncommand = "fixture-owner"\n')
         conflict = config.read_bytes()
         engine.rpc("configure", {"codexProgressRing": True}, engine=True)
         wait_setup(engine, lambda status: status == "conflict")
@@ -243,7 +243,7 @@ def offered_tools(request):
 def report_call(index, tools, percent):
     """The model's call through whichever surface Codex offers, or None when the tool is hidden."""
     namespace = next((tool for tool in tools if tool.get("type") == "namespace"
-                      and tool.get("name") == "mcp__pacer_progress"
+                      and tool.get("name") == "mcp__herdrpulse_progress"
                       and any(t.get("name") == "report_progress" for t in tool.get("tools", []))), None)
     if namespace or any(tool.get("name") == QUALIFIED for tool in tools):
         item = {"type": "function_call", "id": "fc_" + str(index), "call_id": "call_" + str(index),
@@ -370,7 +370,7 @@ class MacHost:
         self.profile, self.codex, self.env, self.shots = profile, codex, env, shots
         self.config = profile / "config.toml"
         self.flag = profile / "pacer/codex-progress/native/enabled"
-        self.app = workspace / "Codex Pacer QA.app"
+        self.app = workspace / "HerdrPulse QA.app"
         self.process = None
         others = [row for row in subprocess.run(["ps", "-axo", "args="], capture_output=True, text=True).stdout.splitlines()
                   if "Contents/MacOS/HerdrPulse" in row and "--codex-progress-mcp" not in row]
@@ -379,7 +379,7 @@ class MacHost:
         shutil.copytree(source, self.app, symlinks=True)
         info_path = self.app / "Contents/Info.plist"
         info = plistlib.loads(info_path.read_bytes())
-        info.update(CFBundleIdentifier=MAC_QA_ID, CFBundleName="Codex Pacer QA")
+        info.update(CFBundleIdentifier=MAC_QA_ID, CFBundleName="HerdrPulse QA")
         info.pop("SUFeedURL", None)
         info_path.write_bytes(plistlib.dumps(info))
         subprocess.run(["codesign", "--force", "--sign", "-", str(self.app)], check=True, capture_output=True)
@@ -486,7 +486,7 @@ class MacHost:
                 subprocess.run(["screencapture", "-x", "-o", "-l", window, str(self.shots / ("%s-%s.png" % (name, kind)))])
 
     def entry(self):
-        return tomllib.loads(self.config.read_text(encoding="utf-8")).get("mcp_servers", {}).get("pacer_progress")
+        return tomllib.loads(self.config.read_text(encoding="utf-8")).get("mcp_servers", {}).get("herdrpulse_progress")
 
     def wait_setup(self, state):
         self.wait_label(lambda label: label == MAC_SETUP[state], "setup " + state)
@@ -523,7 +523,7 @@ class MacHost:
             raise RuntimeError("An unrelated MCP entry changed")
         clean = self.config.read_bytes()
         with self.config.open("a", encoding="utf-8") as output:
-            output.write('\n[mcp_servers.pacer_progress]\ncommand = "fixture-owner"\n')
+            output.write('\n[mcp_servers.herdrpulse_progress]\ncommand = "fixture-owner"\n')
         conflict = self.config.read_bytes()
         self.press(MAC_SWITCH)
         self.wait_setup("conflict")
@@ -606,7 +606,7 @@ stream_max_retries = 0
         app = None
         if args.client == "app-server":
             app = processes.enter_context(Lines([exe, "app-server"], work, env))
-            app.rpc("initialize", {"clientInfo": {"name": "pacer_progress_fixture", "version": "1"}})
+            app.rpc("initialize", {"clientInfo": {"name": "herdrpulse_progress_fixture", "version": "1"}})
             app.send({"method": "initialized"})
         engine = None
         if args.mac_app:
@@ -661,7 +661,7 @@ def installer_fixture(engine, codex):
     scope = uuid.UUID(identity["qaScope"]).hex
     if not app.parent.parent.name.startswith("pacer-install-check-"):
         raise RuntimeError("The reporter fixture requires an isolated QA installation")
-    data = app.parent / ("CodexPacer-QA-" + scope)
+    data = app.parent / ("HerdrPulse-QA-" + scope)
     runtime = data / "CodexProgressRuntime"
     for name in ("codex", "Codex secondary profile"):
         profile = data / name
@@ -673,7 +673,7 @@ def installer_fixture(engine, codex):
             host.rpc("initialize", configuration(codex, profile, True), engine=True)
             wait_setup(host, lambda status: status == "ready")
             host.rpc("shutdown", engine=True)
-        entry = tomllib.loads(config.read_text(encoding="utf-8"))["mcp_servers"]["pacer_progress"]
+        entry = tomllib.loads(config.read_text(encoding="utf-8"))["mcp_servers"]["herdrpulse_progress"]
         if not Path(entry["command"]).resolve().is_relative_to(runtime.resolve()):
             raise RuntimeError("The installed reporter executable must live outside the application payload")
         if name == "codex":
@@ -688,7 +688,7 @@ def check_mac_reporter(executable, home):
     with Lines([str(executable), "--codex-progress-mcp", str(home)], home, os.environ) as reporter:
         initialized = reporter.rpc("initialize", {"protocolVersion": "2025-06-18"}, mcp=True)
         tools = reporter.rpc("tools/list", mcp=True)["tools"]
-        if initialized["serverInfo"]["name"] != "pacer_progress" or tools[0]["name"] != "report_progress":
+        if initialized["serverInfo"]["name"] != "herdrpulse_progress" or tools[0]["name"] != "report_progress":
             raise RuntimeError("The bundled macOS reporter did not initialize")
         args = {"name": "report_progress", "arguments": {"percent": 41}}
         if reporter.rpc("tools/call", args, mcp=True)["isError"]:

@@ -9,7 +9,7 @@ using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// The Expanded Panel page and the island it edits, with the real offline
 /// engine: the automatic layout keeps the reference panel, block moves and

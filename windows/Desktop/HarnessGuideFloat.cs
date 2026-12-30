@@ -12,7 +12,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The shell of a floating guide beside an app: a card in the bottom-right
 /// corner of the screen Settings is on, with Pacer's mark, a header and Close.
@@ -100,7 +100,7 @@ internal sealed class HarnessGuideFloat : GuideFloatWindow
 
     internal static ResourceDictionary StandaloneResources(bool dark, SystemAppearance? appearance, Color? accent)
     {
-        var resources = new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) };
+        var resources = new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) };
         SettingsPalette.Apply(resources, dark, true, appearance, main: true, accent);
         return resources;
     }

@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal readonly record struct UpdateProgress(long Received, long Total);
 internal sealed record VerifiedDownload(string Directory, string Installer, WindowsUpdatePackage Package, string SHA256);

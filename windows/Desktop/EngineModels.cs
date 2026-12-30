@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record EngineSnapshot(
     int ProtocolVersion, string Type, ulong Sequence, bool Demo, double CapturedAt,

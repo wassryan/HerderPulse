@@ -15,7 +15,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A border that screen readers hear as a named group; a plain Border has no automation peer.
 internal sealed class GroupPeer(FrameworkElement owner) : FrameworkElementAutomationPeer(owner)

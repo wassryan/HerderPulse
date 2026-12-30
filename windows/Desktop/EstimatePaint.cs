@@ -5,7 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Frozen pens and brushes shared by the drawn rings. A running light draws
 /// every frame, and each frame used to allocate its own pens.

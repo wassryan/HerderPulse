@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 // An independent opaque app window, with no task data or keyboard logging.
 internal static class FullscreenFixture

@@ -13,7 +13,7 @@ name="HerdrPulse-$version-$arch_suffix.dmg"
 output="$PWD/output/releases/$version/local"
 scratch="$(mktemp -d /private/tmp/herdrpulse-dmg.XXXXXX)"
 app="$scratch/HerdrPulse.app"
-python="${PACER_DMG_PYTHON:-/private/tmp/codex-pacer-dmg-tools/bin/python}"
+python="${PACER_DMG_PYTHON:-/private/tmp/herdrpulse-dmg-tools/bin/python}"
 if [[ ! -x "$python" ]]; then
     echo "Set PACER_DMG_PYTHON or install the DMG tools as described in docs/releasing.md." >&2
     exit 1

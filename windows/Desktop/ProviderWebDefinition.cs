@@ -1,6 +1,6 @@
 using System;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The app-private browser profiles share UI and lifecycle, not credentials.
 /// <param name="ReaderRequests">The only requests the reader page may make, each as "METHOD /path", where "{uuid}"
@@ -12,15 +12,15 @@ internal sealed record ProviderWebDefinition(string ID, Uri Origin, string Login
     string[]? ReaderRequests = null, bool ConfirmByReading = false)
 {
     private const string Uuid = "{uuid}";
-    internal static readonly ProviderWebDefinition DeepSeek = new("deepseek", DeepSeekWebScripts.Origin, "usage", "CodexPacer.DeepSeek", ["GET /api/v0/users/get_user_summary"]);
+    internal static readonly ProviderWebDefinition DeepSeek = new("deepseek", DeepSeekWebScripts.Origin, "usage", "HerdrPulse.DeepSeek", ["GET /api/v0/users/get_user_summary"]);
     // Claude's quota reads run in its own browser profile, the one that passed claude.ai's verification (#243).
-    internal static readonly ProviderWebDefinition Claude = new("claude", new("https://claude.ai/"), "", "CodexPacer.Claude",
+    internal static readonly ProviderWebDefinition Claude = new("claude", new("https://claude.ai/"), "", "HerdrPulse.Claude",
         ["GET /api/account", "GET /api/organizations", "GET /api/organizations/" + Uuid + "/usage", "GET /api/organizations/" + Uuid + "/usage?cedar_ember=1"]);
     // Each edition has its own ID, so the sign-in window words itself for the
     // module it signs in (WorkBuddy AI showed WorkBuddy's text, 11/16 review).
     internal static ProviderWebDefinition WorkBuddy(bool china) => new(china ? "workbuddy" : "workbuddy-ai",
         new(china ? "https://www.workbuddy.cn/" : "https://www.workbuddy.ai/"), "profile/plans-usage",
-        "CodexPacer.WorkBuddy", ["POST /billing/meter/get-user-resource-summary", "POST /billing/meter/get-user-resource-paid-packages",
+        "HerdrPulse.WorkBuddy", ["POST /billing/meter/get-user-resource-summary", "POST /billing/meter/get-user-resource-paid-packages",
             "POST /billing/meter/get-user-resource-free-packages",
             // An enterprise member's credits: the signed-in accounts, then the chosen team's usage (#241).
             "GET /console/accounts", "POST /billing/meter/get-enterprise-user-usage"], ConfirmByReading: true);

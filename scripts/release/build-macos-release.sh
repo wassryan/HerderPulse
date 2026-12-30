@@ -29,12 +29,12 @@ task_notes="$task_root/docs/release-notes-${task_version}.en.md"
 task_notes_zh="$task_root/docs/release-notes-${task_version}.zh-CN.md"
 [[ -f "$task_notes" ]] || { echo "Missing release notes: $task_notes" >&2; exit 1; }
 [[ -f "$task_notes_zh" ]] || { echo "Missing release notes: $task_notes_zh" >&2; exit 1; }
-task_build="$(mktemp -d /private/tmp/codex-pacer-release.XXXXXX)"
+task_build="$(mktemp -d /private/tmp/herdrpulse-release.XXXXXX)"
 task_app="$task_build/stage/HerdrPulse.app"
-task_name="Codex-Pacer-${task_version}-universal.dmg"
+task_name="HerdrPulse-${task_version}-universal.dmg"
 task_output="$task_root/output/releases/$task_version"
 if [[ "$task_mode" == unsigned ]]; then
-    task_name="Codex-Pacer-${task_version}-universal-unsigned.dmg"
+    task_name="HerdrPulse-${task_version}-universal-unsigned.dmg"
     task_output="$task_output/unsigned"
 fi
 task_dmg="$task_build/$task_name"

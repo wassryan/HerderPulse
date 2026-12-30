@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class Program
 {

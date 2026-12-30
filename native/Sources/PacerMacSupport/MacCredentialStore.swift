@@ -52,8 +52,8 @@ public struct MacCredentialStore: PlatformCredentialStore {
     }
     package static func nativeAccount(provider: AgentProvider, site: String, defaults: UserDefaults,
                                       keychain: Keychain = .init()) -> Self {
-        Self(service: "Codex Pacer Web Account", account: provider.rawValue + "." + site,
-            label: "Codex Pacer account connection", allowsInteraction: false,
+        Self(service: "HerdrPulse Web Account", account: provider.rawValue + "." + site,
+            label: "HerdrPulse account connection", allowsInteraction: false,
             pendingRemovalDefaults: defaults, keychain: keychain)
     }
     private func withRemovalLock<T>(_ operation: () -> T) -> T {
@@ -120,8 +120,8 @@ public struct MacCredentialStore: PlatformCredentialStore {
 
 extension DeepSeekAPIKeyStore {
     private static var applicationStore: Self {
-        Self(store: MacCredentialStore(service: "Codex Pacer DeepSeek balance", account: "api-key",
-            label: "Codex Pacer DeepSeek balance key"))
+        Self(store: MacCredentialStore(service: "HerdrPulse DeepSeek balance", account: "api-key",
+            label: "HerdrPulse DeepSeek balance key"))
     }
     public static func read() -> String? { applicationStore.read() }
     public static var exists: Bool { applicationStore.hasKey }

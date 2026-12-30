@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Browser work remains on the UI thread; the child engine receives only
 /// scoped numeric replies. Source changes revoke queued or in-flight reads.

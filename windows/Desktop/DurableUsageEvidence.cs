@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Upgrade evidence for the opt-in Dot switch, matching Core's
 /// DurableUsageEvidence: the local Durable reporter has recorded at least one

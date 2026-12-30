@@ -49,7 +49,7 @@ enum ClaudeKeychainAccess {
 /// contains Desktop's password/AES key, refresh tokens, cookies or identities.
 /// The default legacy ACL trusts its creating app; it is never relaxed.
 extension ClaudeQuotaCredentialCache {
-    public static let service = "Codex Pacer Claude Quota"
+    public static let service = "HerdrPulse Claude Quota"
 
     public static func read(location: String, accountBinding: String, expectedScope: String?, now: Date = Date(),
                      expectedCiphertextFingerprint: String? = nil) throws -> ClaudeOAuthCredential? {
@@ -73,7 +73,7 @@ extension ClaudeQuotaCredentialCache {
             guard update == errSecItemNotFound else { return false }
             var item = query
             item[kSecValueData as String] = data
-            item[kSecAttrLabel as String] = "Codex Pacer Claude quota connection"
+            item[kSecAttrLabel as String] = "HerdrPulse Claude quota connection"
             // Omitting SecAccess retains the system's creator-only default ACL.
             // The login keychain encrypts the item; no plaintext file is written.
             return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
@@ -93,7 +93,7 @@ extension ClaudeQuotaCredentialCache {
 /// involved. The packaged executable creates its own default-ACL item, then a
 /// separate invocation verifies ordinary relaunch access through the quiet gate.
 enum ClaudeKeychainCacheQA {
-    static let service = "Codex Pacer Claude Quota QA"
+    static let service = "HerdrPulse Claude Quota QA"
     static let account = "relaunch-fixture-v1"
     static let marker = Data("pacer-keychain-qa-v1".utf8)
 
@@ -106,7 +106,7 @@ enum ClaudeKeychainCacheQA {
                 let removed = SecItemDelete(query as CFDictionary)
                 guard removed == errSecSuccess || removed == errSecItemNotFound else { return false }
                 var item = query; item[kSecValueData as String] = marker
-                item[kSecAttrLabel as String] = "Codex Pacer synthetic keychain QA"
+                item[kSecAttrLabel as String] = "HerdrPulse synthetic keychain QA"
                 return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
             }) ?? false
             return ["prepared": success]

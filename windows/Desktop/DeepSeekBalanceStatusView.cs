@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Original eleven-point status with a six-point gap and 22-point capsules.
 internal sealed class DeepSeekBalanceStatusView : StackPanel

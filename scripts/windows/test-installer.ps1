@@ -8,14 +8,14 @@ $ErrorActionPreference = 'Stop'
 $taskScope = [Guid]::NewGuid().ToString('N')
 $taskFixture = Join-Path $taskRoot ('out/pacer-install-check-' + $taskScope.Substring(0,8))
 $taskApp = [IO.Path]::GetFullPath((Join-Path $taskFixture '中文 空格/应用'))
-$taskData = Join-Path (Split-Path $taskApp -Parent) ('CodexPacer-QA-' + $taskScope)
-$taskStartupName = 'CodexPacer.QA.' + $taskScope
-$taskInstallKey = 'Software\CodexPacer\Installations\' + $taskScope
-$taskArpKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\CodexPacer.Windows.QA.' + $taskScope + '_is1'
+$taskData = Join-Path (Split-Path $taskApp -Parent) ('HerdrPulse-QA-' + $taskScope)
+$taskStartupName = 'HerdrPulse.QA.' + $taskScope
+$taskInstallKey = 'Software\HerdrPulse\Installations\' + $taskScope
+$taskArpKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\HerdrPulse.Windows.QA.' + $taskScope + '_is1'
 $taskRunKey = 'Software\Microsoft\Windows\CurrentVersion\Run'
 $taskApprovalKey = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
-$taskShortcut = Join-Path ([Environment]::GetFolderPath('Programs')) ('Codex Pacer QA ' + $taskScope + '/Codex Pacer.lnk')
-$taskDesktopShortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) ('Codex Pacer QA ' + $taskScope + '.lnk')
+$taskShortcut = Join-Path ([Environment]::GetFolderPath('Programs')) ('HerdrPulse QA ' + $taskScope + '/HerdrPulse.lnk')
+$taskDesktopShortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) ('HerdrPulse QA ' + $taskScope + '.lnk')
 $taskPreviousBundleCache = $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR
 $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $taskFixture 'bundle-cache'
 New-Item -ItemType Directory -Path $taskFixture -Force | Out-Null
@@ -133,7 +133,7 @@ function Wait-PacerScreen {
 }
 function Start-PacerDemo {
     Wait-PacerScreen
-    $taskStart = [Diagnostics.ProcessStartInfo]::new((Join-Path $taskApp 'CodexPacer.exe'))
+    $taskStart = [Diagnostics.ProcessStartInfo]::new((Join-Path $taskApp 'HerdrPulse.exe'))
     $taskStart.UseShellExecute = $false; $taskStart.WindowStyle = [Diagnostics.ProcessWindowStyle]::Hidden
     foreach ($taskArg in @('--demo','--reference-fixture','--activation-qa',$taskScope,'--hide-before-activation','--collapsed')) {
         $taskStart.ArgumentList.Add($taskArg)
@@ -153,7 +153,7 @@ try {
     # English keeps the uninstall log assertions independent of the runner's UI language.
     $taskFlags = @('/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/RESTARTEXITCODE=3010','/LANG=english',('/DIR=' + $taskApp))
     $null = Invoke-PacerTestProcess $taskSetup $taskFlags
-    $taskExe = Join-Path $taskApp 'CodexPacer.exe'
+    $taskExe = Join-Path $taskApp 'HerdrPulse.exe'
     $taskMaintenance = Join-Path $taskApp 'Maintenance/PacerMaintenance.exe'
     Assert-Pacer ((Test-Path -LiteralPath $taskExe) -and (Test-Path -LiteralPath $taskMaintenance) -and (Test-Path -LiteralPath $taskShortcut) -and
         (Test-Path -LiteralPath $taskDesktopShortcut)) 'The installed application, maintenance host, or a default Start menu or desktop shortcut is missing.'
@@ -186,7 +186,7 @@ try {
     Record-Pacer 'live HKCU startup enable/disable and StartupApproved enabled/disabled fixtures; no reboot'
 
     # Corrupt the installed main assembly. Repair must use Setup's fresh host.
-    $taskAssembly = Join-Path $taskApp 'CodexPacer.dll'
+    $taskAssembly = Join-Path $taskApp 'HerdrPulse.dll'
     $taskAssemblyHash = (Get-FileHash -LiteralPath $taskAssembly).Hash
     [IO.File]::WriteAllText($taskAssembly, 'synthetic damaged assembly', [Text.UTF8Encoding]::new($false))
     # A silent run over an installation keeps the shortcut choices as they are.
@@ -389,7 +389,7 @@ try {
         Assert-PacerReporter $false
         foreach ($taskCodexHome in @('codex','Codex secondary profile')) {
             $taskCodexSettings = [IO.File]::ReadAllText((Join-Path $taskData "$taskCodexHome/config.toml"))
-            Assert-Pacer (!$taskCodexSettings.Contains('pacer_progress') -and $taskCodexSettings.Contains('unrelated_fixture') -and
+            Assert-Pacer (!$taskCodexSettings.Contains('herdrpulse_progress') -and $taskCodexSettings.Contains('unrelated_fixture') -and
                 !(Test-Path -LiteralPath (Join-Path $taskData "$taskCodexHome/pacer/codex-progress/native/enabled"))) 'Uninstall did not remove only its Codex reporter registration.'
         }
         Record-Pacer 'uninstall leaves the cached Codex process alive but disables it and removes its MCP entries from both recorded profiles'

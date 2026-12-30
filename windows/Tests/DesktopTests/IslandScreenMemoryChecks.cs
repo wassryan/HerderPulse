@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.Json.Nodes;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// Each display keeps its own place, as Core's IslandScreenMemory does on the Mac.
 internal static class IslandScreenMemoryChecks

@@ -8,7 +8,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The collapsed bar's one typesetting: values in the primary colour with
 /// tabular figures, units one step smaller at 60% white, glyphs in the unit colour.

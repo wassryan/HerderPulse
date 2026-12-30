@@ -2,7 +2,7 @@ import Foundation
 
 enum ClaudeCloudProjectsPreference {
     static let releaseDomain = "com.wassryan.herdrpulse"
-    static let previewDomain = "com.codexpacer.island.preview"
+    static let previewDomain = "com.wassryan.herdrpulse.preview"
 
     static func initialValue(releaseDefaults: [String: Any], previewDefaults: [String: Any],
                              hasPriorData: () -> Bool) -> Bool? {

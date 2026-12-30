@@ -402,7 +402,7 @@ struct CustomConnectorPicture: View {
 struct TrustPicture: View {
     let provider: AgentProvider
     /// The connector's name as the app lists it.
-    private static let server = "pacer_progress"
+    private static let server = "herdrpulse_progress"
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {

@@ -2,7 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class TimingBindingChecks
 {

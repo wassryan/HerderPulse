@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Security;
 using System.Text.RegularExpressions;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The user's time zone for the engine. Swift Foundation on Windows reports GMT,
 /// so the host passes the zone's IANA name and its current UTC offset. The engine

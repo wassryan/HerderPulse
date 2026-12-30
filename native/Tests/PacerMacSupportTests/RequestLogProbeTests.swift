@@ -54,12 +54,12 @@ final class RequestLogProbeTests: XCTestCase {
             return json.dumps({'timestamp':stamp,'type':t,'payload':p})+'\n'
         def write_thread(tid,percent,child=None):
             source={'subagent':child} if child else 'exec'
-            header={'id':tid,'originator':'Codex Pacer','cwd':seed,'instructions':seed,'source':source}
+            header={'id':tid,'originator':'HerdrPulse','cwd':seed,'instructions':seed,'source':source}
             if child:header['parent_thread_id']=parent
             text=record('session_meta',header)+record('event_msg',{'type':'task_started','turn_id':'t'})
             text+=record('turn_context',{'turn_id':'t','model':'gpt-fixture','effort':'high','PRIVATE':seed})
             text+=record('response_item',{'type':'function_call','name':seed,'arguments':seed,'call_id':'c'})
-            text+=record('event_msg',{'type':'item_completed','thread_id':tid,'turn_id':'t','item':{'type':'McpToolCall','id':'c','server':'pacer_progress','tool':'report_progress','status':'completed','arguments':{'percent':percent},'result':{'content':[{'type':'text','text':ACKS[0]}]}}})
+            text+=record('event_msg',{'type':'item_completed','thread_id':tid,'turn_id':'t','item':{'type':'McpToolCall','id':'c','server':'herdrpulse_progress','tool':'report_progress','status':'completed','arguments':{'percent':percent},'result':{'content':[{'type':'text','text':ACKS[0]}]}}})
             text+=record('token_usage_record',{'response_id':'r','thread_id':tid,'turn_id':'t','usage':{'output_tokens':51},'PRIVATE':seed})
             path=day/('rollout-'+tid+'.jsonl');path.write_text(text);return path
         frames=[];d=DelegationActivity(claude,frames.append)
@@ -184,7 +184,7 @@ final class RequestLogProbeTests: XCTestCase {
     # before Claude's independent ledger arrives.
     day=home/'sessions'/datetime.datetime.now().strftime('%Y/%m/%d');day.mkdir(parents=True,exist_ok=True)
     delegated=day/('rollout-'+tid+'.jsonl')
-    delegated.write_text(record('session_meta',{'id':tid,'originator':'Codex Pacer','cwd':'/PRIVATE','source':'exec'})+
+    delegated.write_text(record('session_meta',{'id':tid,'originator':'HerdrPulse','cwd':'/PRIVATE','source':'exec'})+
         record('response_item',{'type':'function_call','name':'PRIVATE','call_id':'c','arguments':'PRIVATE'}))
     observed=snapshot()
     assert 'PRIVATE' not in json.dumps(observed) and observed['sessions'][0]['records'][0]['payload']['delegated']

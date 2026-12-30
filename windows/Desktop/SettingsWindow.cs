@@ -16,7 +16,7 @@ using System.Windows.Media.Imaging;
 using Rectangle = System.Windows.Shapes.Rectangle;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Pacer's main window, which grew out of Settings: a resizable window with the
 /// Mac's sidebar and one centered column of cards per page, under Windows system window controls.
@@ -107,7 +107,7 @@ internal sealed partial class SettingsWindow : Window
         FontFamily = PacerFonts.Interface;
         Language = PacerFonts.RenderingLanguage(ui);
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
-        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         recoveryRestart.Content = ui.Text("language.restart_now"); Identify(recoveryRestart, "settings.recovery_restart", ui.Text("language.restart_now"));
         recoveryRestart.Click += (_, _) => RestartRequested?.Invoke();
         AutomationProperties.SetAutomationId(issue, "settings.issue");

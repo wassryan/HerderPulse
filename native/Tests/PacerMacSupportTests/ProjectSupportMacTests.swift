@@ -11,13 +11,14 @@ final class ProjectSupportMacTests: XCTestCase {
 
 
 
-    func testTheWeChatCodeShipsLargeEnoughToScan() throws {
-        let code = try XCTUnwrap(ProjectSupport.codes().first { $0.titleKey == "support.code.wechat" })
-        let source = try XCTUnwrap(CGImageSourceCreateWithURL(code.image as CFURL, nil))
-        let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
-        // Shown at 220 points, so it needs at least twice that on a Retina display.
-        XCTAssertGreaterThanOrEqual(min(image.width, image.height), 440)
-        XCTAssertEqual(image.width, image.height)
+    func testBundledSupportQRCodesMeetMinimumResolution() throws {
+        for code in ProjectSupport.codes() {
+            let source = try XCTUnwrap(CGImageSourceCreateWithURL(code.image as CFURL, nil))
+            let image = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            // Shown at 220 points, so it needs at least twice that on a Retina display.
+            XCTAssertGreaterThanOrEqual(min(image.width, image.height), 440)
+            XCTAssertEqual(image.width, image.height)
+        }
     }
 
 

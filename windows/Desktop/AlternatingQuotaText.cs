@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// <summary>Uses the original four-second slots and 350 ms key times; the
 /// outgoing value slides up as the next one rises into place. Each value is a

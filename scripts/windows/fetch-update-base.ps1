@@ -11,9 +11,9 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'version.ps1')
 $taskCurrent = Get-PacerVersion
-$taskRepository = 'https://github.com/RyanZhangNTU/codex-pacer/releases'
+$taskRepository = 'https://github.com/wassryan/HerderPulse/releases'
 $taskSparkle = 'http://www.andymatuschak.org/xml-namespaces/sparkle'
-$taskPacer = 'urn:codex-pacer:windows-update'
+$taskPacer = 'urn:herdrpulse:windows-update'
 $taskTemporary = Join-Path ([IO.Path]::GetTempPath()) ('pacer-update-base-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $taskTemporary -Force | Out-Null
 try {
@@ -44,7 +44,7 @@ try {
     if (![Version]::TryParse($taskBuild, [ref]$taskParsed)) { throw 'The latest Windows feed names an invalid build.' }
     if ($taskParsed -ge [Version]$taskThis) { Write-Output ('No patch base: the latest release ' + $taskBuild + ' is not older than this build ' + $taskThis + '.'); return }
     if ($taskDigest -notmatch '^[0-9a-f]{64}$') { Write-Output ('No patch base: ' + $taskVersion + ' publishes no Windows manifest.'); return }
-    $taskName = 'Codex-Pacer-' + $taskVersion + '-windows-' + $Architecture + '-manifest.json'
+    $taskName = 'HerdrPulse-' + $taskVersion + '-windows-' + $Architecture + '-manifest.json'
     $taskManifest = Join-Path $taskTemporary $taskName
     Invoke-WebRequest -Uri ($taskRepository + '/download/v' + $taskVersion + '/' + $taskName) -OutFile $taskManifest -MaximumRedirection 5 -TimeoutSec 60 -UseBasicParsing
     if ((Get-FileHash -LiteralPath $taskManifest -Algorithm SHA256).Hash.ToLowerInvariant() -ne $taskDigest) { throw 'The published manifest differs from the latest feed.' }

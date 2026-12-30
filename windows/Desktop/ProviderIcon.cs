@@ -6,7 +6,7 @@ using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class ProviderIcon
 {
@@ -19,7 +19,7 @@ internal static class ProviderIcon
         if (!DesktopPreferences.ValidProviderId(provider)) return null;
         // Any module with packaged artwork shows it; one without falls back to its glyph.
         string name = "provider-" + provider + (outline ? "-outline" : "");
-        var uri = new Uri("pack://application:,,,/CodexPacer;component/Assets/Providers/" + name + ".png");
+        var uri = new Uri("pack://application:,,,/HerdrPulse;component/Assets/Providers/" + name + ".png");
         BitmapImage? bitmap = null;
         try
         {

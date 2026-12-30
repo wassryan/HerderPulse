@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class NativeAccountChecks
 {

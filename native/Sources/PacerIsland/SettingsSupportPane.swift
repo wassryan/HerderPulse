@@ -52,7 +52,7 @@ struct SettingsSupportPane: View {
                            tint: Color(red: 0.98, green: 0.76, blue: 0.2), url: ProjectSupport.featureRequest)
             SupportLinkRow(title: L10n.text("support.star.bug"), symbol: "ladybug.fill",
                            tint: Color(red: 0.94, green: 0.36, blue: 0.33), url: ProjectSupport.bugReport)
-            QQGroupRow()
+            if !ProjectSupport.qqGroupNumber.isEmpty { QQGroupRow() }
         }
     }
 

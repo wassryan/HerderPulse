@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using System.Xml.Linq;
 
 internal static class NotificationChecks

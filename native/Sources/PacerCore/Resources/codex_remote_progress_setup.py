@@ -20,13 +20,13 @@ import sys
 import uuid
 
 LIMIT = 2 * 1024 * 1024
-SERVER = 'pacer_progress'
-OWNER = 'codex-pacer-progress-v2'
-BEGIN = '# BEGIN Codex Pacer progress tool. Codex Pacer manages this table; editing it makes it yours.'
-END = '# END Codex Pacer progress tool sha256:'
+SERVER = 'herdrpulse_progress'
+OWNER = 'herdrpulse-progress-v2'
+BEGIN = '# BEGIN HerdrPulse progress tool. HerdrPulse manages this table; editing it makes it yours.'
+END = '# END HerdrPulse progress tool sha256:'
 ON = b'on\n'
-# A table Pacer adds after these would redefine or extend a value it does not own.
-FOREIGN = re.compile(r'pacer_progress')
+# A table HerdrPulse adds after these would redefine or extend a value it does not own.
+FOREIGN = re.compile(r'herdrpulse_progress')
 INLINE_SERVERS = re.compile(r'^\s*(?:mcp_servers\s*=|\[\[\s*mcp_servers\s*\]\])')
 
 
@@ -112,7 +112,7 @@ def table(python, reporter, home):
     body = ['[mcp_servers.%s]' % SERVER,
             'command = ' + toml_string(python),
             'args = [' + args + ']',
-            'env = { PACER_CODEX_PROGRESS_OWNER = ' + toml_string(OWNER) + ' }',
+            'env = { HERDRPULSE_CODEX_PROGRESS_OWNER = ' + toml_string(OWNER) + ' }',
             # Tool-search models would otherwise find the tool only through tool_search.
             'omit_tools_from = ["deferred"]']
     return body
@@ -145,7 +145,7 @@ def split(text):
             if line[len(END):] != checksum(body):
                 return lines, False, start
             return lines[:start] + lines[end + 1:], body, start
-        if line.startswith('# BEGIN Codex Pacer') or line.startswith('# END Codex Pacer'):
+        if line.startswith('# BEGIN HerdrPulse') or line.startswith('# END HerdrPulse'):
             break
     return lines, False, start
 

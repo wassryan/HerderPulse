@@ -6,7 +6,7 @@ typealias CodexQuotaMonitor = CodexQuotaCoordinator
 extension CodexQuotaServices {
     static var live: Self {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacerIsland/CurrentCycle", isDirectory: true)
+            .appendingPathComponent("HerdrPulse/CurrentCycle", isDirectory: true)
         return .init(makeClient: { home, customPath in
             let report = await Task.detached(priority: .utility) {
                 CodexExecutableResolver.discover(customPath: customPath)

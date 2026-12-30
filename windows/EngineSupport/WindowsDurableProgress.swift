@@ -4,7 +4,7 @@ import PacerCore
 import WinSDK
 
 struct WindowsDurableProgressMailbox {
-    static let owner = Data("codex-pacer-durable-progress-v1\n".utf8)
+    static let owner = Data("herdrpulse-durable-progress-v1\n".utf8)
     let home: URL
     private let storage = WindowsLocalProfileStorage()
     var root: URL { home.appendingPathComponent("pacer/codex-progress/durable-marketplace", isDirectory: true) }
@@ -55,8 +55,8 @@ struct WindowsDurableProgressMailbox {
 /// The same switch revokes the CLI and Durable reporters. The private
 /// marketplace is loaded on the next executor registration.
 package enum WindowsDurableProgressSetup {
-    private static let market = "codex-pacer-local"
-    private static let plugin = "pacer-progress"
+    private static let market = "herdrpulse-local"
+    private static let plugin = "herdrpulse-progress"
     private static let version = "1.0.0"
 
     package static func wasConfigured(in home: URL) -> Bool {
@@ -100,10 +100,10 @@ package enum WindowsDurableProgressSetup {
                 try mailbox.prepare()
                 let command = CodexProgressCommand(executable: URL(fileURLWithPath: reporter.executable),
                     arguments: reporter.arguments + [CodexProgressReporter.durableArgument])
-                let manifest = try write(["mcpServers": ["pacer_progress": command.value]], to: mcp, storage: storage)
-                try write(["name": plugin, "version": version, "description": "Report task progress to Codex Pacer.",
+                let manifest = try write(["mcpServers": ["herdrpulse_progress": command.value]], to: mcp, storage: storage)
+                try write(["name": plugin, "version": version, "description": "Report task progress to HerdrPulse.",
                            "mcpServers": "./.mcp.json"], to: pluginFile, storage: storage)
-                try write(["name": market, "interface": ["displayName": "Codex Pacer (local)"],
+                try write(["name": market, "interface": ["displayName": "HerdrPulse (local)"],
                            "plugins": [["name": plugin, "source": ["source": "local", "path": "./plugins/" + plugin],
                                         "policy": ["installation": "AVAILABLE", "authentication": "ON_INSTALL"]]]], to: marketFile, storage: storage)
                 let cache = home.appendingPathComponent("plugins/cache/\(market)/\(plugin)/\(version)/.mcp.json")

@@ -3,20 +3,20 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record WindowsInstallationIdentity(string Root, Guid? QaScope)
 {
     internal const string ContextFile = "installation-identity.json";
     internal string Scope => QaScope?.ToString("N") ?? "default";
-    internal string RegistryKey => @"Software\CodexPacer\Installations\" + Scope;
-    internal string StartupName => QaScope == null ? "CodexPacer" : "CodexPacer.QA." + Scope;
-    internal string DisplayName => QaScope == null ? "Codex Pacer" : "Codex Pacer QA " + Scope;
-    internal string AppId => QaScope == null ? "CodexPacer.Windows" : "CodexPacer.Windows.QA." + Scope;
-    internal string Executable => Path.Combine(Root, "CodexPacer.exe");
+    internal string RegistryKey => @"Software\HerdrPulse\Installations\" + Scope;
+    internal string StartupName => QaScope == null ? "HerdrPulse" : "HerdrPulse.QA." + Scope;
+    internal string DisplayName => QaScope == null ? "HerdrPulse" : "HerdrPulse QA " + Scope;
+    internal string AppId => QaScope == null ? "HerdrPulse.Windows" : "HerdrPulse.Windows.QA." + Scope;
+    internal string Executable => Path.Combine(Root, "HerdrPulse.exe");
     internal string DataRoot => QaScope == null
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CodexPacer")
-        : Path.Combine(Path.GetDirectoryName(Root)!, "CodexPacer-QA-" + Scope);
+        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HerdrPulse")
+        : Path.Combine(Path.GetDirectoryName(Root)!, "HerdrPulse-QA-" + Scope);
     internal string CodexProgressRuntimeRoot
     {
         get
@@ -25,10 +25,10 @@ internal sealed record WindowsInstallationIdentity(string Root, Guid? QaScope)
             string runtime = Path.Combine(DataRoot, name);
             string prefix = Path.TrimEndingDirectorySeparator(Root) + Path.DirectorySeparatorChar;
             return string.Equals(runtime, Root, StringComparison.OrdinalIgnoreCase) || runtime.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
-                ? Path.Combine(Path.GetDirectoryName(Root)!, "CodexPacer-Progress", name) : runtime;
+                ? Path.Combine(Path.GetDirectoryName(Root)!, "HerdrPulse-Progress", name) : runtime;
         }
     }
-    internal string Shortcut => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), DisplayName, "Codex Pacer.lnk");
+    internal string Shortcut => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), DisplayName, "HerdrPulse.lnk");
     // Tests point this at a fixture so they never touch the real desktop.
     internal string? DesktopFolder { get; init; }
     internal string DesktopShortcut => Path.Combine(DesktopFolder ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), DisplayName + ".lnk");

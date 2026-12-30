@@ -9,7 +9,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class IslandMoveChecks
 {

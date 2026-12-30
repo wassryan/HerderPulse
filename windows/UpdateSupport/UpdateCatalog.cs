@@ -11,7 +11,7 @@ using System.Xml.Linq;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto.Signers;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class WindowsUpdateVersion
 {
@@ -34,7 +34,7 @@ internal sealed record WindowsUpdateChannel(Uri Feed, string PublicKey, string? 
             TestScope != null && (TestCertificateSHA256?.Length != 64 || !TestCertificateSHA256.All(Uri.IsHexDigit) || RedirectHosts.Count != 0))
             throw new InvalidDataException("The Windows update channel is invalid.");
     }
-    internal const string ReleaseFeed = "https://github.com/RyanZhangNTU/codex-pacer/releases/latest/download/appcast-windows.xml";
+    internal const string ReleaseFeed = "https://github.com/wassryan/HerderPulse/releases/latest/download/appcast-windows.xml";
     // Windows ships in the Mac GitHub Release: appcast-windows.xml and the installers are
     // assets of the latest release, signed with the Mac appcast's Ed25519 key (SUPublicEDKey).
     // Installers are not Authenticode signed yet, so no signer is pinned.
@@ -77,7 +77,7 @@ internal static class UpdateCatalog
     internal const int PackageLimit = 256 * 1024 * 1024;
     internal const string SignaturePrefix = "<!-- pacer-feed-ed25519:";
     internal static readonly XNamespace Sparkle = "http://www.andymatuschak.org/xml-namespaces/sparkle";
-    internal static readonly XNamespace Pacer = "urn:codex-pacer:windows-update";
+    internal static readonly XNamespace Pacer = "urn:herdrpulse:windows-update";
     internal const string ManifestName = "build-info.json";
     internal static bool Verify(byte[] bytes, string signature, string key)
     {

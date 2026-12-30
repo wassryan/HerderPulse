@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record HarnessAccountReading(double Remaining, double Total, double Reserved, string? Plan,
     HarnessPlanCycle? Cycle, HarnessExpiringCredits? Expiration)
@@ -91,7 +91,7 @@ internal sealed class WorkBuddyAccountSession : ProviderWebSession, IHarnessAcco
 {
     private static readonly Lazy<string> Script = new(() =>
     {
-        using var stream = typeof(WorkBuddyAccountSession).Assembly.GetManifestResourceStream("CodexPacer.Windows.Assets.Web.workbuddy-scripts.json")
+        using var stream = typeof(WorkBuddyAccountSession).Assembly.GetManifestResourceStream("HerdrPulse.Windows.Assets.Web.workbuddy-scripts.json")
             ?? throw new InvalidDataException("Missing WorkBuddy credits script.");
         using var json = JsonDocument.Parse(stream);
         return json.RootElement.GetProperty("summaryScript").GetString() ?? throw new InvalidDataException();
@@ -101,7 +101,7 @@ internal sealed class WorkBuddyAccountSession : ProviderWebSession, IHarnessAcco
 
     internal WorkBuddyAccountSession(UiText ui, bool china, string? profile = null, Action<CoreWebView2>? fixture = null, bool? dark = null)
         : this(ui, ProviderWebDefinition.WorkBuddy(china), profile ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CodexPacer", "Web", china ? "WorkBuddyCN" : "WorkBuddyAI"),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HerdrPulse", "Web", china ? "WorkBuddyCN" : "WorkBuddyAI"),
             fixture, dark) { }
 
     private WorkBuddyAccountSession(UiText ui, ProviderWebDefinition definition, string profile, Action<CoreWebView2>? fixture, bool? dark)
@@ -156,7 +156,7 @@ internal sealed class WorkBuddyAccountSession : ProviderWebSession, IHarnessAcco
 
     private Task<AccountProfileCredential?> Extract(CancellationToken cancellation) => base.ReadAsync(async (page, token) =>
     {
-        await page.NavigateReader(new Uri(definition.Origin, ".codex-pacer/credits/" + Guid.NewGuid().ToString("N")), token);
+        await page.NavigateReader(new Uri(definition.Origin, ".herdrpulse/credits/" + Guid.NewGuid().ToString("N")), token);
         await RestoreRotatedCookies(page.Core, token);
         var selected = await page.Evaluate("return localStorage.getItem('CODEBUDDY_IDE_SELECTED_ACCOUNT_ID');", token);
         var cookies = await ProfileCookies(page.Core, token);
@@ -212,7 +212,7 @@ internal sealed class WorkBuddyAccountSession : ProviderWebSession, IHarnessAcco
 
     private Task<HarnessAccountReply> BrowserCredits(CancellationToken cancellation) => base.ReadAsync(async (page, token) =>
     {
-        await page.NavigateReader(new Uri(definition.Origin, ".codex-pacer/credits/" + Guid.NewGuid().ToString("N")), token);
+        await page.NavigateReader(new Uri(definition.Origin, ".herdrpulse/credits/" + Guid.NewGuid().ToString("N")), token);
         await RestoreRotatedCookies(page.Core, token);
         return HarnessAccountReply.FromPage(await page.Evaluate(Script.Value, token));
     }, cancellation);

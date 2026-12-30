@@ -9,7 +9,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Overrides current paint values without removing their binding or resource source.
 internal sealed class HighContrastScope(FrameworkElement root) : IDisposable

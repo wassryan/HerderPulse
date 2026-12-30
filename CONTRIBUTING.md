@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Codex Pacer, a native macOS app written in SwiftUI and AppKit, with a Windows port that runs a WPF/.NET host over the same Swift Core engine.
+Thanks for helping improve HerdrPulse, a native macOS app written in SwiftUI and AppKit, with a Windows port that runs a WPF/.NET host over the same Swift Core engine.
 
 ## Before you start
 

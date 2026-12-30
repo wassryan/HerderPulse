@@ -9,7 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public partial class IslandWindow
 {

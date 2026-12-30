@@ -79,7 +79,7 @@ final class CodexRemoteProgressSetupTests: XCTestCase {
             config = alternate/'config.toml'; config.symlink_to(linked_config)
             request = dict(home=str(primary),enabled=True,additionalDelegationReporter=True,reporter=sys.argv[1])
             status = install(request)
-            assert '[mcp_servers.pacer_progress]' in (primary/'config.toml').read_text()
+            assert '[mcp_servers.herdrpulse_progress]' in (primary/'config.toml').read_text()
             assert (primary/'pacer/codex-progress/native/enabled').read_bytes() == ON
             assert config.is_symlink() and linked_config.read_text() == 'model = "fixture"\n'
             print(json.dumps(status))

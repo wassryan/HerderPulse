@@ -34,7 +34,7 @@ package final class DurableCatalogReader {
 
     package func initialize() async throws {
         _ = try await request("initialize", params: [
-            "clientInfo": ["name": "codex-pacer", "title": "Codex Pacer", "version": "1"],
+            "clientInfo": ["name": "herdrpulse", "title": "HerdrPulse", "version": "1"],
             "capabilities": ["experimentalApi": true]
         ])
         try await socket.send(Data(#"{"method":"initialized","params":{}}"#.utf8))

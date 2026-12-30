@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// <summary>Literal UI labels from the same catalogs used by the Swift app.</summary>
 internal sealed class UiText
@@ -18,7 +18,7 @@ internal sealed class UiText
     private UiText(string language)
     {
         Language = language;
-        using Stream stream = typeof(UiText).Assembly.GetManifestResourceStream("CodexPacer.Windows.Assets.Localization." + language + ".json")
+        using Stream stream = typeof(UiText).Assembly.GetManifestResourceStream("HerdrPulse.Windows.Assets.Localization." + language + ".json")
             ?? throw new InvalidDataException("A shared UI catalog is missing.");
         if (stream.Length > 1024 * 1024) throw new InvalidDataException("The shared UI catalog is too large.");
         using var document = JsonDocument.Parse(stream);

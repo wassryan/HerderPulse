@@ -1,7 +1,7 @@
 import PacerEngineSupport
 import XCTest
 import PacerCore
-import CodexPacerPortablePackageDiscoveredTests
+import HerdrPulsePortablePackageDiscoveredTests
 
 // All portable suites use XCTest. Keep SwiftPM discovery, without importing
 // the optional Swift Testing overlays into the Windows test runner.

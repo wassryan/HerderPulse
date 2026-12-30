@@ -3,11 +3,11 @@ import Foundation
 /// Only the dedicated Pacer tool can report progress. The estimate is accepted
 /// after an observed successful result, never from a prompt or assistant text.
 enum CodexProgressEvidence {
-    static let server = "pacer_progress"
+    static let server = "herdrpulse_progress"
     static let tool = "report_progress"
-    static let qualified = "mcp__pacer_progress__report_progress"
+    static let qualified = "mcp__herdrpulse_progress__report_progress"
     /// What every reporter's reply to an accepted estimate starts with.
-    static let receipt = "pacer-progress:accepted"
+    static let receipt = "herdrpulse-progress:accepted"
     /// The current reply, which also asks for the next report. Earlier
     /// reporters replied with the bare receipt; both count, and nothing else.
     static let acknowledgment = ProgressPrompt.acknowledgement

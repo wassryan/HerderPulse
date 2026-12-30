@@ -164,7 +164,7 @@ static void pacer_report_write(const char *reason, const EXCEPTION_RECORD *recor
     if (pacer_report_file == INVALID_HANDLE_VALUE || InterlockedExchange(&pacer_report_written, 1) != 0) return;
     SYSTEMTIME now; GetSystemTime(&now);
     pacer_report_length = 0; pacer_report_module_count = 0;
-    pacer_report_put("Codex Pacer engine crash report 1\ntime: ");
+    pacer_report_put("HerdrPulse engine crash report 1\ntime: ");
     pacer_report_decimal(now.wYear, 4); pacer_report_put("-"); pacer_report_decimal(now.wMonth, 2); pacer_report_put("-");
     pacer_report_decimal(now.wDay, 2); pacer_report_put("T"); pacer_report_decimal(now.wHour, 2); pacer_report_put(":");
     pacer_report_decimal(now.wMinute, 2); pacer_report_put(":"); pacer_report_decimal(now.wSecond, 2); pacer_report_put("Z\n");

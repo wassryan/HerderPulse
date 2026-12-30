@@ -12,7 +12,7 @@ public struct WindowsCodexProgressPaths: Sendable {
         let local = WindowsEnvironment.value("LOCALAPPDATA", in: ProcessInfo.processInfo.environment)
         let base = local.map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("AppData/Local", isDirectory: true)
-        return base.appendingPathComponent("CodexPacer/" + directoryName, isDirectory: true)
+        return base.appendingPathComponent("HerdrPulse/" + directoryName, isDirectory: true)
     }
 
     public func command(python: URL, home: URL) -> CodexProgressCommand {

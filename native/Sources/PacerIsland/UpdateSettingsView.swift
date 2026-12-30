@@ -208,11 +208,13 @@ struct UpdateFailurePanel: View {
                                detail: L10n.text("update.route.mirror_detail")) {
                     openButton(ProjectSupport.downloadMirror)
                 }
-                Divider()
-                UpdateRouteRow(symbol: "person.2", title: L10n.text("update.route.qq", ProjectSupport.qqGroupNumber),
-                               detail: L10n.text("update.route.qq_detail")) {
-                    QQCopyButton()
-                    if let code = ProjectSupport.qqGroupCode() { SupportCodeButton(code: code, expands: false) }
+                if !ProjectSupport.qqGroupNumber.isEmpty {
+                    Divider()
+                    UpdateRouteRow(symbol: "person.2", title: L10n.text("update.route.qq", ProjectSupport.qqGroupNumber),
+                                   detail: L10n.text("update.route.qq_detail")) {
+                        QQCopyButton()
+                        if let code = ProjectSupport.qqGroupCode() { SupportCodeButton(code: code, expands: false) }
+                    }
                 }
             }
             .padding(.horizontal, 12)
@@ -244,7 +246,7 @@ struct UpdateFailurePanel: View {
     private var githubDetail: String {
         switch failure {
         case .check: L10n.text("update.route.github_latest", "universal.dmg")
-        case .download(let release): L10n.text("update.route.github_file", "Codex-Pacer-\(release.version)-universal.dmg")
+        case .download(let release): L10n.text("update.route.github_file", "HerdrPulse-\(release.version)-universal.dmg")
         }
     }
 

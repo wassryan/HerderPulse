@@ -8,7 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record UpdateInstallPlan(int SchemaVersion, int Parent, long ParentStarted, string PublicKey, string? SignerSHA256,
     Guid? TestScope, WindowsUpdatePackage Package, string SHA256, string Language = "en");

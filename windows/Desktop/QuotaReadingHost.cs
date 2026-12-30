@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A reading is announced once; its drawn values and caption are decorative.
 internal class QuotaReadingHost : StackPanel

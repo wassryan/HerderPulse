@@ -6,7 +6,7 @@
 import Foundation
 
 func testDefaultsName(_ label: String) -> String {
-    "com.codexpacer." + label + "." + UUID().uuidString
+    "com.wassryan.herdrpulse." + label + "." + UUID().uuidString
 }
 
 func removeTestDefaults(_ name: String) {

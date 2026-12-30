@@ -5,7 +5,7 @@ using System.Linq;
 using System.Security;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal enum StartupBlockReason { None, Disabled, Policy, Unknown, OtherInstallation }
 internal readonly record struct StartupRegistrationState(bool Registered, bool Available, StartupBlockReason BlockReason = StartupBlockReason.None)
@@ -68,13 +68,13 @@ internal sealed class WindowsStartupRegistration : IStartupRegistration
     private readonly IUserRegistrationStore store;
     private readonly Func<bool> openSettings;
     private readonly Func<string, bool> exists;
-    internal WindowsStartupRegistration(string executable, string key = RunKey, string name = "CodexPacer",
+    internal WindowsStartupRegistration(string executable, string key = RunKey, string name = "HerdrPulse",
         string? approvedKey = null, string? ownerKey = null, IUserRegistrationStore? store = null, Func<bool>? openSettings = null,
         Func<string, bool>? exists = null)
     {
         this.executable = Path.GetFullPath(executable); this.key = key; this.name = name;
         this.approvedKey = approvedKey ?? (key == RunKey ? ApprovedKey : key + @"\Approved");
-        this.ownerKey = ownerKey ?? (key == RunKey ? @"Software\CodexPacer\StartupOwners\" + name : key);
+        this.ownerKey = ownerKey ?? (key == RunKey ? @"Software\HerdrPulse\StartupOwners\" + name : key);
         this.store = store ?? new UserRegistrationStore(); this.openSettings = openSettings ?? LaunchSettings; this.exists = exists ?? File.Exists;
     }
     internal string Command => CommandFor(executable);
@@ -94,7 +94,7 @@ internal sealed class WindowsStartupRegistration : IStartupRegistration
         if (end < 2 || text[(end + 1)..] != " --launch-at-login") return false;
         string path = text[1..end];
         return Path.IsPathFullyQualified(path) && !path.StartsWith(@"\\", StringComparison.Ordinal)
-            && string.Equals(Path.GetFileName(path), "CodexPacer.exe", StringComparison.OrdinalIgnoreCase) && !exists(path);
+            && string.Equals(Path.GetFileName(path), "HerdrPulse.exe", StringComparison.OrdinalIgnoreCase) && !exists(path);
     }
     private static bool Equal(RegistrationValue? a, RegistrationValue? b) => a == null ? b == null : a.Same(b);
     internal static bool Recoverable(Exception error) => error is IOException or UnauthorizedAccessException or SecurityException or InvalidOperationException;

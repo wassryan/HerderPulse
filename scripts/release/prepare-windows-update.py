@@ -34,9 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sparkle_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = "RyanZhangNTU/codex-pacer"
+REPOSITORY = "wassryan/HerderPulse"
 NAMESPACE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
-PACER_NAMESPACE = "urn:codex-pacer:windows-update"
+PACER_NAMESPACE = "urn:herdrpulse:windows-update"
 XML_LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"
 FEED = "appcast-windows.xml"
 SIGNATURE_PREFIX = b"<!-- pacer-feed-ed25519:"
@@ -53,15 +53,15 @@ def enabled():
 
 
 def asset_name(version, architecture):
-    return f"Codex-Pacer-{version}-windows-{architecture}-setup.exe"
+    return f"HerdrPulse-{version}-windows-{architecture}-setup.exe"
 
 
 def manifest_name(version, architecture):
-    return f"Codex-Pacer-{version}-windows-{architecture}-manifest.json"
+    return f"HerdrPulse-{version}-windows-{architecture}-manifest.json"
 
 
 def patch_name(version, architecture, base_version):
-    return f"Codex-Pacer-{version}-windows-{architecture}-update-from-{base_version}.exe"
+    return f"HerdrPulse-{version}-windows-{architecture}-update-from-{base_version}.exe"
 
 
 def unpack(asset):
@@ -138,7 +138,7 @@ def build_feed(version, build, notes, assets, minimum):
     from (the base build) and baseManifestSHA256."""
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Codex Pacer"
+    ET.SubElement(channel, "title").text = "HerdrPulse"
     prefix = f"https://github.com/{REPOSITORY}/releases/download/v{quote(version, safe='')}/"
     for asset in assets:
         architecture, name, length, signature, manifest, patch = unpack(asset)
@@ -241,7 +241,7 @@ def checked(directory, architecture, name):
 
 
 def manifest(directory, version, build, commit, architecture):
-    name = f"CodexPacer-{version}-windows-{architecture}-manifest-{commit[:7]}.json"
+    name = f"HerdrPulse-{version}-windows-{architecture}-manifest-{commit[:7]}.json"
     if not (directory / architecture / name).exists():
         raise ValueError(f"The {architecture} artifact has no manifest for {commit[:7]}.")
     path, data, digest = checked(directory, architecture, name)
@@ -272,7 +272,7 @@ def published_bases(tools):
 
 def patch(directory, version, build, commit, architecture, manifest_digest, bases):
     """CI's patch installer, kept only when its base is the latest published build."""
-    stem = f"CodexPacer-{version}-windows-{architecture}-patch-{commit[:7]}"
+    stem = f"HerdrPulse-{version}-windows-{architecture}-patch-{commit[:7]}"
     if not (directory / architecture / (stem + ".exe")).exists():
         print(f"No {architecture} patch: CI had no published manifest to build one from.")
         return None
@@ -288,7 +288,7 @@ def patch(directory, version, build, commit, architecture, manifest_digest, base
 
 
 def installer(directory, version, build, commit, architecture):
-    name = f"CodexPacer-{version}-windows-{architecture}-setup-{commit[:7]}.exe"
+    name = f"HerdrPulse-{version}-windows-{architecture}-setup-{commit[:7]}.exe"
     path = directory / architecture / name
     if not path.exists():
         found = ", ".join(sorted(item.name for item in (directory / architecture).glob("*.exe"))) or "none"

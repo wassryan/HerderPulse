@@ -1,5 +1,5 @@
 using System.Text;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class PreferencesRecoveryChecks
 {

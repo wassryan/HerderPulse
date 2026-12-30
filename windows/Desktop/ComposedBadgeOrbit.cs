@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Only the rotating ring is a native decoration. WPF retains the badge core,
 // transient effects, input, and accessibility; no WPF frame clock is retained.

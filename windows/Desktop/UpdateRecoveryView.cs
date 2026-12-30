@@ -10,7 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// What to do when Pacer cannot check for or download an update, most often
 /// because the network cannot reach GitHub: try again, or get the full
@@ -20,9 +20,9 @@ namespace CodexPacer.Windows;
 internal sealed class UpdateRecoveryView : StackPanel
 {
     internal enum Kind { Check, Download }
-    internal static readonly Uri LatestRelease = new("https://github.com/RyanZhangNTU/codex-pacer/releases/latest");
-    internal static readonly Uri DownloadMirror = new("https://pacer.bhgmz.com/");
-    internal const string QqGroup = "1131553244";
+    internal static readonly Uri LatestRelease = new("https://github.com/wassryan/HerderPulse/releases/latest");
+    internal static readonly Uri DownloadMirror = new("https://github.com/wassryan/HerderPulse/releases");
+    internal const string QqGroup = "";
     private readonly UiText ui;
     private readonly Func<Uri, bool> open;
     private readonly Action<string> copy;
@@ -65,24 +65,27 @@ internal sealed class UpdateRecoveryView : StackPanel
         ways.Children.Add(Separator());
         var mirror = Button(ui.Text("update.route.open"), "update.route.mirror", () => Open(DownloadMirror)); WithArrow(mirror);
         ways.Children.Add(Row("server.rack", Color.FromRgb(0x2F, 0x80, 0xED), ui.Text("update.route.mirror"), Line(11.5, FontWeights.Normal, "SettingsSecondary", ui.Text("update.route.mirror_detail")), mirror));
-        ways.Children.Add(Separator());
-        Button? copyButton = null;
-        copyButton = Button(ui.Text("support.qq.copy"), "update.route.qq.copy", () => _ = Copy(copyButton!));
-        var qqActions = new StackPanel { Orientation = Orientation.Horizontal };
-        qqActions.Children.Add(copyButton);
-        if (QqCodeImage() is string image)
+        if (!string.IsNullOrEmpty(QqGroup))
         {
-            Popup? popup = null;
-            var show = Button(ui.Text("support.qq.code"), "update.route.qq.code", () => { if (popup != null) popup.IsOpen = !popup.IsOpen; });
-            show.Margin = new Thickness(6, 0, 0, 0);
-            var content = CodeCard(image, ui.Text("support.qq.hint"));
-            popup = new Popup { PlacementTarget = show, Placement = PlacementMode.Bottom, StaysOpen = false, Child = content, AllowsTransparency = true };
-            content.PreviewKeyDown += (_, args) => { if (args.Key == Key.Escape) { popup.IsOpen = false; show.Focus(); args.Handled = true; } };
-            WindowRendering.Prepare(popup); popup.Opened += (_, _) => content.Focus();
-            CodePopup = popup; qqActions.Children.Add(show);
+            ways.Children.Add(Separator());
+            Button? copyButton = null;
+            copyButton = Button(ui.Text("support.qq.copy"), "update.route.qq.copy", () => _ = Copy(copyButton!));
+            var qqActions = new StackPanel { Orientation = Orientation.Horizontal };
+            qqActions.Children.Add(copyButton);
+            if (QqCodeImage() is string image)
+            {
+                Popup? popup = null;
+                var show = Button(ui.Text("support.qq.code"), "update.route.qq.code", () => { if (popup != null) popup.IsOpen = !popup.IsOpen; });
+                show.Margin = new Thickness(6, 0, 0, 0);
+                var content = CodeCard(image, ui.Text("support.qq.hint"));
+                popup = new Popup { PlacementTarget = show, Placement = PlacementMode.Bottom, StaysOpen = false, Child = content, AllowsTransparency = true };
+                content.PreviewKeyDown += (_, args) => { if (args.Key == Key.Escape) { popup.IsOpen = false; show.Focus(); args.Handled = true; } };
+                WindowRendering.Prepare(popup); popup.Opened += (_, _) => content.Focus();
+                CodePopup = popup; qqActions.Children.Add(show);
+            }
+            ways.Children.Add(Row("person.2", Color.FromRgb(0x12, 0xB7, 0xF5), ui.Text("update.route.qq").Replace("%@", QqGroup, StringComparison.Ordinal),
+                Line(11.5, FontWeights.Normal, "SettingsSecondary", ui.Text("update.route.qq_detail")), qqActions));
         }
-        ways.Children.Add(Row("person.2", Color.FromRgb(0x12, 0xB7, 0xF5), ui.Text("update.route.qq").Replace("%@", QqGroup, StringComparison.Ordinal),
-            Line(11.5, FontWeights.Normal, "SettingsSecondary", ui.Text("update.route.qq_detail")), qqActions));
         var list = new Border { CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Child = ways };
         list.SetResourceReference(Border.BorderBrushProperty, "SettingsCardBorder");
         GuideContent.Identify(list, "update.recovery.ways", ui.Text("update.route.github"));
@@ -129,14 +132,14 @@ internal sealed class UpdateRecoveryView : StackPanel
 
     /// The installer for this computer's architecture, as each GitHub Release names it.
     internal static string InstallerSuffix() => "windows-" + Architecture() + "-setup.exe";
-    internal static string InstallerName(string version) => "Codex-Pacer-" + version + "-" + InstallerSuffix();
+    internal static string InstallerName(string version) => "HerdrPulse-" + version + "-" + InstallerSuffix();
     private static string Architecture() => RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.Arm64 ? "arm64" : "x64";
     /// The QQ group's code ships in Core's resources, next to the app or beside the engine.
     internal static string? QqCodeImage()
     {
         foreach (string folder in new[] { AppContext.BaseDirectory, Path.Combine(AppContext.BaseDirectory, "Engine") })
         {
-            string path = Path.Combine(folder, "CodexPacerPortable_PacerCore.resources", "support-qq-group.png");
+            string path = Path.Combine(folder, "HerdrPulsePortable_PacerCore.resources", "support-qq-group.png");
             if (File.Exists(path)) return path;
         }
         return null;

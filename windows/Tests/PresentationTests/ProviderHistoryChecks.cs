@@ -12,7 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class ProviderHistoryChecks
 {
@@ -70,7 +70,7 @@ internal static class ProviderHistoryChecks
         var window = new Window { Content = content, SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None,
             ShowActivated = false, ShowInTaskbar = false, IsHitTestVisible = false };
         WindowRendering.Prepare(window);
-        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         SettingsPalette.Apply(window.Resources, dark, true); return window;
     }
     private static void Save(FrameworkElement content, string path)

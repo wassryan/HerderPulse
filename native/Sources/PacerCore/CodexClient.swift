@@ -238,7 +238,7 @@ public actor CodexClient {
         }
         if !ready {
             try start()
-            _ = try await request("initialize", params: ["clientInfo": ["name": "codex-pacer-island", "version": clientVersion], "capabilities": ["experimentalApi": true]])
+            _ = try await request("initialize", params: ["clientInfo": ["name": "herdrpulse-island", "version": clientVersion], "capabilities": ["experimentalApi": true]])
             try write(["method": "initialized", "params": [:]])
             ready = true
         }

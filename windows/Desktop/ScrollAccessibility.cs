@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Automation;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class ScrollAccessibility
 {

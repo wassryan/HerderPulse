@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
@@ -24,7 +24,7 @@ internal static class NativeActivationInvoker
         foreach (string name in root?.GetSubKeyNames() ?? [])
         {
             using var key = root!.OpenSubKey(name);
-            if (key?.GetValue("DisplayName") is not "Codex Pacer notification QA") continue;
+            if (key?.GetValue("DisplayName") is not "HerdrPulse notification QA") continue;
             displayMatches++;
             if (key.GetValue("IconUri") is not string icon || !SamePath(icon, ownIcon)) continue;
             iconMatches++;

@@ -9,7 +9,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Pacer's own update window, in the Settings style: the offer with its signed
 /// notes, the download with real progress, and the handoff to the installer.
@@ -41,7 +41,7 @@ internal sealed class UpdateWindow : Window, IWindowsUpdatePresenter
         WindowRendering.Prepare(this); FontFamily = PacerFonts.Interface; Language = PacerFonts.RenderingLanguage(ui);
         Title = ui.Text("windows.updates.window_title"); WindowStartupLocation = WindowStartupLocation.CenterScreen;
         ResizeMode = ResizeMode.NoResize; Width = 520 + 2 * SystemParameters.FixedFrameVerticalBorderWidth; SizeToContent = SizeToContent.Height;
-        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         ApplyAppearance(); SetResourceReference(BackgroundProperty, "SettingsBackground");
         var root = new Grid(); root.SetResourceReference(Panel.BackgroundProperty, "SettingsBackground");
         foreach (var height in new[] { GridLength.Auto, GridLength.Auto, GridLength.Auto, GridLength.Auto }) root.RowDefinitions.Add(new RowDefinition { Height = height });

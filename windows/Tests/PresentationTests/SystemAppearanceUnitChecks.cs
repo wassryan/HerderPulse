@@ -6,7 +6,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class SystemAppearanceUnitChecks
 {

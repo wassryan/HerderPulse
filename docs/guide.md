@@ -21,7 +21,7 @@ The first time you open HerdrPulse, a short guide walks you through it:
 2. How to read a task: its progress ring, context usage, status, speed, time, model and effort.
 3. **Island**, which sits at the top center of the screen around the notch, or **Free Move**, which you drag anywhere; then whether it hides when collapsed, how it opens, and pop-up alerts.
 4. Which services to follow: Codex, Claude, DeepSeek, Antigravity and WorkBuddy (and WorkBuddy AI, the international version, if you have it). HerdrPulse turns on the ones it finds on this computer; the others wait under **more not found on this computer**.
-5. Approving the **Codex Pacer** hooks in Codex (when Codex is on), progress rings, notifications, opening at login, and a shortcut to customize the collapsed bar.
+5. Approving the **HerdrPulse** hooks in Codex (when Codex is on), progress rings, notifications, opening at login, and a shortcut to customize the collapsed bar.
 
 You can open the guide again from **Help & Updates**. After each update, a short **What's New** note shows the highlights once.
 
@@ -144,7 +144,7 @@ The progress ring is on by default. The first time, the WorkBuddy page shows the
 2. WorkBuddy reads new tools only when it starts. If it was already open, click **Restart WorkBuddy**: HerdrPulse closes it and opens it again at its connectors. If a WorkBuddy task is running, HerdrPulse asks first.
 3. Click **Open** to show WorkBuddy's connectors.
 4. Click **Custom Connector** at the top right of that page.
-5. Click **Trust** on `pacer_progress`.
+5. Click **Trust** on `herdrpulse_progress`.
 
 Once you trust it, the steps fold away into one line: it works in new WorkBuddy conversations. That line goes too once WorkBuddy first reports progress.
 
@@ -154,7 +154,7 @@ After you click **Open** or **Restart**, a small floating guide shows in the cor
 
 **WSL on Windows.** Turn on WSL monitoring in **Settings → Remote** when you need it. At least one distribution must be installed. Monitoring increases power use. Use **Refresh Now** after installing a distribution or to check which ones are running.
 
-**Codex tasks.** HerdrPulse follows Codex through hooks that Codex asks you to allow once. The welcome guide's last page (or, after an update, the update note) lists two steps: update Codex if it's too old, then choose **Open Codex** and follow the small guide beside it. You can also do it yourself: in Codex, choose **Review hooks** next to the message box, or open **Settings → Hooks**, and allow Codex Pacer's hooks. Until then HerdrPulse shows no Codex tasks and the collapsed bar shows a Codex mark. **Task monitoring**, the first row of the Codex page, shows whether tracking works.
+**Codex tasks.** HerdrPulse follows Codex through hooks that Codex asks you to allow once. The welcome guide's last page (or, after an update, the update note) lists two steps: update Codex if it's too old, then choose **Open Codex** and follow the small guide beside it. You can also do it yourself: in Codex, choose **Review hooks** next to the message box, or open **Settings → Hooks**, and allow HerdrPulse's hooks. Until then HerdrPulse shows no Codex tasks and the collapsed bar shows a Codex mark. **Task monitoring**, the first row of the Codex page, shows whether tracking works.
 
 ## The main window
 
@@ -176,7 +176,7 @@ Click the gear in the expanded island to open the main window.
 | **General** | Open at Login, the Dock icon, language and **Hide Project Names** for screen sharing. |
 | **Help & Updates** | Updates, What's New and help. |
 
-Changes apply right away. On Mac, choose **View Latest Release** to download updates from [HerdrPulse on GitHub](https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest). Windows still uses **Update and Restart**.
+Changes apply right away. On Mac, choose **View Latest Release** to download updates from [HerdrPulse on GitHub](https://github.com/wassryan/HerderPulse/releases/latest). Windows still uses **Update and Restart**.
 
 ## Privacy
 
@@ -194,9 +194,9 @@ Changes apply right away. On Mac, choose **View Latest Release** to download upd
 - **An SSH host is disconnected.** Check that you can connect with `ssh <host>` without typing a password, then click **Retry** on the **Remote** page.
 - **Settings says Claude's TPS is estimated.** Your own or your organization's telemetry settings already use the same Claude Code feature HerdrPulse needs, so HerdrPulse kept them as they are. Speeds are estimated but still update while a task runs. If those settings go away, HerdrPulse switches back on its own.
 - **Speeds look high right after HerdrPulse starts.** The first reading can include earlier output. It settles within a moment.
-- **On Windows, tasks stop updating and HerdrPulse asks you to reopen it.** Reopen HerdrPulse. Please also [open an issue](https://github.com/RyanZhangNTU/codex-pacer/issues) and attach the newest file from `%LOCALAPPDATA%\CodexPacer\CrashLogs`. It holds no task content.
+- **On Windows, tasks stop updating and HerdrPulse asks you to reopen it.** Reopen HerdrPulse. Please also [open an issue](https://github.com/wassryan/HerderPulse/issues) and attach the newest file from `%LOCALAPPDATA%\HerdrPulse\CrashLogs`. It holds no task content.
 - **Windows says the installer is unrecognized.** Choose **More info → Run anyway**. The installer isn't code signed yet.
-- **Something else.** [Open an issue](https://github.com/RyanZhangNTU/codex-pacer/issues) with your HerdrPulse and system versions and the steps to reproduce. Hide private task titles and account details in screenshots.
+- **Something else.** [Open an issue](https://github.com/wassryan/HerderPulse/issues) with your HerdrPulse and system versions and the steps to reproduce. Hide private task titles and account details in screenshots.
 
 ## Uninstall
 

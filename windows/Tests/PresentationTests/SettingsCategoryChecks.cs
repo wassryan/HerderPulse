@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static partial class SettingsPresentationChecks
 {

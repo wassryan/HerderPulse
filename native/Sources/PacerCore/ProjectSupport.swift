@@ -14,29 +14,27 @@ public enum ProjectSupport {
         public let url: URL
     }
 
-    public static let repository = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin")!
+    public static let repository = URL(string: "https://github.com/wassryan/HerderPulse")!
     /// Where a failed update check or download sends people for the full
-    /// installer: the latest GitHub Release, and a download site that needs no
-    /// GitHub access.
-    public static let latestRelease = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest")!
-    public static let downloadMirror = URL(string: "https://pacer.bhgmz.com/")!
+    /// installer: the latest GitHub Release and the full releases list.
+    public static let latestRelease = URL(string: "https://github.com/wassryan/HerderPulse/releases/latest")!
+    public static let downloadMirror = URL(string: "https://github.com/wassryan/HerderPulse/releases")!
     /// The link GitHub's own Star button uses when signed out. A signed-in browser
     /// goes straight to the project; a signed-out one signs in and then returns
     /// there, so either way the next click is Star.
-    public static let star = URL(string: "https://github.com/login?return_to=%2Fwassryan%2FHerder-Pacer-Plugin")!
+    public static let star = URL(string: "https://github.com/login?return_to=%2Fwassryan%2FHerderPulse")!
     /// GitHub keeps these addresses through its own sign-in.
-    public static let featureRequest = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/issues/new?template=feature_request.yml")!
-    public static let bugReport = URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/issues/new?template=bug_report.yml")!
+    public static let featureRequest = URL(string: "https://github.com/wassryan/HerderPulse/issues/new?template=feature_request.yml")!
+    public static let bugReport = URL(string: "https://github.com/wassryan/HerderPulse/issues/new?template=bug_report.yml")!
 
-    public static let donationLinks = [DonationLink(title: "Buy Me a Coffee", url: URL(string: "https://buymeacoffee.com/codexpacer")!)]
-    private static let codeResources = [(resource: "support-wechat", titleKey: "support.code.wechat", hintKey: "support.code.wechat_hint")]
+    public static let donationLinks: [DonationLink] = []
+    private static let codeResources: [(resource: String, titleKey: String, hintKey: String)] = []
 
-    /// The QQ group: a number to copy and, when its image ships, a code to scan
-    /// (it opens https://qm.qq.com/q/5AieQJsCWY).
-    public static let qqGroupNumber = "1131553244"
+    public static let qqGroupNumber = ""
 
     public static func qqGroupCode(in bundle: Bundle = L10n.resourceBundle) -> Code? {
-        bundle.url(forResource: "support-qq-group", withExtension: "png")
+        guard !qqGroupNumber.isEmpty else { return nil }
+        return bundle.url(forResource: "support-qq-group", withExtension: "png")
             .map { Code(titleKey: "support.qq.code", hintKey: "support.qq.hint", image: $0) }
     }
 

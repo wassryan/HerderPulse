@@ -96,7 +96,7 @@ public enum PacerEngine {
             notificationStore: notificationStore,
             antigravityHost: demo || readOnly ? nil : WindowsAntigravityLocalHost(),
             localQuotaDirectory: demo || readOnly ? nil : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-                .appendingPathComponent("CodexPacerIsland/CurrentCycle", isDirectory: true),
+                .appendingPathComponent("HerdrPulse/CurrentCycle", isDirectory: true),
             quotaServices: demo ? nil : readOnly ? (quotaDiagnostics ? .readOnlyDiagnostics : nil) : .live, desktopServices: demo ? nil : .platformLive,
             balanceServices: readOnly ? (quotaDiagnostics ? .readOnlyDiagnostics : nil) : demo ? .demo(now: clock) : .live,
             claudeServices: quotaDiagnostics ? .readOnlyDiagnostics : nil,
@@ -154,7 +154,7 @@ actor EngineInput {
         self.readBytes = read
     }
     #else
-    private let queue = DispatchQueue(label: "com.codexpacer.windows.host-input", qos: .utility)
+    private let queue = DispatchQueue(label: "com.wassryan.herdrpulse.windows.host-input", qos: .utility)
     init(read: @escaping @Sendable () throws -> Data? = { try EngineInput.read() }) {
         self.readBytes = read
     }

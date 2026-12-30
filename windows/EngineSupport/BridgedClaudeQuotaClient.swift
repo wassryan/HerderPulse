@@ -77,7 +77,7 @@ actor BridgedClaudeQuotaClient: ClaudeQuotaConnection {
 extension ClaudeQuotaServices {
     static func live(bridge: ClaudeWebBridge) -> Self {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacerIsland/ClaudeCurrentCycle", isDirectory: true)
+            .appendingPathComponent("HerdrPulse/ClaudeCurrentCycle", isDirectory: true)
         return .init(makeClient: { home, organization, context in
             BridgedClaudeQuotaClient(bridge: bridge, home: home, organization: organization, context: context)
         }, history: QuotaHistoryStore(directory: directory, files: WindowsRecoveringHistoryFiles(kind: .quota)))

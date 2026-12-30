@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Windows.AppNotifications;
 using System.Text.Json;
 
@@ -33,7 +33,7 @@ internal static class ActivationCheck
         if (expected != "all" && !NotificationPayload.IsAction(expected) || mode == "prepare-cold" && expected == "all") throw new ArgumentException("Unknown synthetic action.");
         Pending? pending = mode == "cold-activation" ? ReadPending() : null;
         bool keepForColdActivation = false;
-        using var system = new WindowsSystemNotifications(Path.Combine(AppContext.BaseDirectory, "Assets/Pacer.ico"), "Codex Pacer notification QA", suppressDisplay: mode == "warm", longDuration: true);
+        using var system = new WindowsSystemNotifications(Path.Combine(AppContext.BaseDirectory, "Assets/Pacer.ico"), "HerdrPulse notification QA", suppressDisplay: mode == "warm", longDuration: true);
         system.Registered += () => { Console.WriteLine(JsonSerializer.Serialize(new { phase = "registered", mode, processId = Environment.ProcessId })); Console.Out.Flush(); };
         var received = new Queue<string>(); var signal = new SemaphoreSlim(0);
         system.Activated += arguments => { lock (received) received.Enqueue(arguments); signal.Release(); };
@@ -85,7 +85,7 @@ internal static class ActivationCheck
                 if (mode != "cold-activation")
                 {
                     var action = pending.Actions[kind];
-                    var content = new NotificationContent("pacer-isolated-activation-qa", "Codex Pacer QA", "Synthetic " + kind + " check. No private task or account data.",
+                    var content = new NotificationContent("pacer-isolated-activation-qa", "HerdrPulse QA", "Synthetic " + kind + " check. No private task or account data.",
                         kind == "showIsland" ? [] : [action with { Title = "Verify " + kind }], action);
                     if (!system.Deliver(content)) throw new InvalidOperationException("The native SDK did not accept the QA notification.");
                     var history = await manager.GetAllAsync();

@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Owns one surface on the window dispatcher. System and device events do not
 /// create a rendering timer or rewrite the user's saved appearance.

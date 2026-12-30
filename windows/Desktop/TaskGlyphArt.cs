@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The task icon's centre glyphs, drawn as paths so each can light one part
 /// at a time: the three stars while thinking, the dots while replying, the

@@ -5,7 +5,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Wallet values and a bounded transient session digest may cross this boundary.
 internal sealed record DeepSeekWebReply([property: JsonPropertyName("state")] string State,
@@ -63,7 +63,7 @@ internal sealed class DeepSeekWebScripts
     internal string SignedIn { get; }
     private DeepSeekWebScripts()
     {
-        using var stream = typeof(DeepSeekWebScripts).Assembly.GetManifestResourceStream("CodexPacer.Windows.Assets.Web.deepseek-scripts.json")
+        using var stream = typeof(DeepSeekWebScripts).Assembly.GetManifestResourceStream("HerdrPulse.Windows.Assets.Web.deepseek-scripts.json")
             ?? throw new InvalidDataException("The original browser scripts are missing.");
         if (stream.Length > 32 * 1024) throw new InvalidDataException("The original browser scripts are too large.");
         using var data = JsonDocument.Parse(stream);

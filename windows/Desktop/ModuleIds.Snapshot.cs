@@ -1,6 +1,6 @@
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Kept apart from ModuleIds.cs, which the maintenance tool also compiles without the engine models.
 internal static partial class ModuleIds

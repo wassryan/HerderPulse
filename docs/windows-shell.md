@@ -34,7 +34,7 @@ The Composition bridge (`windows/Native/CompositionBackdrop`) builds with the Vi
 ## Demo and manual checks
 
 ```powershell
-./windows/Desktop/bin/Release/net10.0-windows/CodexPacer.exe --demo --language en --theme light --collapsed
+./windows/Desktop/bin/Release/net10.0-windows/HerdrPulse.exe --demo --language en --theme light --collapsed
 ```
 
 - Repeat with `--language zh-Hans` and `--theme dark` (a demo-only override). Check hover expansion, click to pin, Esc and opening Settings.
@@ -204,7 +204,7 @@ The `pages` group covers both languages and themes with injected browser and cli
 
 ## Preferences file
 
-Preferences live in `%LOCALAPPDATA%\CodexPacer\preferences-v1.json`; keep the file name across upgrades. Schema 2, used by every released build since 4.2.2, stores the Mac UserDefaults keys. Schema 1 (development previews only) migrates on the next successful edit. Loading never rewrites the file, and unknown root keys survive edits.
+Preferences live in `%LOCALAPPDATA%\HerdrPulse\preferences-v1.json`; keep the file name across upgrades. Schema 2, used by every released build since 4.2.2, stores the Mac UserDefaults keys. Schema 1 (development previews only) migrates on the next successful edit. Loading never rewrites the file, and unknown root keys survive edits.
 
 | Choices | Keys | Default when missing |
 | --- | --- | --- |
@@ -313,7 +313,7 @@ Core clears the retry instruction when it sees an approval or a progress report.
 
 While the float is waiting on the app, it requests a connection check every 1.5 seconds. The engine also inspects the plugin when an approval ID disappears. If a setup or inspection is already running, it checks again after that operation finishes.
 
-Core reads `%USERPROFILE%\.gemini\config\config.json` through the same bounded, regular-file, link-rejecting path as the plugin switch. The profile folder itself may belong to Administrators. In `userSettings.globalPermissionGrants`, an exact match for `mcp(codex-pacer_pacer_progress/report_progress)`, `mcp(codex-pacer_pacer_progress/*)` or `mcp(*)` in `allow` makes a configured, enabled plugin ready immediately. Any of those entries in `deny` takes precedence. An edited target falls back to readiness from a completed progress report. Only the effective permission is retained. Antigravity owns the config and keeps the grant when either Pacer switch is turned off.
+Core reads `%USERPROFILE%\.gemini\config\config.json` through the same bounded, regular-file, link-rejecting path as the plugin switch. The profile folder itself may belong to Administrators. In `userSettings.globalPermissionGrants`, an exact match for `mcp(herdrpulse_progress/report_progress)`, `mcp(herdrpulse_progress/*)` or `mcp(*)` in `allow` makes a configured, enabled plugin ready immediately. Any of those entries in `deny` takes precedence. An edited target falls back to readiness from a completed progress report. Only the effective permission is retained. Antigravity owns the config and keeps the grant when either Pacer switch is turned off.
 
 The `approvalGuide` presentation group exercises both WPF surfaces with an in-memory module. The `antigravity` group also checks the guide supplied by the demo engine.
 
@@ -326,7 +326,7 @@ Local Codex reaches Pacer only through the shared [Codex hooks](development.md#c
 - The engine installs the plugin while the Codex module is on and removes it when the module is off or Pacer is uninstalled. It runs the shared coordinator at startup, on wake, when Codex settings change and once a minute. The coordinator checks local files first. It starts Codex only for initial setup, repair, a local change, Retry or Update. While approval is pending, the engine checks `config.toml` every two seconds. Temporary failures keep the last confirmed status. See [Windows engine development](windows-engine.md#protocol).
 - **Open Codex** in the Codex page's Task Monitoring row, shown while approval is pending and the Store Codex package is installed, opens `codex://settings` with a floating guide in the corner of Settings' screen: the three clicks on Codex's Hooks page, a drawing of that page with the pending count, and the shorter way from a chat. It shares its shell with the WorkBuddy guide, never takes focus, says it's done for eight seconds once the engine sees the hooks allowed, and closes after ten minutes.
 - The engine exposes an opt-in update for existing seven-hook installations in its [hook status and command](windows-engine.md#protocol). On Overview and in the Codex page's Task Monitoring card, **Update** sends `updateCodexHooks`. Once the user updates the plugin, the guide follows approval of all nine hooks.
-- The engine sends the approval notice once per Windows user and records it in `%LOCALAPPDATA%\CodexPacer\Notifications\codex-hooks-approval-v1`. On macOS, the `codexHooksApprovalNotified` preference serves the same purpose. The Task Monitoring row offers Open Codex or Retry when available. The sidebar and Overview flag pending approval, a required Codex update or a setup failure. The notice's `openCodexSettings` action opens the Codex page.
+- The engine sends the approval notice once per Windows user and records it in `%LOCALAPPDATA%\HerdrPulse\Notifications\codex-hooks-approval-v1`. On macOS, the `codexHooksApprovalNotified` preference serves the same purpose. The Task Monitoring row offers Open Codex or Retry when available. The sidebar and Overview flag pending approval, a required Codex update or a setup failure. The notice's `openCodexSettings` action opens the Codex page.
 
 `test-engine.ps1 -Filter "WindowsCodexHookTests|EngineCodexHookStatusTests"` runs the launcher through Windows PowerShell in a path with spaces and Chinese characters, follows a rollout that a hook row names through `\\?\`, forward slashes or the home in another letter case, and checks the status, the collapsed-bar mark, the single notice and a failed trust read with a synthetic setup. Nothing touches a real Codex profile.
 

@@ -9,7 +9,7 @@ typealias DeepSeekBalanceMonitor = DeepSeekBalanceCoordinator
 extension DeepSeekBalanceServices {
     static var live: Self {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacer/DeepSeekBalance", isDirectory: true)
+            .appendingPathComponent("HerdrPulse/DeepSeekBalance", isDirectory: true)
         let history = DeepSeekBalanceHistoryStore(file: directory.appendingPathComponent("history-v1.json"))
         let fingerprints = DeepSeekHistoryCredential(saltFile: directory.appendingPathComponent("history-salt-v1.bin"), files: WindowsFileSystem())
         return .init(readKey: { DeepSeekAPIKeyStore.read() }, saveKey: { DeepSeekAPIKeyStore.save($0) },

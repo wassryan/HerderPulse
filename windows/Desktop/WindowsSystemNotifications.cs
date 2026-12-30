@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.Windows.AppLifecycle;
 using Microsoft.Windows.AppNotifications;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The current Microsoft native notification API. Registration is lazy: demo
 /// and capture sessions use an injected service and never register with the OS.

@@ -1,6 +1,6 @@
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record RemoteSetupRetry(string SourceID, string Context);
 internal sealed record SourceQuotaRead(string Provider, string SourceID);

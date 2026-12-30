@@ -10,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using System.Windows.Markup;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using FilePath = System.IO.Path;
 
 internal static class ContextLevelChecks

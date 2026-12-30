@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Media.Animation;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Removing the property animation alone can leave an unreferenced root clock
 // ticking until a GC. Own a controllable clock and remove it from the manager.

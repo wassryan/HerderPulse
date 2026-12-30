@@ -4,7 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed class IslandWindowAutomationPeer(IslandWindow owner) : WindowAutomationPeer(owner), IExpandCollapseProvider
 {

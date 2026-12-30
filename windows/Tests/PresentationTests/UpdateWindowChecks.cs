@@ -12,7 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 // Pacer's own update window in each state, both languages and themes:
 // readable notes, real progress text and the expected default actions.
@@ -22,9 +22,9 @@ internal static class UpdateWindowChecks
     {
         var ui = UiText.For(language == "zh-Hans");
         await using var service = new WindowsUpdateService(action => action());
-        const string notes = "Codex Pacer 4.2.3 improves **updates** on Windows.\n\n- Downloads show their progress.\n- `install.log` stays beside the update.\n\n" +
-            "### Install\n\nSee the [user guide](https://github.com/RyanZhangNTU/codex-pacer/blob/main/docs/guide.md) or <b>this</b>.";
-        var package = new WindowsUpdatePackage("4.2.3", new(4, 2, 3, 75), "x64", new(10, 0, 19041), new Uri("https://github.com/RyanZhangNTU/codex-pacer"),
+        const string notes = "HerdrPulse 4.2.3 improves **updates** on Windows.\n\n- Downloads show their progress.\n- `install.log` stays beside the update.\n\n" +
+            "### Install\n\nSee the [user guide](https://github.com/wassryan/HerderPulse/blob/main/docs/guide.md) or <b>this</b>.";
+        var package = new WindowsUpdatePackage("4.2.3", new(4, 2, 3, 75), "x64", new(10, 0, 19041), new Uri("https://github.com/wassryan/HerderPulse"),
             178_786_767, Convert.ToBase64String(new byte[64]), notes);
         var window = new UpdateWindow(ui, service, "4.2.2", dark) { ShowActivated = false, IsHitTestVisible = false };
         string Name(string stage) => Path.Combine(output, $"update-{stage}-{language}-{(dark ? "dark" : "light")}.png");

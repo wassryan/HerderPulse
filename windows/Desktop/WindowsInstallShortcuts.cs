@@ -5,7 +5,7 @@ using System.Runtime.InteropServices.ComTypes;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal interface IInstallationShortcut
 {
@@ -25,7 +25,7 @@ internal sealed class WindowsInstallShortcuts : IInstallationShortcut
             var link = (IShellLinkW)instance;
             link.SetPath(executable); link.SetArguments("");
             link.SetWorkingDirectory(Path.GetDirectoryName(executable)!);
-            link.SetDescription("Codex Pacer"); link.SetShowCmd(1);
+            link.SetDescription("HerdrPulse"); link.SetShowCmd(1);
             link.SetIconLocation(Path.Combine(Path.GetDirectoryName(executable)!, "Assets", "Pacer.ico"), 0);
             ((IPersistFile)instance).Save(temporary, true);
             File.Move(temporary, path, true);

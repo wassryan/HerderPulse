@@ -10,7 +10,7 @@ let zstd = Target.target(name: "CZstd", path: "native/Sources/CZstd", exclude: [
 let gzip = Target.target(name: "CGzip", path: "native/Sources/CGzip", exclude: ["README.md", "provenance.json", "vendor/LICENSE"],
     cSettings: [.define("Z_PREFIX"), .define("Z_SOLO")])
 #if os(Windows)
-let package = Package(name: "CodexPacerPortable", defaultLocalization: "en", products: [
+let package = Package(name: "HerdrPulsePortable", defaultLocalization: "en", products: [
     .library(name: "PacerCore", targets: ["PacerCore"]),
     .executable(name: "PacerEngine", targets: ["PacerEngine"]),
     .executable(name: "PacerInstallerHooks", targets: ["PacerInstallerHooks"]),
@@ -40,7 +40,7 @@ let package = Package(name: "CodexPacerPortable", defaultLocalization: "en", pro
 ])
 #else
 // The shipping executable and its pinned dependencies remain in native/Package.swift.
-let package = Package(name: "CodexPacerPortable", defaultLocalization: "en", platforms: [.macOS(.v14)],
+let package = Package(name: "HerdrPulsePortable", defaultLocalization: "en", platforms: [.macOS(.v14)],
     products: [.library(name: "PacerCore", targets: ["PacerCore"]),
                .library(name: "PacerMacSupport", targets: ["PacerMacSupport"])], targets: [
         zstd, gzip,

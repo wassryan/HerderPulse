@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// <summary>A started engine and the three pipes the client talks through.</summary>
 internal sealed class EngineChild : IDisposable

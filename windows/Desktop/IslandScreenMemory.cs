@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Core's IslandScreenMemory on Windows. While `islandPositionPerDisplay` is
 /// on (the default), each display keeps its own place: the display mode, the

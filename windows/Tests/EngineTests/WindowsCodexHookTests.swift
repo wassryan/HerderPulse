@@ -15,7 +15,7 @@ final class WindowsCodexHookTests: XCTestCase {
             guard base.path.lowercased().hasPrefix(temporary.path.lowercased() + "/"), base.lastPathComponent.hasPrefix("pacer-codex-hook-") else { return }
             try? FileManager.default.removeItem(at: base)
         }
-        return (local, local.appendingPathComponent("CodexPacer/CodexProgressRuntime", isDirectory: true), home)
+        return (local, local.appendingPathComponent("HerdrPulse/CodexProgressRuntime", isDirectory: true), home)
     }
     private var package: URL { get throws {
         URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["PACER_CLAUDE_PYTHON_PACKAGE"]), isDirectory: true)
@@ -115,13 +115,13 @@ final class WindowsCodexHookTests: XCTestCase {
     /// location and the Python under %LOCALAPPDATA% through the variable.
     func testTheLauncherIsASCIIAndNamesNoLiteralUserPath() throws {
         let local = URL(fileURLWithPath: "C:/Users/张三/AppData/Local", isDirectory: true)
-        let python = local.appendingPathComponent("CodexPacer/CodexProgressRuntime/3.14.10-0123456789ab-0123456789ab/python.exe")
+        let python = local.appendingPathComponent("HerdrPulse/CodexProgressRuntime/3.14.10-0123456789ab-0123456789ab/python.exe")
         let data = try WindowsCodexHookRuntime.launcher(python: python, environment: ["LocalAppData": local.path])
         let text = String(decoding: data, as: UTF8.self)
         XCTAssertTrue(data.allSatisfy { $0 < 0x80 })
         XCTAssertFalse(text.contains("张三"))
         XCTAssertTrue(text.contains("for %%I in (\"%~dp0..\\..\") do set \"PACER_CODEX_HOME=%%~fI\""))
-        XCTAssertTrue(text.contains("\"%LOCALAPPDATA%\\CodexPacer\\CodexProgressRuntime\\3.14.10-0123456789ab-0123456789ab\\python.exe\" -S -B "
+        XCTAssertTrue(text.contains("\"%LOCALAPPDATA%\\HerdrPulse\\CodexProgressRuntime\\3.14.10-0123456789ab-0123456789ab\\python.exe\" -S -B "
             + "\"%PACER_CODEX_HOME%\\pacer\\codex_hook.py\" hook \"%PACER_CODEX_HOME%\" >nul 2>&1\r\nexit /b 0\r\n"))
         XCTAssertFalse(text.replacingOccurrences(of: "\r\n", with: "").contains("\n"), "CRLF line ends only")
         XCTAssertEqual(try WindowsCodexHookRuntime.batchPath(URL(fileURLWithPath: "D:/Pacer QA/python.exe"), environment: [:]), "D:\\Pacer QA\\python.exe")
@@ -139,7 +139,7 @@ final class WindowsCodexHookTests: XCTestCase {
         XCTAssertEqual(launcher.standardizedFileURL, WindowsCodexHookLauncher.launcher(home: fixture.home).standardizedFileURL)
         XCTAssertNoThrow(try WindowsCodexHookLauncher().prepare(home: fixture.home))
         XCTAssertTrue(try Data(contentsOf: CodexHookProgram.script(home: fixture.home)).starts(with: Data("SHARED_SOURCE = '".utf8)))
-        XCTAssertTrue(String(decoding: try Data(contentsOf: launcher), as: UTF8.self).contains("%LOCALAPPDATA%\\CodexPacer\\CodexProgressRuntime\\"))
+        XCTAssertTrue(String(decoding: try Data(contentsOf: launcher), as: UTF8.self).contains("%LOCALAPPDATA%\\HerdrPulse\\CodexProgressRuntime\\"))
 
         let thread = "01a1fc3e-004f-7fc3-b297-a359b8826813", turn = "01a1fc3e-00f2-7212-b7c2-13204a44115d"
         let transcript = fixture.home.appendingPathComponent("sessions/2026/11/21/rollout-2026-11-21T10-00-00-\(thread).jsonl")

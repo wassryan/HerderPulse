@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // JSON represents UserDefaults Data as base64. Other values use the Mac keys.
 internal static class PreferencesCodec

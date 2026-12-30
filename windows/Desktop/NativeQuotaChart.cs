@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 internal sealed class NativeQuotaChart
 {
     internal NativeQuotaChart(string directory) { }

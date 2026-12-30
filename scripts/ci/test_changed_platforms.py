@@ -21,7 +21,7 @@ class ChangedPlatformsTests(unittest.TestCase):
             "windows/EngineSupport/WindowsSSH.swift"]), (False, True, False, False))
 
     def test_installer_checks_run_only_for_what_the_installers_are_built_from(self):
-        for path in ("windows/Installer/CodexPacer.iss", "windows/Maintenance/Program.cs", "windows/UpdateSupport/Patch.cs",
+        for path in ("windows/Installer/HerdrPulse.iss", "windows/Maintenance/Program.cs", "windows/UpdateSupport/Patch.cs",
                      "scripts/windows/package-installer.ps1", "scripts/windows/test-patch.ps1",
                      "windows/Desktop/App.xaml.cs", "windows/Desktop/WindowsSystemNotifications.cs"):
             self.assertEqual(platforms.classify([path]), (False, True, True, False), path)

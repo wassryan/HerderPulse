@@ -2,14 +2,14 @@ using System;
 using System.Runtime.InteropServices;
 using Windows.ApplicationModel.DataTransfer;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record SupportSharePayload(Uri Link, string Title, string Message)
 {
     internal static SupportSharePayload? Create(GuideCatalog catalog, UiText ui)
         => catalog.Links.TryGetValue("repository", out string? link)
             && Uri.TryCreate(link, UriKind.Absolute, out var uri)
-            && uri.AbsoluteUri == "https://github.com/RyanZhangNTU/codex-pacer"
+            && uri.AbsoluteUri == "https://github.com/wassryan/HerderPulse"
                 ? new(uri, ui.Text("support.share.subject"), ui.Text("windows.support.share_message")) : null;
 }
 

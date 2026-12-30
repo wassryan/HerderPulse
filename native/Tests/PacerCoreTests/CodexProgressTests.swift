@@ -15,9 +15,9 @@ final class CodexProgressTests: XCTestCase {
         value.applyRuntime(fields.merging(["method": method, "threadId": thread, "turnId": turn,
                                           "at": start.timeIntervalSince1970 + seconds]) { first, _ in first })
     }
-    private func report(_ percent: Any, server: String = "pacer_progress", error: Bool = false) -> [String: Any] {
+    private func report(_ percent: Any, server: String = "herdrpulse_progress", error: Bool = false) -> [String: Any] {
         ["type": "McpToolCall", "id": "call-1", "server": server, "tool": "report_progress", "arguments": ["percent": percent],
-         "status": "completed", "result": ["isError": error, "content": [["type": "text", "text": "pacer-progress:accepted"]]]]
+         "status": "completed", "result": ["isError": error, "content": [["type": "text", "text": "herdrpulse-progress:accepted"]]]]
     }
     private func ring(_ value: SessionActivity, at seconds: Double, attention: Bool = false) -> TaskProgressRing? {
         TaskProgressRing.make(value, phase: value.phase, enabled: true, at: start.addingTimeInterval(seconds), hasAttention: attention)
@@ -82,7 +82,7 @@ final class CodexProgressTests: XCTestCase {
         var value = activity()
         log(&value, "task_started", at: 0, fields: ["turn_id": "turn-1"])
         log(&value, "reasoning", at: 9, outer: "response_item")
-        func item(_ percent: Any, at time: Double, turn: String = "turn-1", source: String = "pacer_progress", error: Bool = false) {
+        func item(_ percent: Any, at time: Double, turn: String = "turn-1", source: String = "herdrpulse_progress", error: Bool = false) {
             log(&value, "item_completed", at: time, fields: ["thread_id": thread, "turn_id": turn, "item": report(percent, server: source, error: error)])
         }
         item(63, at: 2)
@@ -143,11 +143,11 @@ final class CodexProgressTests: XCTestCase {
         var value = activity()
         log(&value, "task_started", at: 0, fields: ["turn_id": "turn-1"])
         log(&value, "function_call", at: 1, outer: "response_item",
-            fields: ["name": "report_progress", "namespace": "mcp__pacer_progress", "call_id": "call-1", "arguments": #"{"percent":0}"#])
+            fields: ["name": "report_progress", "namespace": "mcp__herdrpulse_progress", "call_id": "call-1", "arguments": #"{"percent":0}"#])
         XCTAssertNil(value.currentProgress)
         XCTAssertNil(value.toolWaitStartedAt)
         let output = [["type": "input_text", "text": "Wall time: 0.1 seconds\nOutput:"],
-                      ["type": "input_text", "text": "pacer-progress:accepted"]]
+                      ["type": "input_text", "text": "herdrpulse-progress:accepted"]]
         log(&value, "function_call_output", at: 2, outer: "response_item", fields: ["call_id": "other", "output": output])
         XCTAssertNil(value.currentProgress)
         log(&value, "function_call_output", at: 3, outer: "response_item", fields: ["call_id": "call-1", "output": output])

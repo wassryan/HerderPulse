@@ -1,11 +1,11 @@
 name: Bug report
-description: Report a reproducible bug in Codex Pacer
+description: Report a reproducible bug in HerdrPulse
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug. Please check the [user guide](https://github.com/RyanZhangNTU/codex-pacer/blob/main/docs/guide.md#troubleshooting) first.
+        Thanks for reporting a bug. Please check the [user guide](https://github.com/wassryan/HerderPulse/blob/main/docs/guide.md#troubleshooting) first.
         Do not include credentials, account details or private task content in text, logs or screenshots.
   - type: textarea
     id: summary
@@ -27,8 +27,8 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Codex Pacer version, OS version, and Apple silicon, Intel, x64 or ARM64
-      placeholder: Codex Pacer 4.3.2, macOS 26.1, Apple silicon / Codex Pacer 4.3.2, Windows 11 24H2, x64
+      description: HerdrPulse version, OS version, and Apple silicon, Intel, x64 or ARM64
+      placeholder: HerdrPulse 4.10.1, macOS 26.1, Apple silicon / HerdrPulse 4.10.1, Windows 11 24H2, x64
     validations:
       required: true
   - type: dropdown
@@ -81,4 +81,4 @@ body:
     id: logs
     attributes:
       label: Logs or screenshots
-      description: Optional. Hide private task titles first; Settings → General → Hide Project Names helps. On Windows, if tasks stopped updating, attach the newest file from %LOCALAPPDATA%\CodexPacer\CrashLogs.
+      description: Optional. Hide private task titles first; Settings → General → Hide Project Names helps. On Windows, if tasks stopped updating, attach the newest file from %LOCALAPPDATA%\HerdrPulse\CrashLogs.

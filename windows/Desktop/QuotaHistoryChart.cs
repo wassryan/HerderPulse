@@ -12,7 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Native vector chart of actual samples. Swift owns dates, expiry groups and
 /// capsule placement; the host owns drawing, input and accessibility.

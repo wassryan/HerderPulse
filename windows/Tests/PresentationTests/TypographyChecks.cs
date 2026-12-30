@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class TypographyChecks
 {
@@ -23,13 +23,13 @@ internal static class TypographyChecks
     private static void Check(Typeface face, FontWeight weight)
     {
         if (!face.TryGetGlyphTypeface(out var glyph) || glyph.Weight != weight || !glyph.FamilyNames.Values.Contains("Inter")
-            || !glyph.FontUri.AbsoluteUri.StartsWith("pack://application:,,,/CodexPacer;component/Assets/Fonts/", StringComparison.OrdinalIgnoreCase))
+            || !glyph.FontUri.AbsoluteUri.StartsWith("pack://application:,,,/HerdrPulse;component/Assets/Fonts/", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("The actual UI face must resolve to the embedded Inter weight, without a system fallback.");
         CheckRenderedFace(glyph);
     }
     internal static void CheckRenderedFace(GlyphTypeface glyph)
     {
-        if (!glyph.FamilyNames.Values.Contains("Inter") || !glyph.FontUri.AbsoluteUri.StartsWith("pack://application:,,,/CodexPacer;component/Assets/Fonts/", StringComparison.OrdinalIgnoreCase))
+        if (!glyph.FamilyNames.Values.Contains("Inter") || !glyph.FontUri.AbsoluteUri.StartsWith("pack://application:,,,/HerdrPulse;component/Assets/Fonts/", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Rendered Latin glyphs must use the embedded Inter face.");
         using var stream = Application.GetResourceStream(glyph.FontUri).Stream;
         if (stream.Length == 0) throw new InvalidOperationException("The embedded font resource must contain data.");

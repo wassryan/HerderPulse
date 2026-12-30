@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Core's ExpandedPanelOptions after per-field fallback, as the engine sends it.
 internal sealed record PanelOptions

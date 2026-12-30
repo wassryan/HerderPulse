@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The Expanded Panel editor shows the outline and block library beside the selected block's settings.
 /// The engine projects the layout and applies block edits.

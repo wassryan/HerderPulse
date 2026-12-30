@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 [Flags]
 internal enum UninstallFailure { None = 0, ClaudeConfiguration = 1, Registrations = 2, CodexConfiguration = 4, DeepSeekConfiguration = 8, LocalHarnessConfiguration = 16 }
@@ -160,7 +160,7 @@ internal sealed class WindowsInstallationOperations(WindowsInstallationIdentity 
         var (file, pathValue, hashValue) = Link(kind);
         string? hash = Text(hashValue);
         return OwnMarker && SamePath(Text(pathValue), file) && hash != null && WindowsInstallShortcuts.Digest(file) == hash &&
-            (SamePath(links.Target(file), identity.Executable) || previous != null && SamePath(links.Target(file), Path.Combine(previous, "CodexPacer.exe")));
+            (SamePath(links.Target(file), identity.Executable) || previous != null && SamePath(links.Target(file), Path.Combine(previous, "HerdrPulse.exe")));
     }
     // Registration refreshes only the shortcuts this installation already
     // owns. New ones come from the person's choice on the setup finish page
@@ -184,7 +184,7 @@ internal sealed class WindowsInstallationOperations(WindowsInstallationIdentity 
         try
         {
             var startup = Startup();
-            if (previous != null && !startup.MigrateFrom(Path.Combine(previous, "CodexPacer.exe")))
+            if (previous != null && !startup.MigrateFrom(Path.Combine(previous, "HerdrPulse.exe")))
                 throw new IOException("The startup entry could not be migrated.");
             foreach (var kind in owned.Keys) links.Create(Link(kind).File, identity.Executable);
             if (before[PriorInstall] == null)
@@ -340,9 +340,9 @@ internal sealed class WindowsInstallationOperations(WindowsInstallationIdentity 
             throw;
         }
         store.DeleteEmptyKey(identity.RegistryKey);
-        store.DeleteEmptyKey(@"Software\CodexPacer\Installations");
-        store.DeleteEmptyKey(@"Software\CodexPacer\StartupOwners");
-        store.DeleteEmptyKey(@"Software\CodexPacer");
+        store.DeleteEmptyKey(@"Software\HerdrPulse\Installations");
+        store.DeleteEmptyKey(@"Software\HerdrPulse\StartupOwners");
+        store.DeleteEmptyKey(@"Software\HerdrPulse");
     }
     internal IReadOnlyList<string> ClaudeHomes()
     {

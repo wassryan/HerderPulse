@@ -1,7 +1,7 @@
-<Button x:Class="CodexPacer.Windows.TaskRow"
+<Button x:Class="HerdrPulse.Windows.TaskRow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- xmlns:local="clr-namespace:CodexPacer.Windows"
+ xmlns:local="clr-namespace:HerdrPulse.Windows"
  Height="54" Padding="0" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
  FocusVisualStyle="{x:Null}" AutomationProperties.Name="{Binding AccessibleName}">
  <Button.Template>

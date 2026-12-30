@@ -61,7 +61,7 @@ public enum L10n {
     // SwiftPM 的默认查找路径不包含 macOS 应用的 Contents/Resources。
     // 先使用随应用安装的资源，命令行和测试仍走 SwiftPM。
     public static let sharedResourceBundle: Bundle = {
-        if let url = Bundle.main.url(forResource: "CodexPacerIsland_PacerCore", withExtension: "bundle"),
+        if let url = Bundle.main.url(forResource: "HerdrPulse_PacerCore", withExtension: "bundle"),
            let bundle = Bundle(url: url) { return bundle }
         return Bundle.module
     }()

@@ -40,7 +40,7 @@ final class WindowsCrashReportTests: XCTestCase {
         XCTAssertTrue(matches(try XCTUnwrap(stopped.reports.first).lastPathComponent, #"^engine-crash-[0-9]{8}-[0-9]{6}-[0-9a-f]{8}\.txt$"#),
                       "Run by hand, the engine names the report by its start time and process")
         let text = try stopped.text(), lines = text.split(separator: "\n").map(String.init)
-        XCTAssertEqual(lines.first, "Codex Pacer engine crash report 1")
+        XCTAssertEqual(lines.first, "HerdrPulse engine crash report 1")
         XCTAssertTrue(matches(text, #"(?m)^time: [0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"#))
         XCTAssertTrue(lines.contains("app: 9.8.7.6"))
         XCTAssertTrue(lines.contains("engine: x64") || lines.contains("engine: arm64"))
@@ -66,7 +66,7 @@ final class WindowsCrashReportTests: XCTestCase {
         XCTAssertFalse(text.contains("中文"), "Neither the report's own folder nor the arguments are recorded")
         XCTAssertFalse(text.contains("registers") || text.contains("rax=") || text.contains("x0="), "A register can hold the bytes the engine was handling")
         let fields = Set(text.split(separator: "\n").filter { !$0.hasPrefix(" ") }.map { String($0.prefix { $0 != ":" }) })
-        XCTAssertEqual(fields, ["Codex Pacer engine crash report 1", "time", "app", "engine", "windows", "process", "reason", "exception", "detail", "address", "stack", "modules"],
+        XCTAssertEqual(fields, ["HerdrPulse engine crash report 1", "time", "app", "engine", "windows", "process", "reason", "exception", "detail", "address", "stack", "modules"],
                        "A report has these fields and no others")
         // A name made only of hexadecimal digits could match an address by chance.
         let user = NSUserName()

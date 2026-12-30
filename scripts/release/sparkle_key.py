@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-ACCOUNT = "com.codexpacer.app"
+ACCOUNT = "com.wassryan.herdrpulse"
 ENVIRONMENT = "SPARKLE_PRIVATE_KEY"
 DERIVE = Path(__file__).with_name("sparkle-public-key.swift")
 

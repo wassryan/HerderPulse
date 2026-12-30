@@ -71,7 +71,7 @@ final class CodexEmbeddedSessionTests: XCTestCase {
     }
 
     func testRememberedHostThatWasRemovedIsNamedInsteadOfUnknown() async {
-        let removed = HostApplication(bundleIdentifier: "test.codexpacer.removed-host." + UUID().uuidString,
+        let removed = HostApplication(bundleIdentifier: "test.herdrpulse.removed-host." + UUID().uuidString,
             bundleURL: URL(fileURLWithPath: "/private/tmp/pacer-no-such-app/Synthetic Host.app"), name: "Synthetic Host")
         let outcome = await HostApplication.activate(removed, provider: .codex)
         XCTAssertEqual(outcome, .failed(L10n.text("activity.host_app_missing", "Synthetic Host")))

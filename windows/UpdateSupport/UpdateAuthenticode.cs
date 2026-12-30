@@ -3,7 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class UpdateAuthenticode
 {

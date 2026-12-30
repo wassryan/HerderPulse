@@ -2,7 +2,7 @@
 
 HerdrPulse 支持 macOS 14 及以上版本（Apple 芯片与 Intel 机型）。仅安装 Command Line Tools 即可执行 `make build`、`PACER_UNIVERSAL=1 make build` 与 `make dmg`；运行完整 `make test` 需要安装 Xcode 26 或更高版本（提供 `XCTest`）。首次编译需要联网下载依赖。
 
-**启动前请先退出正在运行的 HerdrPulse 和 Codex Pacer。** 两者共用单实例锁。如果旧版还在运行，新编译的应用可能会直接退出。收起灵动岛不会退出应用。
+**启动前请先退出正在运行的 HerdrPulse。** 如果旧实例还在运行，新编译的应用会唤醒旧实例并直接退出。收起灵动岛不会退出应用。
 
 ## 一次编译并启动
 
@@ -28,13 +28,13 @@ make build
 编译成功后，终端会输出类似下面的路径。
 
 ```text
-App: /private/tmp/codex-pacer-build.ABC123/HerdrPulse.app
+App: /private/tmp/herdrpulse-build.ABC123/HerdrPulse.app
 ```
 
 每次编译都会生成新目录。把下方示例路径换成这次输出中 `App:` 后面的完整路径，再启动应用。
 
 ```zsh
-APP_PATH="/private/tmp/codex-pacer-build.ABC123/HerdrPulse.app"
+APP_PATH="/private/tmp/herdrpulse-build.ABC123/HerdrPulse.app"
 open -n "$APP_PATH" --args --expanded
 ```
 

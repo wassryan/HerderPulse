@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal sealed class MutableDisplayTopology(params DisplayMonitor[] values) : IDisplayTopologySource
 {

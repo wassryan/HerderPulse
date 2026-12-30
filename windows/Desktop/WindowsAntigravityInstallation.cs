@@ -8,7 +8,7 @@ using Microsoft.Win32.SafeHandles;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class WindowsAntigravityInstallation
 {

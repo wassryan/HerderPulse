@@ -13,7 +13,7 @@ final class MacNetworkChangesTests: XCTestCase {
     func testEachNoticeCallsBackUntilTheObserverIsReleased() async throws {
         // configd posts the real name as root; a user process cannot, so the
         // observer is checked on its own name with the same notify plumbing.
-        let name = "com.codexpacer.tests.network-change." + UUID().uuidString, count = Count()
+        let name = "com.wassryan.herdrpulse.tests.network-change." + UUID().uuidString, count = Count()
         let queue = DispatchQueue(label: "pacer.tests.network-change")
         var observer: MacNetworkChanges? = MacNetworkChanges(name: name, queue: queue) { count.add() }
         XCTAssertNotNil(observer)

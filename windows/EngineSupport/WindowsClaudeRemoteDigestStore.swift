@@ -75,7 +75,7 @@ extension EngineClaudeRemoteServices {
         guard ssh != nil || wsl != nil, let digest = try? ClaudeRemoteSetup.adapterDigest(),
               let ringDigest = try? ClaudeRemoteSetup.adapterDigest(progressRing: true) else { return nil }
         let home = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacer/ClaudeRemote/setup-v1.json")
+            .appendingPathComponent("HerdrPulse/ClaudeRemote/setup-v1.json")
         let store = WindowsClaudeRemoteDigestStore(file: home)
         let setup = ClaudeRemoteSetup(executable: ssh?.ssh ?? WindowsExecutables.ssh, makeOperation: { executable, args in
             WindowsClaudeSetupOperation(executable: executable, arguments: args,
@@ -103,7 +103,7 @@ extension EngineClaudeRemoteServices {
         guard ssh != nil || wsl != nil, let off = try? CodexRemoteProgressSetup.digest(enabled: false),
               let on = try? CodexRemoteProgressSetup.digest(enabled: true) else { return nil }
         let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacer/CodexRemote/progress-v1.json")
+            .appendingPathComponent("HerdrPulse/CodexRemote/progress-v1.json")
         let store = WindowsClaudeRemoteDigestStore(file: file)
         let transport = ClaudeRemoteSetup(executable: ssh?.ssh ?? WindowsExecutables.ssh, makeOperation: { executable, args in
             WindowsClaudeSetupOperation(executable: executable, arguments: args,

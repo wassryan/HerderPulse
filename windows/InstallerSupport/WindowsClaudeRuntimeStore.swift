@@ -27,11 +27,11 @@ public struct WindowsClaudeRuntimeStore {
     private struct RuntimeFile: Codable { let name: String, sha256: String, bytes: Int }
     private struct Package: Decodable { let schemaVersion: Int; let version, architecture, archiveSHA256: String; let files: [RuntimeFile] }
     private struct RootClaim: Codable {
-        var schemaVersion = 1, owner = "CodexPacer"
+        var schemaVersion = 1, owner = "HerdrPulse"
         var homes: [String] = []
     }
     private struct VersionClaim: Codable {
-        var schemaVersion = 1, owner = "CodexPacer"
+        var schemaVersion = 1, owner = "HerdrPulse"
         let version, archiveSHA256: String
         let files: [RuntimeFile]
     }
@@ -48,7 +48,7 @@ public struct WindowsClaudeRuntimeStore {
         let local = environment.first { $0.key.caseInsensitiveCompare("LOCALAPPDATA") == .orderedSame }?.value
         let base = local.map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("AppData/Local", isDirectory: true)
-        return base.appendingPathComponent("CodexPacer/ClaudeRuntime", isDirectory: true)
+        return base.appendingPathComponent("HerdrPulse/ClaudeRuntime", isDirectory: true)
     }
     static func wide(_ url: URL) -> [UInt16] { WindowsClaudeHookStorage.wide(url) }
     static func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
@@ -57,7 +57,7 @@ public struct WindowsClaudeRuntimeStore {
     }
     public func withLock<T>(_ action: () throws -> T) throws -> T {
         guard root.lastPathComponent.caseInsensitiveCompare(directoryName) == .orderedSame else { throw Failure.unsafeRuntime }
-        let name = "Global\\CodexPacer." + directoryName + "." + Self.digest(Data(root.path.lowercased().utf8))
+        let name = "Global\\HerdrPulse." + directoryName + "." + Self.digest(Data(root.path.lowercased().utf8))
         guard let mutex = CreateMutexW(nil, false, Array(name.utf16) + [0]) else { throw Failure.busy }
         defer { _ = CloseHandle(mutex) }
         // Codex's and WorkBuddy's reporters prepare the runtime together on the
@@ -99,7 +99,7 @@ public struct WindowsClaudeRuntimeStore {
     }
     private func claim() throws -> RootClaim {
         let value = try read(RootClaim.self, root.appendingPathComponent(Self.marker))
-        guard value.schemaVersion == 1, value.owner == "CodexPacer", value.homes.count <= 128,
+        guard value.schemaVersion == 1, value.owner == "HerdrPulse", value.homes.count <= 128,
               value.homes.allSatisfy({ $0.utf16.count < 16000 && $0.range(of: #"^[A-Za-z]:[/\\]"#, options: .regularExpression) != nil && !$0.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) }) else { throw Failure.unsafeRuntime }
         return value
     }
@@ -188,7 +188,7 @@ public struct WindowsClaudeRuntimeStore {
     }
     private func versionClaim(_ directory: URL) throws -> VersionClaim {
         let value = try read(VersionClaim.self, directory.appendingPathComponent(Self.marker))
-        guard value.schemaVersion == 1, value.owner == "CodexPacer", value.files.count <= 128,
+        guard value.schemaVersion == 1, value.owner == "HerdrPulse", value.files.count <= 128,
               Set(value.files.map(\.name)).count == value.files.count,
               value.archiveSHA256.range(of: #"^[0-9a-f]{64}\z"#, options: .regularExpression) != nil else { throw Failure.unsafeRuntime }
         for file in value.files { try validate(file) }

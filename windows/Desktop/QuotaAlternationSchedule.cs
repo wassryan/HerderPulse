@@ -1,6 +1,6 @@
 using System;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal readonly record struct QuotaAlternationFrame(int Current, int Next, double NextOpacity, double FadeRemaining, double NextFade);
 internal readonly record struct QuotaAlternationStep(QuotaAlternationFrame Frame, double WaitBeforeFade, double NextWakeAfter, long Slot, double EndsAt);

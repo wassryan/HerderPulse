@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $taskArchive = [IO.Path]::GetFullPath($Archive)
 $taskArchiveHash = (Get-FileHash -LiteralPath $taskArchive -Algorithm SHA256).Hash.ToLowerInvariant()
-$taskWork = [IO.Path]::GetFullPath((Join-Path $env:TEMP ('Codex Pacer 预览 ' + [Guid]::NewGuid().ToString('N'))))
+$taskWork = [IO.Path]::GetFullPath((Join-Path $env:TEMP ('HerdrPulse 预览 ' + [Guid]::NewGuid().ToString('N'))))
 $taskExpectedWork = $taskWork
 $taskApp = Join-Path $taskWork '应用'
 $taskUnrelated = Join-Path $taskWork '工作目录'
@@ -23,7 +23,7 @@ try {
     foreach ($taskLanguage in @('en','zh-Hans')) {
         foreach ($taskScene in @('island','settings','claude-settings')) {
             $taskImage = Join-Path $taskOutput ($taskLanguage + '-' + $taskScene + '.png')
-            $taskStart = [Diagnostics.ProcessStartInfo]::new((Join-Path $taskApp 'CodexPacer.exe'))
+            $taskStart = [Diagnostics.ProcessStartInfo]::new((Join-Path $taskApp 'HerdrPulse.exe'))
             $taskStart.UseShellExecute=$false; $taskStart.CreateNoWindow=$true; $taskStart.WindowStyle=[Diagnostics.ProcessWindowStyle]::Hidden
             $taskStart.WorkingDirectory=$taskUnrelated; $taskStart.RedirectStandardError=$true; $taskStart.RedirectStandardOutput=$true
             $taskStart.Environment['PATH'] = (Join-Path $env:SystemRoot 'System32') + ';' + $env:SystemRoot
@@ -51,7 +51,7 @@ try {
             } finally { $taskProcess.Dispose() }
         }
     }
-    & (Join-Path $PSScriptRoot 'test-instance-activation.ps1') -Application (Join-Path $taskApp 'CodexPacer.exe') -OutputDirectory (Join-Path $taskOutput 'activation') -SelfContained
+    & (Join-Path $PSScriptRoot 'test-instance-activation.ps1') -Application (Join-Path $taskApp 'HerdrPulse.exe') -OutputDirectory (Join-Path $taskOutput 'activation') -SelfContained
     $taskOS = Get-CimInstance Win32_OperatingSystem
     $taskResult = @{schemaVersion=1;archiveSHA256=$taskArchiveHash;sourceCommit=$taskManifest.sourceCommit;sourceDirty=$taskManifest.sourceDirty;
         windows=@{caption=$taskOS.Caption;version=$taskOS.Version;build=$taskOS.BuildNumber};sanitizedDeveloperEnvironment=$true;

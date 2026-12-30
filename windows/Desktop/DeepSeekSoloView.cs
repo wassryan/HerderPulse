@@ -11,7 +11,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// DeepSeek with a row to itself: the dial with today or the budgets and the
 /// speed beside it. Where the money went and the week are blocks of their own;

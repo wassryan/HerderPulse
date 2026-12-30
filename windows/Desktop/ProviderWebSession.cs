@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using Microsoft.Web.WebView2.Core;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Each service owns an app-private profile, shared only by its reader/login controllers.
 internal abstract class ProviderWebSession : IAsyncDisposable

@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// <summary>
 /// The engine's heap stays above 2 GB where Windows would put it lower; see <c>EngineLaunch</c>.
@@ -49,9 +49,9 @@ internal static class EngineAddressSpaceChecks
     {
         string[][] cases =
         {
-            new[] { @"C:\Program Files\Codex Pacer\Engine\PacerEngine.exe", "--demo", "--language", "zh-Hans" },
+            new[] { @"C:\Program Files\HerdrPulse\Engine\PacerEngine.exe", "--demo", "--language", "zh-Hans" },
             new[] { "engine.exe", "", "a b", "say \"hi\"", @"C:\folder with space\", @"trailing\\", @"quote\""", @"\\server\share\中文 路径", "tab\there", "%PATH%", "^&|<>" },
-            new[] { @"C:\Users\Synthetic User\AppData\Local\Programs\Codex Pacer\Engine\PacerEngine.exe", "--crash-log-directory", @"C:\Users\Synthetic User\AppData\Local\CodexPacer\CrashLogs" }
+            new[] { @"C:\Users\Synthetic User\AppData\Local\Programs\HerdrPulse\Engine\PacerEngine.exe", "--crash-log-directory", @"C:\Users\Synthetic User\AppData\Local\HerdrPulse\CrashLogs" }
         };
         foreach (string[] arguments in cases)
         {

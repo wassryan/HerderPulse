@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using static TaskAlertChecks;
 
 internal static class TaskAlertPlacementChecks

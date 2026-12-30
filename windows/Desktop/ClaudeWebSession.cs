@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal interface IClaudeWebSession : IAsyncDisposable
 {
@@ -27,7 +27,7 @@ internal sealed class ClaudeWebSession : ProviderWebSession, IClaudeWebSession
     protected override bool KeepBrowserAlive => true;
     protected override bool ReuseReader => true;
     internal ClaudeWebSession(UiText ui) : this(ui,
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CodexPacer", "Web", "Claude"), null, null) { }
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HerdrPulse", "Web", "Claude"), null, null) { }
     internal ClaudeWebSession(UiText ui, string directory, Action<CoreWebView2>? fixture, bool? darkOverride)
         : base(ui, ProviderWebDefinition.Claude, directory, fixture, darkOverride) { }
     protected override ProviderLoginWindow CreateLogin(Task<CoreWebView2Environment> environment, CancellationToken lifetime)
@@ -44,7 +44,7 @@ internal sealed class ClaudeWebSession : ProviderWebSession, IClaudeWebSession
             throw new ArgumentException("The read is not one of Claude's quota reads.", nameof(path));
         return base.ReadAsync(async (page, token) =>
         {
-            await page.UseReader(() => new Uri(ProviderWebDefinition.Claude.Origin, ".codex-pacer/claude/" + Guid.NewGuid().ToString("N")), token);
+            await page.UseReader(() => new Uri(ProviderWebDefinition.Claude.Origin, ".herdrpulse/claude/" + Guid.NewGuid().ToString("N")), token);
             return ClaudeWebFetchValue.FromPage(await page.Evaluate(ClaudeWebFetchValue.Script(path), token));
         }, cancellation);
     }

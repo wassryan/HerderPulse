@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal enum NotificationAvailability { Available, Denied, Unsupported, Failed }
 internal sealed record NotificationContent(string Id, string Title, string Body, IReadOnlyList<EngineNoticeAction> Actions, EngineNoticeAction? DefaultAction = null);

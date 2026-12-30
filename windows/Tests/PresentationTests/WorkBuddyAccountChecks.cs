@@ -10,7 +10,7 @@ using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Web.WebView2.Core;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class WorkBuddyAccountChecks
 {

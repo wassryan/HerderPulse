@@ -1,1 +1,1 @@
-{"description":"Task status for Codex Pacer.","hooks":".\/hooks\/hooks.json","interface":{"displayName":"Codex Pacer"},"name":"pacer-hooks","version":"1.0.0"}
+{"description":"Task status for HerdrPulse.","hooks":".\/hooks\/hooks.json","interface":{"displayName":"HerdrPulse"},"name":"herdrpulse-hooks","version":"1.0.0"}

@@ -15,7 +15,7 @@ using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Owned-profile sign-in, as on the Mac: a strip in the service's color above the site's page says what signing in
 /// shows. A new sign-in turns it green and closes the window shortly after, so there is nothing to confirm. Claude and
@@ -68,7 +68,7 @@ internal class ProviderLoginWindow : Window
         Title = TitleFor(provider.Origin.IdnHost); MinWidth = 420; MinHeight = 400; WindowStartupLocation = WindowStartupLocation.CenterScreen;
         FontFamily = PacerFonts.Interface; Language = PacerFonts.RenderingLanguage(ui);
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
-        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         SetResourceReference(BackgroundProperty, "SettingsBackground");
         observer.Interval = provider.ConfirmByReading ? ReadingInterval : TimeSpan.FromSeconds(1);
 

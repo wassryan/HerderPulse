@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Core's CompactComponentOptions on the Windows side: the collapsed bar's
 // per-component choices. The engine normalizes every field again; the shell

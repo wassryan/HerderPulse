@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Windows.AppNotifications;
 using System.Text.Json;
 
@@ -50,16 +50,16 @@ internal static class Program
         bool supported = AppNotificationManager.IsSupported();
         if (args.Length == 0) { Console.WriteLine(JsonSerializer.Serialize(new { supported, registration = "untouched" })); return 0; }
         // UnregisterAll below belongs exclusively to this separate executable,
-        // never to CodexPacer's saved notification identity or history.
+        // never to HerdrPulse's saved notification identity or history.
         if (Path.GetFileNameWithoutExtension(Environment.ProcessPath) != "Pacer.NotificationProbe") throw new InvalidOperationException("Unexpected probe process identity.");
         if (!supported) { Console.WriteLine("Native notifications are unsupported in this session."); return 2; }
-        using var system = new WindowsSystemNotifications(Path.Combine(AppContext.BaseDirectory, "Assets/Pacer.ico"), "Codex Pacer notification QA", suppressDisplay: true);
+        using var system = new WindowsSystemNotifications(Path.Combine(AppContext.BaseDirectory, "Assets/Pacer.ico"), "HerdrPulse notification QA", suppressDisplay: true);
         var manager = AppNotificationManager.Default;
         try
         {
             var availability = await system.EnableAsync();
             if (availability != NotificationAvailability.Available) throw new InvalidOperationException("Native notification availability: " + availability);
-            var content = new NotificationContent("pacer-isolated-native-qa", "Codex Pacer QA", "Synthetic notification delivery check.", [new("snoozeSpike", "Not for an Hour", new string('a', 32))]);
+            var content = new NotificationContent("pacer-isolated-native-qa", "HerdrPulse QA", "Synthetic notification delivery check.", [new("snoozeSpike", "Not for an Hour", new string('a', 32))]);
             if (!system.Deliver(content)) throw new InvalidOperationException("The native SDK did not accept the notification.");
             var history = await manager.GetAllAsync();
             bool verified = history.Any(value => value.Tag == NotificationPayload.Tag(content.Id) && value.Group == "pacer" && value.Id != 0);

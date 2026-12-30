@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Win32;
 using Microsoft.Windows.AppNotifications;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class WindowsNotificationCleanup
 {

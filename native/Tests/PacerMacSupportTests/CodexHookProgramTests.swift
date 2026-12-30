@@ -56,7 +56,7 @@ final class CodexHookProgramTests: XCTestCase {
         let events: [(String, [String: Any])] = [
             ("UserPromptSubmit", ["prompt": secret]),
             ("PermissionRequest", ["tool_name": "Bash", "tool_input": ["command": secret]]),
-            ("PermissionRequest", ["tool_name": "mcp__pacer_progress__report_progress", "tool_input": ["percent": 5]]),
+            ("PermissionRequest", ["tool_name": "mcp__herdrpulse_progress__report_progress", "tool_input": ["percent": 5]]),
             ("PermissionRequest", ["tool_name": "apply_patch", "tool_input": ["patch": secret]]),
             ("SubagentStart", ["agent_id": child, "agent_type": "explorer", "turn_id": "child-turn"]),
             ("SubagentStop", ["agent_id": child, "agent_type": "explorer", "last_assistant_message": secret,

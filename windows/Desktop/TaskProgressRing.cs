@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The self-reported progress ring drawn around a task row's status icon, as
 /// the Mac's TaskStatusIconNSView draws it: a comet circles while a request

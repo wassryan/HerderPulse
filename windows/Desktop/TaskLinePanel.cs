@@ -4,7 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Tags and a title on the left, readings on the right, as the Mac's
 /// TaskLineLayout. When the line is narrow the title shrinks first, down to

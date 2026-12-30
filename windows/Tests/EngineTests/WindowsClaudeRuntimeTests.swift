@@ -33,7 +33,7 @@ final class WindowsClaudeRuntimeTests: XCTestCase {
             guard base.standardizedFileURL.path.lowercased().hasPrefix(temporary.path.lowercased() + "/"), base.lastPathComponent.hasPrefix("pacer-runtime-") else { return }
             try? FileManager.default.removeItem(at: base)
         }
-        return (base, base.appendingPathComponent("Local 数据/CodexPacer/ClaudeRuntime"), homes)
+        return (base, base.appendingPathComponent("Local 数据/HerdrPulse/ClaudeRuntime"), homes)
     }
     private var package: URL { get throws {
         URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["PACER_CLAUDE_PYTHON_PACKAGE"]), isDirectory: true)
@@ -197,7 +197,7 @@ final class WindowsClaudeRuntimeTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let bytes = Data("synthetic runtime, never executed".utf8)
         try bytes.write(to: directory.appendingPathComponent("python.exe"))
-        try write(["schemaVersion": 1, "owner": "CodexPacer", "version": "0.0.1", "archiveSHA256": String(repeating: "1", count: 64),
+        try write(["schemaVersion": 1, "owner": "HerdrPulse", "version": "0.0.1", "archiveSHA256": String(repeating: "1", count: 64),
             "files": [["name": "python.exe", "bytes": bytes.count, "sha256": WindowsClaudeRuntimeStore.digest(bytes)]]], directory.appendingPathComponent(".pacer-owned.json"))
         return directory
     }
@@ -282,7 +282,7 @@ final class WindowsClaudeRuntimeTests: XCTestCase {
         var directory = fixture.base
         for index in 0..<10 { directory.appendPathComponent("长路径 空格 segment-\(index)") }
         let home = directory.appendingPathComponent("Claude home")
-        let root = directory.appendingPathComponent("Local/CodexPacer/ClaudeRuntime")
+        let root = directory.appendingPathComponent("Local/HerdrPulse/ClaudeRuntime")
         XCTAssertGreaterThan(home.path.utf16.count, 260)
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
         try write(original, home.appendingPathComponent("settings.json"))

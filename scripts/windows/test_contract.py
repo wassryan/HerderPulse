@@ -299,7 +299,7 @@ class WindowsArchitectureTests(unittest.TestCase):
     def test_complete_payload_rejects_one_wrong_native_dependency(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ["CodexPacer.exe", "PacerCompositionBackdrop.dll", "Engine/PacerEngine.exe", "Engine/PacerWindowsBridge.dll",
+            for name in ["HerdrPulse.exe", "PacerCompositionBackdrop.dll", "Engine/PacerEngine.exe", "Engine/PacerWindowsBridge.dll",
                          "Engine/PacerInstallerHooks.exe", "Maintenance/PacerMaintenance.exe", "Engine/Python/python.exe", "Engine/Python/python3.dll", "Engine/Python/python314.dll"]:
                 target = root / name; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(self.image(0xAA64))
             self.architecture.check(root, "arm64")
@@ -316,7 +316,7 @@ class WindowsArchitectureTests(unittest.TestCase):
             self.assertTrue(pin["url"].startswith("https://www.python.org/ftp/python/"))
         props = (contract.ROOT / "windows/desktop-platform.props").read_text()
         self.assertIn("win-$(PacerArchitecture)", props); self.assertIn("10.0.19041.0</SupportedOSPlatformVersion>", props)
-        self.assertIn("MinVersion=10.0.19041", (contract.ROOT / "windows/Installer/CodexPacer.iss").read_text(encoding="utf-8-sig"))
+        self.assertIn("MinVersion=10.0.19041", (contract.ROOT / "windows/Installer/HerdrPulse.iss").read_text(encoding="utf-8-sig"))
 
     def test_arm64_ci_only_builds_and_packages(self):
         workflows = contract.ROOT / ".github/workflows"
@@ -362,7 +362,7 @@ class WindowsReleaseTests(unittest.TestCase):
         key = re.search(r'Production \{ get; \} = new\(new Uri\(ReleaseFeed\), "([^"]+)", null\)', source).group(1)
         # Mac 版独立发布，Windows 仍校验原有的更新源和公钥。
         self.assertEqual(key, "XdAbV7Q9i+LVC2U0mIPfBjI4WRRH0YEb9e3aUOkjHDE=")
-        self.assertEqual(feed, "https://github.com/RyanZhangNTU/codex-pacer/releases/latest/download/appcast-windows.xml")
+        self.assertEqual(feed, "https://github.com/wassryan/HerderPulse/releases/latest/download/appcast-windows.xml")
         self.assertNotIn("SUFeedURL", info)
         self.assertNotIn("SUPublicEDKey", info)
         self.assertEqual(info["CFBundleIdentifier"], "com.wassryan.herdrpulse")
@@ -379,7 +379,7 @@ class WindowsReleaseTests(unittest.TestCase):
         release.validate_feed(body, "1.2.3", "45", assets, "10.0.19041")
         item = ET.fromstring(body).find("./channel/item")
         enclosure = item.find("enclosure")
-        self.assertEqual(enclosure.get("url"), "https://github.com/RyanZhangNTU/codex-pacer/releases/download/v1.2.3/Codex-Pacer-1.2.3-windows-x64-setup.exe")
+        self.assertEqual(enclosure.get("url"), "https://github.com/wassryan/HerderPulse/releases/download/v1.2.3/HerdrPulse-1.2.3-windows-x64-setup.exe")
         self.assertEqual(enclosure.get(f"{{{release.NAMESPACE}}}os"), "windows-x64")
         self.assertEqual(item.findtext(f"{{{release.NAMESPACE}}}version"), "1.2.3.45")
         for broken in (assets[:1], [(arch, name, length + 1, sig) for arch, name, length, sig in assets]):
@@ -416,7 +416,7 @@ class WindowsReleaseTests(unittest.TestCase):
         nested = items[0].find(f"{{{release.NAMESPACE}}}deltas/enclosure")
         self.assertEqual(nested.get(f"{{{release.NAMESPACE}}}deltaFrom"), "1.2.3.45")
         self.assertEqual(nested.get(f"{{{release.PACER_NAMESPACE}}}baseManifestSHA256"), "cd" * 32)
-        self.assertEqual(nested.get("url"), "https://github.com/RyanZhangNTU/codex-pacer/releases/download/v1.2.4/Codex-Pacer-1.2.4-windows-x64-update-from-1.2.3.exe")
+        self.assertEqual(nested.get("url"), "https://github.com/wassryan/HerderPulse/releases/download/v1.2.4/HerdrPulse-1.2.4-windows-x64-update-from-1.2.3.exe")
         self.assertIsNone(items[1].find(f"{{{release.NAMESPACE}}}deltas"))
         for broken in ([assets[0][:5] + (dict(patch, length=501),), assets[1]], [assets[0][:5] + (None,), assets[1]],
                        [assets[0][:4] + ("ef" * 32, patch), assets[1]]):
@@ -429,7 +429,7 @@ class WindowsReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             (directory / "x64").mkdir()
-            stem = "CodexPacer-1.2.4-windows-x64-patch-abcdef1"
+            stem = "HerdrPulse-1.2.4-windows-x64-patch-abcdef1"
             data = self.image((1, 2, 4, 46))
             digest = __import__("hashlib").sha256(data).hexdigest()
             (directory / "x64" / (stem + ".exe")).write_bytes(data)
@@ -450,8 +450,8 @@ class WindowsReleaseTests(unittest.TestCase):
                 {"name": release.asset_name("1.2.4", "arm64"), "manifest": release.manifest_name("1.2.4", "arm64"), "patch": None}]}
             (directory / "windows-update.json").write_text(json.dumps(metadata))
             self.assertEqual(release.asset_names(directory), [
-                "Codex-Pacer-1.2.4-windows-x64-setup.exe", "Codex-Pacer-1.2.4-windows-x64-manifest.json", "Codex-Pacer-1.2.4-windows-x64-update-from-1.2.3.exe",
-                "Codex-Pacer-1.2.4-windows-arm64-setup.exe", "Codex-Pacer-1.2.4-windows-arm64-manifest.json", "appcast-windows.xml"])
+                "HerdrPulse-1.2.4-windows-x64-setup.exe", "HerdrPulse-1.2.4-windows-x64-manifest.json", "HerdrPulse-1.2.4-windows-x64-update-from-1.2.3.exe",
+                "HerdrPulse-1.2.4-windows-arm64-setup.exe", "HerdrPulse-1.2.4-windows-arm64-manifest.json", "appcast-windows.xml"])
 
 
 class WindowsLocalizationTests(unittest.TestCase):
@@ -550,7 +550,7 @@ class CodexRemoteProgressTests(unittest.TestCase):
             config.write_text(user, encoding="utf-8")
             self.assertEqual(self.run_setup(home, True), {"configured": True, "conflict": False})
             text = config.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith(user) and "[mcp_servers.pacer_progress]" in text and 'omit_tools_from = ["deferred"]' in text)
+            self.assertTrue(text.startswith(user) and "[mcp_servers.herdrpulse_progress]" in text and 'omit_tools_from = ["deferred"]' in text)
             stamp = config.stat().st_mtime_ns
             self.assertEqual(self.run_setup(home, True), {"configured": True, "conflict": False})
             self.assertEqual(config.stat().st_mtime_ns, stamp, "A current host is not rewritten")
@@ -559,7 +559,7 @@ class CodexRemoteProgressTests(unittest.TestCase):
             except ImportError:
                 tomllib = None
             if tomllib:
-                entry = tomllib.loads(text)["mcp_servers"]["pacer_progress"]
+                entry = tomllib.loads(text)["mcp_servers"]["herdrpulse_progress"]
                 messages = [{"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
                             {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "report_progress", "arguments": {"percent": 42}}}]
                 done = subprocess.run([entry["command"]] + entry["args"], input="".join(json.dumps(m) + "\n" for m in messages),
@@ -567,13 +567,13 @@ class CodexRemoteProgressTests(unittest.TestCase):
                 replies = [json.loads(line) for line in done.stdout.splitlines()]
                 self.assertEqual([tool["name"] for tool in replies[0]["result"]["tools"]], ["report_progress"])
                 self.assertEqual(replies[1]["result"]["content"][0]["text"],
-                                 "pacer-progress:accepted. Report again as soon as you make more progress.")
+                                 "herdrpulse-progress:accepted. Report again as soon as you make more progress.")
             self.assertEqual(self.run_setup(home, False), {"configured": False, "conflict": False})
             self.assertEqual(config.read_text(encoding="utf-8"), user, "Turning off restores the user's file exactly")
             self.assertFalse((home / "pacer/codex-progress/native/enabled").exists())
-            config.write_text(user + '\n[mcp_servers.pacer_progress]\ncommand = "mine"\n', encoding="utf-8")
+            config.write_text(user + '\n[mcp_servers.herdrpulse_progress]\ncommand = "mine"\n', encoding="utf-8")
             self.assertEqual(self.run_setup(home, True), {"configured": False, "conflict": True})
-            self.assertNotIn("BEGIN Codex Pacer", config.read_text(encoding="utf-8"))
+            self.assertNotIn("BEGIN HerdrPulse", config.read_text(encoding="utf-8"))
             config.write_text(user, encoding="utf-8")
             self.run_setup(home, True)
             edited = config.read_text(encoding="utf-8").replace('"-S", ', "")

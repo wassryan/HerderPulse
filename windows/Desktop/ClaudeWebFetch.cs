@@ -3,7 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// One claude.ai reply read in Claude's private browser profile, for the engine's own
 /// decoder. The engine's HTTPS client looked like another client to Cloudflare, which

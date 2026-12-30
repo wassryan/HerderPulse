@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A task row's 28-pt status icon, as the Mac draws it: the progress ring, and
 /// inside it the task's state. A working stage shows a soft orb and a glyph

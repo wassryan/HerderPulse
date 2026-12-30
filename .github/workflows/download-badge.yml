@@ -29,7 +29,7 @@ concurrency:
 jobs:
   badge:
     name: Publish badges
-    if: github.repository == 'RyanZhangNTU/codex-pacer'
+    if: github.repository == 'wassryan/HerderPulse'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

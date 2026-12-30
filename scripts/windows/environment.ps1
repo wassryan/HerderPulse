@@ -75,6 +75,6 @@ $env:NUGET_PACKAGES = Join-Path $taskRoot 'output/nuget-packages'
 
 # Sources are immutable snapshots; dependencies and object files reuse one isolated cache.
 $taskScratchPath = if ($env:PACER_WINDOWS_SCRATCH_PATH) { [IO.Path]::GetFullPath($env:PACER_WINDOWS_SCRATCH_PATH) } else {
-    Join-Path ([IO.Path]::GetTempPath()) ('codex-pacer-windows/build-6.4.2-' + $taskArchitecture.Name)
+    Join-Path ([IO.Path]::GetTempPath()) ('herdrpulse-windows/build-6.4.2-' + $taskArchitecture.Name)
 }
 $taskSwiftTargetFlags = @('--triple', $taskArchitecture.Triple)

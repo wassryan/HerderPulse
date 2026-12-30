@@ -1,4 +1,4 @@
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record StartupPresentation(string? Guide, string? Failure)
 {

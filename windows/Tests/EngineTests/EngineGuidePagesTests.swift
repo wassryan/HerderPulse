@@ -164,11 +164,11 @@ final class EngineGuidePagesTests: XCTestCase {
         XCTAssertEqual(english.links["star"], ProjectSupport.star.absoluteString)
         XCTAssertEqual(english.links["feature"], ProjectSupport.featureRequest.absoluteString)
         XCTAssertEqual(english.links["bug"], ProjectSupport.bugReport.absoluteString)
-        XCTAssertEqual(english.links["donate"], ProjectSupport.donationLinks.first?.url.absoluteString)
+        XCTAssertEqual(english.links["donate"], ProjectSupport.donationLinks.first?.url.absoluteString ?? ProjectSupport.repository.absoluteString)
         XCTAssertTrue(chinese.links["manual"]!.hasSuffix("guide.zh-CN.md"))
-        XCTAssertEqual(english.supportCode, "support-wechat.png")
+        XCTAssertNil(english.supportCode)
         XCTAssertEqual(english.qqGroup, ProjectSupport.qqGroupNumber)
-        XCTAssertEqual(english.qqCode, "support-qq-group.png")
+        XCTAssertNil(english.qqCode)
         XCTAssertFalse(String(data: try JSONEncoder().encode(english), encoding: .utf8)!.contains(NSHomeDirectory()))
     }
     func testReadOnlyWireAndMalformedRequests() throws {

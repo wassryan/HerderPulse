@@ -16,11 +16,11 @@ task_notes_en="$task_root/docs/release-notes-${task_version}.en.md"
 [[ -f "$task_notes_en" ]] || { echo "Missing release notes: $task_notes_en" >&2; exit 1; }
 task_tag="v$task_version"
 task_output="$task_root/output/releases/$task_version"
-task_name="Codex-Pacer-${task_version}-universal.dmg"
-task_title="Codex Pacer $task_version"
+task_name="HerdrPulse-${task_version}-universal.dmg"
+task_title="HerdrPulse $task_version"
 if [[ "$task_mode" == unsigned ]]; then
     task_output="$task_output/unsigned"
-    task_name="Codex-Pacer-${task_version}-universal-unsigned.dmg"
+    task_name="HerdrPulse-${task_version}-universal-unsigned.dmg"
     task_title="$task_title · 未签名版"
 fi
 task_dmg="$task_output/$task_name"
@@ -63,17 +63,17 @@ else
     # The image was verified when packaged; the checksum above proves it is unchanged.
 fi
 # Keep the current update feed live until both new assets are uploaded and checked.
-task_verify="$(mktemp -d /private/tmp/codex-pacer-published.XXXXXX)"
+task_verify="$(mktemp -d /private/tmp/herdrpulse-published.XXXXXX)"
 python3 - "$task_notes_en" "$task_notes" "$task_verify/release-notes.md" "$task_version" "$task_mode" "$task_windows_enabled" "$task_name" <<'PY'
 from pathlib import Path
 import sys
 english, chinese, combined = map(Path, sys.argv[1:4])
 version, mode, windows, dmg = sys.argv[4:8]
 # Lead with one file per platform; everything else on the Release feeds in-app updates.
-link = f'https://github.com/RyanZhangNTU/codex-pacer/releases/download/v{version}/'
+link = f'https://github.com/wassryan/HerderPulse/releases/download/v{version}/'
 rows = [('macOS 14+ (Apple silicon / Intel)', dmg)]
 if windows != '0':
-    rows += [(f'Windows {arch}', f'Codex-Pacer-{version}-windows-{arch.lower()}-setup.exe') for arch in ('x64', 'ARM64')]
+    rows += [(f'Windows {arch}', f'HerdrPulse-{version}-windows-{arch.lower()}-setup.exe') for arch in ('x64', 'ARM64')]
 body = ('## Download / 下载\n\n| Platform / 平台 | File / 文件 |\n| --- | --- |\n'
     + ''.join(f'| {platform} | [{name}]({link}{name}) |\n' for platform, name in rows)
     + '\nOther files are used by in-app updates. 其他文件供应用内更新使用，无需下载。\n')
@@ -87,7 +87,7 @@ body += '\n## English\n\n' + english.read_text() + '\n## 简体中文\n\n' + chi
 if mode == 'unsigned':
     # Notarized builds open normally; only ad-hoc builds need the Open Anyway walkthrough.
     body += ('\n[First-launch help / 首次打开帮助 (Apple)](https://support.apple.com/102445)\n\n'
-        + f'![Privacy & Security / 隐私与安全](https://raw.githubusercontent.com/RyanZhangNTU/codex-pacer/v{version}/docs/assets/macos-open-anyway.png)\n')
+        + f'![Privacy & Security / 隐私与安全](https://raw.githubusercontent.com/wassryan/HerderPulse/v{version}/docs/assets/macos-open-anyway.png)\n')
 combined.write_text(body)
 PY
 gh release create "$task_tag" "$task_dmg" "$task_output/appcast.xml" ${task_windows[@]+"${task_windows[@]}"} --verify-tag --draft \

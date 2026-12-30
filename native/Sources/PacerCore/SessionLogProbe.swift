@@ -39,11 +39,11 @@ enum SessionLogProbe {
         percent=value['percent']
         return percent if type(percent) is int and 0<=percent<=100 else None
     def progress_tool(name,namespace):
-        return name=='mcp__pacer_progress__report_progress' and namespace in (None,'') or name=='report_progress' and namespace in ('mcp__pacer_progress','pacer_progress')
+        return name=='mcp__herdrpulse_progress__report_progress' and namespace in (None,'') or name=='report_progress' and namespace in ('mcp__herdrpulse_progress','herdrpulse_progress')
     def progress_item(item):
-        return isinstance(item,dict) and item.get('type') in ('McpToolCall','mcpToolCall','mcp_tool_call') and item.get('server')=='pacer_progress' and item.get('tool')=='report_progress'
+        return isinstance(item,dict) and item.get('type') in ('McpToolCall','mcpToolCall','mcp_tool_call') and item.get('server')=='herdrpulse_progress' and item.get('tool')=='report_progress'
     # The bare receipt, and the current reply that also asks for the next report (ProgressPrompt.acknowledgement).
-    ACKS=('pacer-progress:accepted','pacer-progress:accepted. Report again as soon as you make more progress.')
+    ACKS=('herdrpulse-progress:accepted','herdrpulse-progress:accepted. Report again as soon as you make more progress.')
     def progress_ack(value):
         if isinstance(value,str):return value in ACKS
         if not isinstance(value,list) or len(value) not in (1,2) or not isinstance(value[-1],dict):return False

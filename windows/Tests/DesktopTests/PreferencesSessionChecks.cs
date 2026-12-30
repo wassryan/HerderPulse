@@ -1,4 +1,4 @@
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using System.Text.Json;
 
 internal static class PreferencesSessionChecks

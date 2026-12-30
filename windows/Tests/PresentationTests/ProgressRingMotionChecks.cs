@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// The task icon's motion, as the Mac draws it. The ring's loops start from its
 /// finished state: task rows are rebuilt for every snapshot, so a waiting

@@ -10,7 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// A task's subagents, from a synthetic row: one dot each after its state in the
 /// engine's order, 8 in a two-line row and 5 in one line with "+n" for the rest;

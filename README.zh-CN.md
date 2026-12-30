@@ -16,19 +16,19 @@ HerdrPulse 替你盯着每个任务的进度，你不再分心，效率自然更
 </picture>
 </p>
 
-HerdrPulse 基于 [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer) 开发。Mac 版支持 Apple 芯片与 Intel 机型，也可以[从源码构建](docs/development.md#build-run-and-demo)。Windows 按钮指向上游 Codex Pacer。
+HerdrPulse 基于 [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer) 开发。Mac 版支持 Apple 芯片与 Intel 机型，也可以[从源码构建](docs/development.md#build-run-and-demo)。
 
-<a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.zh-CN.png" height="56" alt="免费下载 macOS 版"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-mac.zh-CN.png" height="56" alt="免费下载 macOS 版"></a>
 &nbsp;
-<a href="https://github.com/RyanZhangNTU/codex-pacer/releases/latest"><img src="docs/assets/download-windows.zh-CN.png" height="56" alt="免费下载 Windows 版"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-windows.zh-CN.png" height="56" alt="免费下载 Windows 版"></a>
 
-[HerdrPulse Releases](https://github.com/wassryan/Herder-Pacer-Plugin/releases)
+[HerdrPulse Releases](https://github.com/wassryan/HerderPulse/releases)
 
 ![macOS 14 及以上](docs/assets/badge-macos.svg)
 ![Windows 10 及以上](docs/assets/badge-windows.svg)
 [![MIT 许可证](docs/assets/badge-license.svg)](LICENSE)
 
-[功能](#features) · [支持的工具](#supported-agents) · [安装](#install) · [使用指南](docs/guide.zh-CN.md) · [交流群](#community) · [English](README.md)
+[功能](#features) · [支持的工具](#supported-agents) · [安装](#install) · [使用指南](docs/guide.zh-CN.md) · [隐私](#privacy) · [English](README.md)
 
 <p><img src="docs/assets/readme-hero.zh-CN.png" width="100%" alt="HerdrPulse（演示数据）：Antigravity、Codex 和 Claude Code 的任务，图标外各有一圈进度圆环，旁边是速度和模型；Claude 任务下方列出它的两个子代理"></p>
 
@@ -102,7 +102,7 @@ Codex、Claude Code、DeepSeek Harness、WorkBuddy 和 Antigravity 会报告你�
 
 | | 只需一次 |
 | --- | --- |
-| **Codex** | 在 Codex 里允许名为 **Codex Pacer** 的插件运行 hooks。额度不需要额外设置。 |
+| **Codex** | 在 Codex 里允许名为 **HerdrPulse** 的插件运行 hooks。额度不需要额外设置。 |
 | **Claude Code** | 开启 Claude 模块，把正在运行的会话重启一次，就能看到本机任务。要查看额度，请在 HerdrPulse 窗口里登录 Claude。 |
 | **DeepSeek Harness** | 在 HerdrPulse 窗口里登录 DeepSeek 开放平台，或填入 API key，才能看余额。 |
 | **WorkBuddy** | 在 WorkBuddy 里信任 HerdrPulse 的进度工具，HerdrPulse 会一步步告诉你点哪里。登录后能看积分。 |
@@ -147,18 +147,18 @@ Codex 和 Claude 一个圆环同时看 5 小时和每周额度，刻度告诉你
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.zh-CN.png" height="48" alt="免费下载 macOS 版"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-mac.zh-CN.png" height="48" alt="免费下载 macOS 版"></a>
 
-退出旧版，打开 DMG，将 **HerdrPulse.app** 拖入「应用程序」。首次启动会复制旧版常用设置，保留原有文件。
+退出旧版，打开 DMG，将 **HerdrPulse.app** 拖入「应用程序」。
 
 <sub>macOS 14 及以上，支持 Apple 芯片与 Intel。此版本采用本地签名，未经 Apple 公证。</sub>
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/RyanZhangNTU/codex-pacer/releases/latest"><img src="docs/assets/download-windows.zh-CN.png" height="48" alt="免费下载 Windows 版"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-windows.zh-CN.png" height="48" alt="免费下载 Windows 版"></a>
 
-上游 Codex Pacer 提供 Windows 版。运行 `x64` 安装包，ARM 电脑用 `arm64`。无需管理员权限。
+运行 `x64` 安装包，ARM 电脑用 `arm64`。无需管理员权限。
 
 <sub>Windows 10 2004 及以上，x64 或 ARM64。</sub>
 
@@ -171,7 +171,7 @@ Codex 和 Claude 一个圆环同时看 5 小时和每周额度，刻度告诉你
 
 首次打开时，简短的引导会帮你选择摆放方式和要追踪的工具。Mac 版可在「查看最新版本」中打开 GitHub，手动下载更新。需要已安装并登录 Codex、Claude Code、DeepSeek Harness、WorkBuddy 或 Antigravity 中的至少一个。液态玻璃需要 macOS 26 或 Windows 11 22H2。
 
-<a id="community"></a>
+<a id="privacy"></a>
 
 ## 隐私
 
@@ -182,10 +182,10 @@ Codex 和 Claude 一个圆环同时看 5 小时和每周额度，刻度告诉你
 ## Star 趋势
 
 <div align="center">
-<a href="https://star-history.com/#RyanZhangNTU/codex-pacer&Date">
+<a href="https://star-history.com/#wassryan/HerderPulse&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=RyanZhangNTU/codex-pacer&type=Date&theme=dark">
-    <img alt="Codex Pacer 的 Star 趋势" src="https://api.star-history.com/svg?repos=RyanZhangNTU/codex-pacer&type=Date" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wassryan/HerderPulse&type=Date&theme=dark">
+    <img alt="HerdrPulse 的 Star 趋势" src="https://api.star-history.com/svg?repos=wassryan/HerderPulse&type=Date" width="720">
   </picture>
 </a>
 </div>

@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Serializes complete newline-delimited commands on the engine's stdin pipe.
 internal sealed class EngineCommandWriter(TimeSpan writeTimeout, CancellationToken lifetime, Action stopEngine)

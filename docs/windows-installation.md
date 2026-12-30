@@ -6,17 +6,17 @@ Pacer for Windows ships as a per-user Inno Setup installer. The Release workflow
 
 | Item | Value |
 | --- | --- |
-| Inno Setup `AppId` and name | `CodexPacer.Windows`, `Codex Pacer`. QA builds (`-QaScope`) append `.QA.<scope>` and ` QA <scope>` so they install beside the real app. |
-| Default folder | `%LOCALAPPDATA%\Programs\Codex Pacer` |
+| Inno Setup `AppId` and name | `HerdrPulse.Windows`, `HerdrPulse`. QA builds (`-QaScope`) append `.QA.<scope>` and ` QA <scope>` so they install beside the real app. |
+| Default folder | `%LOCALAPPDATA%\Programs\HerdrPulse` |
 | Privileges | [`PrivilegesRequired=lowest`](https://jrsoftware.org/ishelp/topic_setup_privilegesrequired.htm): registry entries and shortcuts belong to the current user; no administrator prompt |
 | Minimum Windows | Windows 10 2004 (build 19041) for the app and installer |
-| User data | `%LOCALAPPDATA%\CodexPacer` (preferences, history, read records, update state) |
+| User data | `%LOCALAPPDATA%\HerdrPulse` (preferences, history, read records, update state) |
 
 Keep the identity, folder and data path stable: upgrades, updates and uninstall depend on them.
 
 - The installer is not Authenticode-signed yet. SmartScreen may show "Windows protected your PC"; choose More info, then Run anyway.
 - It uses English or Simplified Chinese from the Windows display language and asks otherwise. The Chinese messages are an unofficial Inno Setup translation pinned in `windows/ThirdParty/InnoSetup` with its license and source hash, verified before packaging.
-- The finish page offers a desktop shortcut, a Start menu entry and Run Codex Pacer, all checked. Unchecking only skips creating a shortcut; it never deletes one. A silent in-app update refreshes only the shortcuts that exist and lets the updater relaunch the app. A silent fresh install creates both shortcuts.
+- The finish page offers a desktop shortcut, a Start menu entry and Run HerdrPulse, all checked. Unchecking only skips creating a shortcut; it never deletes one. A silent in-app update refreshes only the shortcuts that exist and lets the updater relaunch the app. A silent fresh install creates both shortcuts.
 - The package carries the .NET, Swift, VC and Python runtimes, so the app starts offline. Web sign-in needs the WebView2 Runtime that Windows provides. Installing downloads nothing, installs no service and changes no system or graphics settings.
 
 ## Upgrade and repair
@@ -48,13 +48,13 @@ What uninstall removes, and only when Pacer owns it:
 
 - **Windows:** the install registration, Start menu and desktop shortcuts, the Run entry and the notification registration. Entries for another path, other apps' values and shortcuts the user changed are kept. Notification cleanup checks the activator path before calling [`UnregisterAll`](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.appnotifications.appnotificationmanager.unregisterall) and removes the executable's path mapping.
 - **Claude:** the shared `ClaudeHookInstaller` rules remove only Pacer's current and old hook commands, restore the status line if it is still Pacer's wrapper, and remove only environment values Pacer added that the user has not changed. It covers the default, configured and recorded local Claude homes, not remote ones, and never guesses ownership without an install record. The [shared Python runtime](windows-engine.md#claude-python-runtime) is deleted last, only if owned and unreferenced. Adapter scripts and cleaned bookkeeping in the Claude home stay; nothing references them any more.
-- **Codex progress and hooks:** Pacer revokes running reporters and removes its `pacer_progress` entry, its Dot progress plugin and its hooks plugin with the hook launcher and spool. Invalid TOML blocks uninstall. The reporter's runtime (`%LOCALAPPDATA%\CodexPacer\CodexProgressRuntime`) stays with user data.
+- **Codex progress and hooks:** Pacer revokes running reporters and removes its `herdrpulse_progress` entry, its Dot progress plugin and its hooks plugin with the hook launcher and spool. Invalid TOML blocks uninstall. The reporter's runtime (`%LOCALAPPDATA%\HerdrPulse\CodexProgressRuntime`) stays with user data.
 - **DeepSeek Harness:** in `%USERPROFILE%\.dsh` (or `DSH_HOME`) and the data folder chosen in Settings, only folders containing `pacer\deepseek-progress` are touched. Pacer's entries in `cordis.patch.yml` whose checksum still matches, the switch file and the marked reporter script are removed. A changed entry is kept and reported, with instructions to delete the two marker lines and everything between them.
-- **WorkBuddy:** Pacer removes its `pacer_progress` entry in `mcp.json` and its progress rule. It keeps other connectors and rules. The tool uses the same private runtime as Codex. Removing the enable file stops a running reporter from accepting progress.
+- **WorkBuddy:** Pacer removes its `herdrpulse_progress` entry in `mcp.json` and its progress rule. It keeps other connectors and rules. The tool uses the same private runtime as Codex. Removing the enable file stops a running reporter from accepting progress.
 
 ## Demo
 
-Quit Pacer, then run `CodexPacer.exe --demo` from the install folder. It shows sample data only, reads no real tasks and writes no preferences. All copies share one single-instance lock, so while Pacer runs, the demo only brings the existing window forward. Never share real tasks, accounts, credentials or raw engine traffic in screenshots.
+Quit Pacer, then run `HerdrPulse.exe --demo` from the install folder. It shows sample data only, reads no real tasks and writes no preferences. All copies share one single-instance lock, so while Pacer runs, the demo only brings the existing window forward. Never share real tasks, accounts, credentials or raw engine traffic in screenshots.
 
 ## Installation checks
 

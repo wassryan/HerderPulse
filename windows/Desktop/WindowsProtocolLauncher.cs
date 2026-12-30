@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class WindowsProtocolLauncher
 {

@@ -26,7 +26,7 @@ def stage():
         digest.update(relative.encode() + b"\0" + sha256(data).digest())
         entries.append((relative, data))
     fingerprint = digest.hexdigest()
-    directory = Path(tempfile.gettempdir()) / "codex-pacer-windows" / fingerprint[:24]
+    directory = Path(tempfile.gettempdir()) / "herdrpulse-windows" / fingerprint[:24]
     directory.mkdir(parents=True, exist_ok=True)
     for relative, data in entries:
         target = directory / relative

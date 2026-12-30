@@ -62,21 +62,21 @@ package enum LocalHarnessProgressSetup {
     }
 
     package static let on = Data("on\n".utf8)
-    package static let managedArgument = "--pacer-progress-flag"
+    package static let managedArgument = "--herdrpulse-progress-flag"
     private static let limit = 256 * 1024
     private static let server = CodexProgressEvidence.server
     private static func progressRule(_ guidance: String) -> Data {
         Data(("""
         ---
-        description: Report task progress to Codex Pacer
+        description: Report task progress to HerdrPulse
         alwaysApply: true
         ---
 
         \(guidance)
         """ + "\n").utf8)
     }
-    package static let rule = progressRule(ProgressPrompt.ask(tool: "`mcp__pacer_progress__report_progress`"))
-    /// Earlier rules Pacer wrote, replaced by the current one.
+    package static let rule = progressRule(ProgressPrompt.ask(tool: "`mcp__herdrpulse_progress__report_progress`"))
+    /// Earlier rules written by previous releases, replaced by the current one.
     private static let previousRules = [
         progressRule("The user turned on Pacer's progress ring and asks you to report your best estimate of how much of their current request is done with `mcp__pacer_progress__report_progress`: first, before or with your first other tool call, even if the estimate is still low; again whenever the estimate changes and at least every 5 tool calls while you work; and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools. If `mcp__pacer_progress__report_progress` is deferred, find it with tool search first."),
         progressRule("The user turned on Pacer's progress ring and asks you to report your best estimate of how much of their current request is done with `mcp__pacer_progress__report_progress`: with your first tool calls, again whenever the estimate changes and at least every 5 tool calls while you work, and before you stop to wait for background work or for the user. Send each report in the same batch as your other tool calls. Always give a whole number from 0 to 100, and lower it if the work turns out larger. Skip replies that need no tools. If `mcp__pacer_progress__report_progress` is deferred, find it with tool search first."),
@@ -84,7 +84,7 @@ package enum LocalHarnessProgressSetup {
         progressRule("For multi-step tasks, call `mcp__pacer_progress__report_progress` with a percentage from 0 to 100 at the first tool batch, at milestones, and before long waits. Search for `pacer_progress` if it is deferred. Skip short replies and continue if the tool is unavailable.")
     ]
 
-    private static func directory(_ home: URL) -> URL { home.appendingPathComponent("pacer-progress", isDirectory: true) }
+    private static func directory(_ home: URL) -> URL { home.appendingPathComponent("herdrpulse-progress", isDirectory: true) }
     package static func flag(_ home: URL) -> URL { directory(home).appendingPathComponent("enabled") }
     /// Kept in Pacer's own folder once the app reports progress, so the card
     /// stays collapsed across restarts and after the ring is turned back on.
@@ -180,7 +180,7 @@ package enum LocalHarnessProgressSetup {
               target.configFile.hasSuffix(".json"), validPath(target.reporter) else { return .failed }
         let config = target.home.appendingPathComponent(target.configFile)
         let rules = target.ruleDirectory.map { target.home.appendingPathComponent($0, isDirectory: true) }
-        let ruleFile = rules?.appendingPathComponent("codex-pacer-progress.mdc")
+        let ruleFile = rules?.appendingPathComponent("herdrpulse-progress.mdc")
         let nativeArguments = target.nativeCommand.arguments
         let command = prepared?.executable ?? target.reporter, arguments = prepared?.arguments ?? nativeArguments
         let entry: [String: Any] = ["type": "stdio", "command": command, "args": arguments]

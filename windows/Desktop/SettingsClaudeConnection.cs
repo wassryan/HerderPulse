@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed partial class SettingsWindow
 {
@@ -142,7 +142,7 @@ internal sealed partial class SettingsWindow
         var dialog = new Window { Owner = this, Title = ui.Text("claude.login.organization_title"), WindowStartupLocation = WindowStartupLocation.CenterOwner,
             SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize, FontFamily = PacerFonts.Interface, Language = Language };
         WindowRendering.Prepare(dialog);
-        dialog.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        dialog.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         SettingsPalette.Apply(dialog.Resources, darkOverride ?? IsSystemDark(), true); dialog.SetResourceReference(BackgroundProperty, "SettingsBackground");
         var content = new StackPanel { Width = 380, Margin = new Thickness(20) }; dialog.Content = content;
         var instructions = Detail(ui.Text("claude.login.organization_instructions")); instructions.Margin = new Thickness(0, 0, 0, 14); content.Children.Add(instructions);

@@ -6,7 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using static AccessibilityChecks;
 
 internal static class AccessibleNumberChecks
