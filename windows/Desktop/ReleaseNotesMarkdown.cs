@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal enum NoteBlockKind { Heading, Paragraph, Bullet, Numbered }
 internal enum NoteSpanKind { Text, Strong, Code, Link }

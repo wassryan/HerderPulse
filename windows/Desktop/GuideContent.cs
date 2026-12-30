@@ -13,7 +13,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Page-local choices and samples never touch collection or the saved profile.
 internal sealed partial class GuideContent : StackPanel
@@ -754,14 +754,12 @@ internal sealed partial class GuideContent : StackPanel
             var window = Window.GetWindow(this);
             if (window == null || !(share ??= new()).Show(new WindowInteropHelper(window).Handle, catalog, ui)) issue.Text = ui.Text("windows.support.share_unavailable");
         });
-        // The donation platform by its own name, as on the Mac.
         WithGlyph(send, "square.and.arrow.up", ui.Text("support.share.action"));
-        var donate = Link("support.coffee.title", "donate"); WithGlyph(donate, "cup.and.saucer", "Buy Me a Coffee"); AutomationProperties.SetName(donate, "Buy Me a Coffee");
-        var coffeeActions = new List<Button> { donate };
+        var coffeeActions = new List<Button>();
         string? file = catalog.SupportCode;
         if (file != null && file == Path.GetFileName(file))
         {
-            string imageFile = Path.Combine(AppContext.BaseDirectory, "CodexPacerPortable_PacerCore.resources", file);
+            string imageFile = Path.Combine(AppContext.BaseDirectory, "HerdrPulsePortable_PacerCore.resources", file);
             if (File.Exists(imageFile))
             {
                 var button = Button(ui.Text("support.code.wechat"), "support.wechat", () => { if (code != null) code.IsOpen = !code.IsOpen; });
@@ -772,15 +770,19 @@ internal sealed partial class GuideContent : StackPanel
                 WindowRendering.Prepare(code); code.Opened += (_, _) => content.Focus();
             }
         }
-        // Three ways to help back side by side, their buttons pinned to the bottom so the cards line up.
+        // Ways to help back side by side, their buttons pinned to the bottom so the cards line up.
+        var cardList = new List<Border> {
+            SupportCard("support.star", "star.fill", Color.FromRgb(245, 173, 28), star),
+            SupportCard("support.share", "square.and.arrow.up", Color.FromRgb(51, 168, 115), send, copy)
+        };
+        if (coffeeActions.Count > 0)
+            cardList.Add(SupportCard("support.coffee", "cup.and.saucer", Color.FromRgb(158, 107, 69), coffeeActions.ToArray()));
         var cards = new Grid { Margin = new Thickness(0, 0, 0, 12) };
-        foreach (var (card, column) in new[] {
-            (SupportCard("support.star", "star.fill", Color.FromRgb(245, 173, 28), star), 0),
-            (SupportCard("support.share", "square.and.arrow.up", Color.FromRgb(51, 168, 115), send, copy), 2),
-            (SupportCard("support.coffee", "cup.and.saucer", Color.FromRgb(158, 107, 69), coffeeActions.ToArray()), 4) })
+        for (int index = 0; index < cardList.Count; index++)
         {
+            int column = index * 2;
             if (column > 0) cards.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(12) });
-            cards.ColumnDefinitions.Add(new ColumnDefinition()); Grid.SetColumn(card, column); cards.Children.Add(card);
+            cards.ColumnDefinitions.Add(new ColumnDefinition()); Grid.SetColumn(cardList[index], column); cards.Children.Add(cardList[index]);
         }
         Children.Add(cards);
         var feedbackTitle = Text(ui.Text("main.support.feedback"), 12, true); feedbackTitle.Margin = new Thickness(4, 10, 0, 8); feedbackTitle.SetResourceReference(TextBlock.ForegroundProperty, "SettingsSecondary");
@@ -822,7 +824,7 @@ internal sealed partial class GuideContent : StackPanel
         // Core's resources sit beside the engine, so the code was never found next to the app.
         string? image = file != null && file == Path.GetFileName(file)
             ? new[] { AppContext.BaseDirectory, Path.Combine(AppContext.BaseDirectory, "Engine") }
-                .Select(folder => Path.Combine(folder, "CodexPacerPortable_PacerCore.resources", file)).FirstOrDefault(File.Exists)
+                .Select(folder => Path.Combine(folder, "HerdrPulsePortable_PacerCore.resources", file)).FirstOrDefault(File.Exists)
             : null;
         if (image != null && File.Exists(image))
         {

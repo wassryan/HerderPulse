@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "CodexPacerIsland",
+    name: "HerdrPulse",
     defaultLocalization: "en",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "CodexPacerIsland", targets: ["PacerIsland"]),
+    products: [.executable(name: "HerdrPulse", targets: ["PacerIsland"]),
                .executable(name: "PacerRelaunch", targets: ["PacerRelaunch"])],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.0")

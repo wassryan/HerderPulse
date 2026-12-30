@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Core's ExpandedPanelLayout and ExpandedPanelOptions on the Windows side:
 // their size limits, and one choice changed at a time. The engine reads every

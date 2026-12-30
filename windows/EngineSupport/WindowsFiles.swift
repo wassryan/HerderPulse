@@ -23,7 +23,7 @@ enum WindowsFiles {
 
 /// Addresses only Pacer's own Credential Manager item.
 struct WindowsCredentialStore: PlatformCredentialStore {
-    private let name = Array("CodexPacer/DeepSeek/api-key".utf16) + [0]
+    private let name = Array("HerdrPulse/DeepSeek/api-key".utf16) + [0]
     func read() -> Data? {
         var bytes = [UInt8](repeating: 0, count: 2560)
         let count = pacer_read_credential(name, &bytes, bytes.count)
@@ -169,7 +169,7 @@ extension CompletionDismissalStore {
     public init(fileURL: URL) { self.init(fileURL: fileURL, files: WindowsRecoveringHistoryFiles(kind: .dismissals), preservesDamagedFile: true) }
     public static var applicationDefault: Self {
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacerIsland", isDirectory: true)
+            .appendingPathComponent("HerdrPulse", isDirectory: true)
         return Self(fileURL: directory.appendingPathComponent("completion-dismissals-v1.json"))
     }
 }

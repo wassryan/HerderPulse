@@ -6,7 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A credits module in the island, Overview or a quota cell: Core's dial, and
 /// its summary lines beside it when there is room. The ring is the month's

@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Uses the same native resolver as provider auto-detection. Metadata reads
 /// never start Harness or inspect its profile, account or task files.

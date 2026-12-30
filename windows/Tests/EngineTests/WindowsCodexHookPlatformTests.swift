@@ -8,7 +8,7 @@ import XCTest
 final class WindowsCodexHookPlatformTests: XCTestCase {
     func testExpectedBatchAndWrappedProgramUseThePinnedReporterRuntime() throws {
         let f = try EngineHookFixture(self)
-        let root = f.root.appendingPathComponent("CodexPacer/CodexProgressRuntime", isDirectory: true)
+        let root = f.root.appendingPathComponent("HerdrPulse/CodexProgressRuntime", isDirectory: true)
         let environment = ["LOCALAPPDATA": f.root.path]
         var platform = try XCTUnwrap(WindowsCodexHookRuntime.platform(root: root, environment: environment) as? WindowsCodexHookPlatform)
         platform.programData = f.platform.programData
@@ -117,7 +117,7 @@ final class WindowsCodexHookPlatformTests: XCTestCase {
             XCTAssertNotNil(try JSONSerialization.jsonObject(with: Data(row.utf8)) as? [String: Any], "every kept line is whole")
         }
         XCTAssertNil(WindowsCrashReport.diagnosticsDirectory(["PacerEngine.exe"]))
-        XCTAssertEqual(WindowsCrashReport.diagnosticsDirectory(["PacerEngine.exe", "--crash-log-directory", #"C:\Data\CodexPacer\CrashLogs"#])?.lastPathComponent,
+        XCTAssertEqual(WindowsCrashReport.diagnosticsDirectory(["PacerEngine.exe", "--crash-log-directory", #"C:\Data\HerdrPulse\CrashLogs"#])?.lastPathComponent,
                        "Diagnostics")
     }
 

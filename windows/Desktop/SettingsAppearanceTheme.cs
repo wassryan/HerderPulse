@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Appearance's Theme and Accent sections, as on the Mac: the window theme as
 /// three pictures, and Multicolor plus eight accent swatches like Apple's.

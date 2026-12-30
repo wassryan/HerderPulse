@@ -8,7 +8,7 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Media;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class AntigravityPresentationChecks
 {

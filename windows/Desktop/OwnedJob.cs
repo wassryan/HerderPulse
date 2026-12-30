@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// <summary>Closes only the engine and descendants created by this application.</summary>
 internal sealed class OwnedJob : IDisposable

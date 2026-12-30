@@ -105,9 +105,6 @@ enum PacerMain {
             return
         }
         let domain = Bundle.main.bundleIdentifier ?? ProcessInfo.processInfo.processName
-        if domain == ClaudeCloudProjectsPreference.releaseDomain && !arguments.contains("--demo") {
-            HerdrPulseMigration.run(defaults: defaults, directory: appData)
-        }
         let key = IslandModel.showsClaudeCloudProjectsKey
         if let cloudProjectsDefault, defaults.persistentDomain(forName: domain)?[key] == nil {
             defaults.set(cloudProjectsDefault, forKey: key)

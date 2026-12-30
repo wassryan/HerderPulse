@@ -4,7 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal readonly record struct MotionBounds(double X, double Y, double Width, double Height);
 internal enum MotionRest { Hidden, HiddenHover, Bar, Alert, Panel }

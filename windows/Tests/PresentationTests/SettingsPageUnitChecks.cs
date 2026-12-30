@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class SettingsPageUnitChecks
 {
@@ -29,11 +29,11 @@ internal static class SettingsPageUnitChecks
         }
         Check(!SettingsPagePolicy.OpenPricing("en", _ => throw new InvalidOperationException()), "A failed browser launch is reported");
 
-        var catalog = Catalog("https://github.com/wassryan/Herder-Pacer-Plugin");
+        var catalog = Catalog("https://github.com/wassryan/HerderPulse");
         var backend = new ShareBackend(); int created = 0;
         using var share = new SupportShareSession(() => { created++; return backend; });
         Check(!share.Show(IntPtr.Zero, catalog, UiText.For(false)) && created == 0, "Sharing requires a live owner before creating a system object");
-        foreach (string invalid in new[] { "", "http://github.com/wassryan/Herder-Pacer-Plugin", "https://github.com/other/private", "https://github.com/wassryan/Herder-Pacer-Plugin?task=private", "https://github.com/wassryan/Herder-Pacer-Plugin#private", "https://user@github.com/wassryan/Herder-Pacer-Plugin" })
+        foreach (string invalid in new[] { "", "http://github.com/wassryan/HerderPulse", "https://github.com/other/private", "https://github.com/wassryan/HerderPulse?task=private", "https://github.com/wassryan/HerderPulse#private", "https://user@github.com/wassryan/HerderPulse" })
             Check(!share.Show(new(7), Catalog(invalid), UiText.For(false)) && created == 0, "Untrusted or content-bearing links never reach the share backend");
         foreach (bool chinese in new[] { false, true })
         {

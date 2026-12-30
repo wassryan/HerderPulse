@@ -5,7 +5,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A component in a page's library, as on the Mac: clicking the tile only
 /// selects it, and the round button at its end adds or removes it without

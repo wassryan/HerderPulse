@@ -2,7 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class SettingsPalette
 {

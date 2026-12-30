@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sparkle_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = "wassryan/Herder-Pacer-Plugin"
+REPOSITORY = "wassryan/HerderPulse"
 NAMESPACE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 PACER_NAMESPACE = "urn:herdrpulse:windows-update"
 XML_LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -241,7 +241,7 @@ def checked(directory, architecture, name):
 
 
 def manifest(directory, version, build, commit, architecture):
-    name = f"CodexPacer-{version}-windows-{architecture}-manifest-{commit[:7]}.json"
+    name = f"HerdrPulse-{version}-windows-{architecture}-manifest-{commit[:7]}.json"
     if not (directory / architecture / name).exists():
         raise ValueError(f"The {architecture} artifact has no manifest for {commit[:7]}.")
     path, data, digest = checked(directory, architecture, name)
@@ -272,7 +272,7 @@ def published_bases(tools):
 
 def patch(directory, version, build, commit, architecture, manifest_digest, bases):
     """CI's patch installer, kept only when its base is the latest published build."""
-    stem = f"CodexPacer-{version}-windows-{architecture}-patch-{commit[:7]}"
+    stem = f"HerdrPulse-{version}-windows-{architecture}-patch-{commit[:7]}"
     if not (directory / architecture / (stem + ".exe")).exists():
         print(f"No {architecture} patch: CI had no published manifest to build one from.")
         return None
@@ -288,7 +288,7 @@ def patch(directory, version, build, commit, architecture, manifest_digest, base
 
 
 def installer(directory, version, build, commit, architecture):
-    name = f"CodexPacer-{version}-windows-{architecture}-setup-{commit[:7]}.exe"
+    name = f"HerdrPulse-{version}-windows-{architecture}-setup-{commit[:7]}.exe"
     path = directory / architecture / name
     if not path.exists():
         found = ", ".join(sorted(item.name for item in (directory / architecture).glob("*.exe"))) or "none"

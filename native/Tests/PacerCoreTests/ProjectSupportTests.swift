@@ -11,7 +11,7 @@ final class ProjectSupportTests: XCTestCase {
         XCTAssertEqual(ProjectSupport.star.host, "github.com")
         XCTAssertEqual(ProjectSupport.star.path, "/login")
         XCTAssertEqual(try query(ProjectSupport.star)["return_to"], ProjectSupport.repository.path)
-        XCTAssertEqual(ProjectSupport.repository.absoluteString, "https://github.com/wassryan/Herder-Pacer-Plugin")
+        XCTAssertEqual(ProjectSupport.repository.absoluteString, "https://github.com/wassryan/HerderPulse")
     }
 
     func testFeedbackOpensTheMatchingIssueForm() throws {
@@ -30,35 +30,9 @@ final class ProjectSupportTests: XCTestCase {
 
 
     func testOnlyQRCodesThatShipAreOffered() throws {
-        // A bundle remembers its folder's listing, so each case gets its own.
-        func bundle(holding names: [String]) throws -> Bundle {
-            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ProjectSupportTests." + UUID().uuidString)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
-            for name in names { try Data([0]).write(to: folder.appendingPathComponent(name)) }
-            return try XCTUnwrap(Bundle(url: folder))
-        }
-        XCTAssertEqual(ProjectSupport.codes(in: try bundle(holding: [])), [])
-
-        let codes = ProjectSupport.codes(in: try bundle(holding: ["support-wechat.png"]))
-        XCTAssertEqual(codes.map(\.titleKey), ["support.code.wechat"])
-        XCTAssertEqual(codes.first?.hintKey, "support.code.wechat_hint")
-        XCTAssertEqual(codes.first?.image.lastPathComponent, "support-wechat.png")
-
-        // The QQ group's code is not a coffee code, and it too needs its image.
-        XCTAssertNil(ProjectSupport.qqGroupCode(in: try bundle(holding: ["support-wechat.png"])))
-        let both = try bundle(holding: ["support-wechat.png", "support-qq-group.png"])
-        XCTAssertEqual(ProjectSupport.codes(in: both).map(\.titleKey), ["support.code.wechat"])
-        let qq = try XCTUnwrap(ProjectSupport.qqGroupCode(in: both))
-        XCTAssertEqual(qq.titleKey, "support.qq.code")
-        XCTAssertEqual(qq.hintKey, "support.qq.hint")
-        XCTAssertEqual(qq.image.lastPathComponent, "support-qq-group.png")
-    }
-
-    func testTheQQGroupShipsWithItsNumberAndCode() {
-        XCTAssertEqual(ProjectSupport.qqGroupNumber, "1131553244")
-        XCTAssertNotNil(ProjectSupport.qqGroupCode(), "The app bundles the group's QR code")
-        XCTAssertTrue(L10n.text("support.qq.number", ProjectSupport.qqGroupNumber).contains(ProjectSupport.qqGroupNumber))
+        XCTAssertEqual(ProjectSupport.codes(), [])
+        XCTAssertEqual(ProjectSupport.qqGroupNumber, "")
+        XCTAssertNil(ProjectSupport.qqGroupCode())
     }
 
     func testEveryLineOfThePageHasItsText() {

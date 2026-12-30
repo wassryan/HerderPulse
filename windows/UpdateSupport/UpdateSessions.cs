@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Each update uses DataRoot\Updates\<Guid N>: the verified installer, the
 // copied helper, its plan, the result and the installer log. Only those are

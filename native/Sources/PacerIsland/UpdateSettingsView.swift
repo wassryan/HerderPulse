@@ -208,11 +208,13 @@ struct UpdateFailurePanel: View {
                                detail: L10n.text("update.route.mirror_detail")) {
                     openButton(ProjectSupport.downloadMirror)
                 }
-                Divider()
-                UpdateRouteRow(symbol: "person.2", title: L10n.text("update.route.qq", ProjectSupport.qqGroupNumber),
-                               detail: L10n.text("update.route.qq_detail")) {
-                    QQCopyButton()
-                    if let code = ProjectSupport.qqGroupCode() { SupportCodeButton(code: code, expands: false) }
+                if !ProjectSupport.qqGroupNumber.isEmpty {
+                    Divider()
+                    UpdateRouteRow(symbol: "person.2", title: L10n.text("update.route.qq", ProjectSupport.qqGroupNumber),
+                                   detail: L10n.text("update.route.qq_detail")) {
+                        QQCopyButton()
+                        if let code = ProjectSupport.qqGroupCode() { SupportCodeButton(code: code, expands: false) }
+                    }
                 }
             }
             .padding(.horizontal, 12)

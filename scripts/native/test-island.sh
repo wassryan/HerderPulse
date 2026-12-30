@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 task_root="$(cd "$(dirname "$0")/../.." && pwd)"
-task_build="$(mktemp -d /private/tmp/codex-pacer-island-test.XXXXXX)"
+task_build="$(mktemp -d /private/tmp/herdrpulse-island-test.XXXXXX)"
 mkdir -p "$task_build/native"
 source "$task_root/scripts/native/swiftpm-environment.sh"
 rsync -a --exclude=.build --exclude=.swiftpm "$task_root/native/" "$task_build/native/"

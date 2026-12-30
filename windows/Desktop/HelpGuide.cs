@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed partial class GuideContent
 {

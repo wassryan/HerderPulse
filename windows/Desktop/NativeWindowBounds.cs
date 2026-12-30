@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class NativeWindowBounds
 {

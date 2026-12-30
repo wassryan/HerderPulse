@@ -9,7 +9,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// A module read by the shared local adapter, laid out like every module page:
 /// the header switch, Status (task monitoring, account, usage), Display

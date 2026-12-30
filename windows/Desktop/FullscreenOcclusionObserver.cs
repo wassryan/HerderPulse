@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // WinEvents and post-raise checks share one trailing dispatcher callback.
 internal sealed class FullscreenOcclusionObserver : IDisposable

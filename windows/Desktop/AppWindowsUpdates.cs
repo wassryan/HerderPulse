@@ -8,7 +8,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public partial class App
 {
@@ -150,7 +150,7 @@ public partial class App
         var window = new Window { Title = ui.Text("whats_new.window_title"), Width = 580, Height = 460,
             WindowStartupLocation = WindowStartupLocation.CenterScreen, FontFamily = PacerFonts.Interface };
         WindowRendering.Prepare(window); updateNotes = window;
-        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         var appearance = island?.AppearanceSource?.Current;
         SettingsPalette.Apply(window.Resources, demoDark ?? appearance?.Dark ?? false, true, appearance);
         window.SetResourceReference(Control.BackgroundProperty, "SettingsBackground");

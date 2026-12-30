@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Automation.Peers;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed class VisibleWindowAutomationPeer(Window owner) : WindowAutomationPeer(owner)
 {

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Win32.SafeHandles;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class UpdateFiles
 {
@@ -34,7 +34,7 @@ internal static class UpdateFiles
             }
             // Volume/system ancestors can have SYSTEM/TrustedInstaller owners.
             // Check the requested file and every existing Pacer-owned directory.
-            if (target || Path.GetFileName(current).StartsWith("CodexPacer", StringComparison.OrdinalIgnoreCase) ||
+            if (target || Path.GetFileName(current).StartsWith("HerdrPulse", StringComparison.OrdinalIgnoreCase) ||
                 Path.GetFileName(current) == "Updates")
             {
                 var owner = (attrs & FileAttributes.Directory) != 0

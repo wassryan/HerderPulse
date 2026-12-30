@@ -5,7 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed class SettingsScrollBar : ScrollBar
 {

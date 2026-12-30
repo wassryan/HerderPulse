@@ -4,7 +4,7 @@ import XCTest
 
 final class UpdateFlowTests: XCTestCase {
     private let release = UpdateFlow.Release(version: "4.3.1", build: "79",
-        notes: URL(string: "https://github.com/wassryan/Herder-Pacer-Plugin/releases/tag/v4.3.1"))
+        notes: URL(string: "https://github.com/wassryan/HerderPulse/releases/tag/v4.3.1"))
 
     func testScheduledCheckRemembersTheVersionAndEndsTheSessionQuietly() {
         var flow = UpdateFlow()

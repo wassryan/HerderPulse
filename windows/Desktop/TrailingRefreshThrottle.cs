@@ -1,6 +1,6 @@
 using System;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Keep one trailing refresh at the next allowed deadline. New events do not
 // postpone that deadline, so a continuous event stream cannot starve refresh.

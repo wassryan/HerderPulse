@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class ProviderWebStartupChecks
 {

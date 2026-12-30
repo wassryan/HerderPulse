@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal readonly record struct KernelReading(TimeSpan Duration, double Fraction);
 

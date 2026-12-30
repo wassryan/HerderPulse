@@ -11,7 +11,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media.Effects;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Settings → Collaboration, as on the Mac: the pairs first, one card each with
 /// its switch; then the selected pair's settings, the basic ones and the

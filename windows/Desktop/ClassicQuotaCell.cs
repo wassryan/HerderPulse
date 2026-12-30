@@ -4,7 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The original 88-point ring, caption and visible second-period summary.
 /// Slot choice and all readings come from the common Swift projection.

@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using System.Windows;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class NotificationActivationWindowChecks
 {

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // Installed on the presentation runner's STA and on each fixture's STA before it shows a window.
 internal sealed class PresentationTestDisplay

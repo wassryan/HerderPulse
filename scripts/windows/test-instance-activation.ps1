@@ -1,6 +1,6 @@
 param([string]$Application = '', [string]$OutputDirectory = '', [switch]$SelfContained)
 . (Join-Path $PSScriptRoot 'environment.ps1')
-if (!$Application) { $Application = Join-Path $taskRoot 'windows/Desktop/bin/Debug/net10.0-windows/CodexPacer.exe' }
+if (!$Application) { $Application = Join-Path $taskRoot 'windows/Desktop/bin/Debug/net10.0-windows/HerdrPulse.exe' }
 $taskApplication = [IO.Path]::GetFullPath($Application)
 if (!(Test-Path -LiteralPath $taskApplication -PathType Leaf)) { throw 'Build the desktop before testing its instance activation.' }
 $taskOutput = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $taskRoot 'output/windows/instance-activation' }
@@ -39,7 +39,7 @@ foreach ($taskLanguage in @('en','zh-Hans')) {
             for ($taskAttempt=0; $taskAttempt -lt 100; $taskAttempt++) {
                 if ($taskFirst.HasExited) { throw 'The first instance exited before accepting activation.' }
                 $taskMutex=$null
-                try { $taskMutex=[Threading.Mutex]::OpenExisting('Local\CodexPacer.Windows.QA.' + $taskScope.ToString('N')); $taskReady=$true }
+                try { $taskMutex=[Threading.Mutex]::OpenExisting('Local\HerdrPulse.Windows.QA.' + $taskScope.ToString('N')); $taskReady=$true }
                 catch [Threading.WaitHandleCannotBeOpenedException] { }
                 finally { if($taskMutex){$taskMutex.Dispose()} }
                 if($taskReady){break}; Start-Sleep -Milliseconds 30

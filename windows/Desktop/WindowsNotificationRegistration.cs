@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record NotificationRegistration(string MappingKey, string AppKey, string ClassKey, string AppId, string Activator, string Command)
 {

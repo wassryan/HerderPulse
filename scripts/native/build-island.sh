@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 task_root="$(cd "$(dirname "$0")/../.." && pwd)"
-task_build="$(mktemp -d /private/tmp/codex-pacer-build.XXXXXX)"
+task_build="$(mktemp -d /private/tmp/herdrpulse-build.XXXXXX)"
 task_app="${1:-$task_build/HerdrPulse.app}"
 task_identity="${2:--}"
 mkdir -p "$task_build/native" "$task_app/Contents/MacOS" "$task_app/Contents/Resources" "$task_app/Contents/Frameworks"
@@ -29,16 +29,16 @@ if [[ "$task_universal" == 1 ]]; then
     swift build "${task_x86_64_flags[@]}"
     task_arm64_bin="$(swift build "${task_arm64_flags[@]}" --show-bin-path)"
     task_x86_64_bin="$(swift build "${task_x86_64_flags[@]}" --show-bin-path)"
-    lipo -create "$task_arm64_bin/CodexPacerIsland" "$task_x86_64_bin/CodexPacerIsland" -output "$task_app/Contents/MacOS/HerdrPulse"
+    lipo -create "$task_arm64_bin/HerdrPulse" "$task_x86_64_bin/HerdrPulse" -output "$task_app/Contents/MacOS/HerdrPulse"
     lipo -create "$task_arm64_bin/PacerRelaunch" "$task_x86_64_bin/PacerRelaunch" -output "$task_app/Contents/MacOS/PacerRelaunch"
     task_bin="$task_arm64_bin"
 else
     swift build "${task_flags[@]}"
     task_bin="$(swift build "${task_flags[@]}" --show-bin-path)"
-    cp -X "$task_bin/CodexPacerIsland" "$task_app/Contents/MacOS/HerdrPulse"
+    cp -X "$task_bin/HerdrPulse" "$task_app/Contents/MacOS/HerdrPulse"
     cp -X "$task_bin/PacerRelaunch" "$task_app/Contents/MacOS/PacerRelaunch"
 fi
-ditto --norsrc --noextattr "$task_bin/CodexPacerIsland_PacerCore.bundle" "$task_app/Contents/Resources/CodexPacerIsland_PacerCore.bundle"
+ditto --norsrc --noextattr "$task_bin/HerdrPulse_PacerCore.bundle" "$task_app/Contents/Resources/HerdrPulse_PacerCore.bundle"
 cp -X "$task_root/native/Resources/HerdrPulse.icns" "$task_app/Contents/Resources/HerdrPulse.icns"
 cp -X "$task_root/native/Resources/Sparkle-LICENSE.txt" "$task_app/Contents/Resources/Sparkle-LICENSE.txt"
 cp -X "$task_root/native/Sources/CZstd/LICENSE" "$task_app/Contents/Resources/Zstandard-LICENSE.txt"
@@ -51,7 +51,7 @@ if [[ "$task_universal" == 1 ]]; then
         done
     done
 fi
-task_resources="$task_app/Contents/Resources/CodexPacerIsland_PacerCore.bundle"
+task_resources="$task_app/Contents/Resources/HerdrPulse_PacerCore.bundle"
 if [[ -d "$task_resources/Contents/Resources" ]]; then
     task_resources="$task_resources/Contents/Resources"
 fi

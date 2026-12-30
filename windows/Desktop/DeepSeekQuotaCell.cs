@@ -4,7 +4,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The time dial keeps its original 88/104-point face, provider caption,
 /// stale marker and doubled-price chip in both dashboard styles.

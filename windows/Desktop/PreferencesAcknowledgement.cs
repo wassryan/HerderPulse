@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // This query confirms the complete edit without restarting any collector.
 internal static class PreferencesAcknowledgement

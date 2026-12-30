@@ -14,7 +14,7 @@ using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Web.WebView2.Core;
 
 internal static class ClaudeConnectionChecks

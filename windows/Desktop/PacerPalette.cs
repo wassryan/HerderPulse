@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The island's inks. Light Liquid Glass turns the whole island light, so the
 /// neutral inks, the services' shades and the overlays switch to their light

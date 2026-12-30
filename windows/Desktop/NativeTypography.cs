@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 internal static class NativeTypography
 {
     internal static double RateUnitWidth => Measure("t/s", 9);

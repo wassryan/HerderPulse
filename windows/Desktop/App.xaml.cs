@@ -12,7 +12,7 @@ using System.Windows;
 using Microsoft.Win32;
 using Forms = System.Windows.Forms;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public partial class App : Application
 {
@@ -175,7 +175,7 @@ public partial class App : Application
         if (activationDelayIndex >= 0 && (activationQa == null || capture < 0 || activationDelayIndex + 1 >= e.Args.Length ||
             !int.TryParse(e.Args[activationDelayIndex + 1], out activationStartupDelay) || activationStartupDelay is < 0 or > 5000))
             throw new ArgumentException("Startup delays require an isolated first-instance capture and at most five seconds.");
-        string instanceName = "Local\\CodexPacer.Windows" + (activationQa is Guid fixtureScope ? ".QA." + fixtureScope.ToString("N") : capture >= 0 ? ".Preview." + Environment.ProcessId : "");
+        string instanceName = "Local\\HerdrPulse.Windows" + (activationQa is Guid fixtureScope ? ".QA." + fixtureScope.ToString("N") : capture >= 0 ? ".Preview." + Environment.ProcessId : "");
         instance = new Mutex(true, instanceName, out bool created);
         if (!created)
         {

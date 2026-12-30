@@ -47,7 +47,7 @@ def verify(path, architecture, required_native=False):
 
 
 def check(root, architecture):
-    native = ["CodexPacer.exe", "PacerCompositionBackdrop.dll", "Engine/PacerEngine.exe",
+    native = ["HerdrPulse.exe", "PacerCompositionBackdrop.dll", "Engine/PacerEngine.exe",
               "Engine/PacerWindowsBridge.dll", "Engine/PacerInstallerHooks.exe", "Maintenance/PacerMaintenance.exe",
               "Engine/Python/python.exe", "Engine/Python/python3.dll", "Engine/Python/python314.dll"]
     for name in native:

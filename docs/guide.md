@@ -176,7 +176,7 @@ Click the gear in the expanded island to open the main window.
 | **General** | Open at Login, the Dock icon, language and **Hide Project Names** for screen sharing. |
 | **Help & Updates** | Updates, What's New and help. |
 
-Changes apply right away. On Mac, choose **View Latest Release** to download updates from [HerdrPulse on GitHub](https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest). Windows still uses **Update and Restart**.
+Changes apply right away. On Mac, choose **View Latest Release** to download updates from [HerdrPulse on GitHub](https://github.com/wassryan/HerderPulse/releases/latest). Windows still uses **Update and Restart**.
 
 ## Privacy
 
@@ -194,9 +194,9 @@ Changes apply right away. On Mac, choose **View Latest Release** to download upd
 - **An SSH host is disconnected.** Check that you can connect with `ssh <host>` without typing a password, then click **Retry** on the **Remote** page.
 - **Settings says Claude's TPS is estimated.** Your own or your organization's telemetry settings already use the same Claude Code feature HerdrPulse needs, so HerdrPulse kept them as they are. Speeds are estimated but still update while a task runs. If those settings go away, HerdrPulse switches back on its own.
 - **Speeds look high right after HerdrPulse starts.** The first reading can include earlier output. It settles within a moment.
-- **On Windows, tasks stop updating and HerdrPulse asks you to reopen it.** Reopen HerdrPulse. Please also [open an issue](https://github.com/wassryan/Herder-Pacer-Plugin/issues) and attach the newest file from `%LOCALAPPDATA%\CodexPacer\CrashLogs`. It holds no task content.
+- **On Windows, tasks stop updating and HerdrPulse asks you to reopen it.** Reopen HerdrPulse. Please also [open an issue](https://github.com/wassryan/HerderPulse/issues) and attach the newest file from `%LOCALAPPDATA%\HerdrPulse\CrashLogs`. It holds no task content.
 - **Windows says the installer is unrecognized.** Choose **More info → Run anyway**. The installer isn't code signed yet.
-- **Something else.** [Open an issue](https://github.com/wassryan/Herder-Pacer-Plugin/issues) with your HerdrPulse and system versions and the steps to reproduce. Hide private task titles and account details in screenshots.
+- **Something else.** [Open an issue](https://github.com/wassryan/HerderPulse/issues) with your HerdrPulse and system versions and the steps to reproduce. Hide private task titles and account details in screenshots.
 
 ## Uninstall
 

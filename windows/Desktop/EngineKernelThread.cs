@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal interface IEngineKernelThread : IDisposable
 {

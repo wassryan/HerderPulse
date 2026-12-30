@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Native callbacks may arrive before initialization or while quitting. Keep
 /// the fixed action routes and readiness/lifetime checks in one place.

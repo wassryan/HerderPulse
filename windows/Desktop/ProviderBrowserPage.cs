@@ -9,7 +9,7 @@ using System.Windows;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// One controller in Pacer's own profile. Reader documents contain no site scripts.
 internal class ProviderBrowserPage : IDisposable

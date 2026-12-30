@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The small floating guide beside Codex while the user allows Pacer's hooks:
 /// the clicks on Codex's Hooks page, drawn as they look there, and the shorter

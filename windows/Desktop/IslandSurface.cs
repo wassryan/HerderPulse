@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The island's material and its edge, chosen in Appearance: black, dark or
 /// light Liquid Glass, or graphite. A fine rim follows the free edges only,

@@ -25,7 +25,7 @@ final class WindowsDurableSocket: DurableCatalogSocket, @unchecked Sendable {
     }
 
     init(target: WindowsHTTPStream.Target, headers: [(name: String, value: String)] = [],
-         agent: String = "CodexPacer", route: WindowsHTTPProxy.Route = .winHTTP(nil)) throws {
+         agent: String = "HerdrPulse", route: WindowsHTTPProxy.Route = .winHTTP(nil)) throws {
         guard let stream = WindowsHTTPStream() else { throw WindowsHTTPStream.Failure.failed }
         self.stream = stream; self.target = target; self.headers = headers; self.agent = agent; self.route = route
     }

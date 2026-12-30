@@ -13,16 +13,16 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'A source commit is required.' }
     $taskDirty = [bool](& git status --porcelain)
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')
-    $taskName = 'CodexPacer-' + $taskVersion.version + '-windows-' + $Architecture + '-preview-' + $taskCommit.Substring(0,7)
+    $taskName = 'HerdrPulse-' + $taskVersion.version + '-windows-' + $Architecture + '-preview-' + $taskCommit.Substring(0,7)
     if ($taskDirty) { $taskName += '-worktree' }
     $taskOutput = Join-Path $taskRoot 'output/windows'
     $taskStaging = Join-Path $taskOutput ('preview-staging/' + [Guid]::NewGuid().ToString('N'))
-    $taskApplication = Join-Path $taskStaging 'CodexPacer'
+    $taskApplication = Join-Path $taskStaging 'HerdrPulse'
     New-Item -ItemType Directory -Path $taskApplication -Force | Out-Null
     dotnet publish windows/Desktop/Pacer.Windows.csproj --configuration Release --runtime $taskArchitecture.RuntimeIdentifier --self-contained true --output $taskApplication -warnaserror "-p:PacerArchitecture=$Architecture" "-p:Version=$($taskVersion.version)" "-p:FileVersion=$($taskVersion.version).$($taskVersion.build)"
     if ($LASTEXITCODE -ne 0) { throw 'The self-contained desktop publish failed.' }
     $taskDesktop = Join-Path $taskRoot ('windows/Desktop/bin/Release/net10.0-windows' + $taskArchitecture.DesktopSuffix)
-    foreach ($taskBundle in @('Engine','Maintenance','CodexPacerPortable_PacerCore.resources')) {
+    foreach ($taskBundle in @('Engine','Maintenance','HerdrPulsePortable_PacerCore.resources')) {
         $taskSource = Join-Path $taskDesktop $taskBundle
         if (!(Test-Path -LiteralPath $taskSource -PathType Container)) { throw ('Missing runtime bundle: ' + $taskBundle) }
         Copy-Item -LiteralPath $taskSource -Destination $taskApplication -Recurse
@@ -39,7 +39,7 @@ try {
     New-Item -ItemType Directory -Path $taskLicenses -Force | Out-Null
     Get-ChildItem -LiteralPath (Join-Path $taskRoot 'windows/ThirdParty/Swift') -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $taskLicenses }
     Copy-Item -LiteralPath (Join-Path $taskRoot 'native/Sources/CZstd/LICENSE') -Destination (Join-Path $taskApplication 'Licenses/Zstd-LICENSE.txt')
-    $taskRuntimeConfig = Get-Content -LiteralPath (Join-Path $taskApplication 'CodexPacer.runtimeconfig.json') -Raw | ConvertFrom-Json
+    $taskRuntimeConfig = Get-Content -LiteralPath (Join-Path $taskApplication 'HerdrPulse.runtimeconfig.json') -Raw | ConvertFrom-Json
     $taskFrameworks = @($taskRuntimeConfig.runtimeOptions.includedFrameworks)
     if ($taskFrameworks.Count -lt 2) { throw 'The preview must include both .NET and Windows Desktop runtimes.' }
     foreach ($taskFramework in $taskFrameworks) {

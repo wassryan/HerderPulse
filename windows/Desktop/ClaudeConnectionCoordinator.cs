@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Threading;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Owns only Claude's private profile. Cookie values are ephemeral input to the
 /// original read-only quota client, never UI readings or persisted settings.

@@ -10,7 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Overview and History, as on the Mac. Overview shows what needs the user, a
 /// card per service with the island's own quota view, then the island's task

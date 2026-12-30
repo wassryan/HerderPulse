@@ -606,7 +606,7 @@ stream_max_retries = 0
         app = None
         if args.client == "app-server":
             app = processes.enter_context(Lines([exe, "app-server"], work, env))
-            app.rpc("initialize", {"clientInfo": {"name": "pacer_progress_fixture", "version": "1"}})
+            app.rpc("initialize", {"clientInfo": {"name": "herdrpulse_progress_fixture", "version": "1"}})
             app.send({"method": "initialized"})
         engine = None
         if args.mac_app:
@@ -661,7 +661,7 @@ def installer_fixture(engine, codex):
     scope = uuid.UUID(identity["qaScope"]).hex
     if not app.parent.parent.name.startswith("pacer-install-check-"):
         raise RuntimeError("The reporter fixture requires an isolated QA installation")
-    data = app.parent / ("CodexPacer-QA-" + scope)
+    data = app.parent / ("HerdrPulse-QA-" + scope)
     runtime = data / "CodexProgressRuntime"
     for name in ("codex", "Codex secondary profile"):
         profile = data / name

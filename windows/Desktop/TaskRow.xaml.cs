@@ -9,7 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Collections.Generic;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public partial class TaskRow : Button
 {

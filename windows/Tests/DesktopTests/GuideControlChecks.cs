@@ -1,5 +1,5 @@
 using System.Text.Json;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class GuideControlChecks
 {

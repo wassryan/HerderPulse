@@ -9,7 +9,7 @@ using System.Security;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record DesktopApplication(string Provider, string Name, string Family, string AppId, string? Executable = null);
 internal sealed class WindowsDesktopApplications

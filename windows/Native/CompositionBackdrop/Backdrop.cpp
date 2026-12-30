@@ -34,7 +34,7 @@ using namespace winrt::Windows::UI::Composition::Desktop;
 namespace {
 constexpr UINT RemovedMessage = WM_APP + 417;
 constexpr UINT RestoreMessage = WM_APP + 418;
-constexpr wchar_t WindowClass[] = L"CodexPacer.CompositionSurface.v1";
+constexpr wchar_t WindowClass[] = L"HerdrPulse.CompositionSurface.v1";
 // HostBackdropBrush has no dark-material wash of its own. Keep the lightest
 // wallpaper dark enough for Pacer's existing secondary text.
 constexpr float TintOpacity = .72f;

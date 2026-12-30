@@ -70,7 +70,7 @@ import sys
 english, chinese, combined = map(Path, sys.argv[1:4])
 version, mode, windows, dmg = sys.argv[4:8]
 # Lead with one file per platform; everything else on the Release feeds in-app updates.
-link = f'https://github.com/wassryan/Herder-Pacer-Plugin/releases/download/v{version}/'
+link = f'https://github.com/wassryan/HerderPulse/releases/download/v{version}/'
 rows = [('macOS 14+ (Apple silicon / Intel)', dmg)]
 if windows != '0':
     rows += [(f'Windows {arch}', f'HerdrPulse-{version}-windows-{arch.lower()}-setup.exe') for arch in ('x64', 'ARM64')]
@@ -87,7 +87,7 @@ body += '\n## English\n\n' + english.read_text() + '\n## 简体中文\n\n' + chi
 if mode == 'unsigned':
     # Notarized builds open normally; only ad-hoc builds need the Open Anyway walkthrough.
     body += ('\n[First-launch help / 首次打开帮助 (Apple)](https://support.apple.com/102445)\n\n'
-        + f'![Privacy & Security / 隐私与安全](https://raw.githubusercontent.com/wassryan/Herder-Pacer-Plugin/v{version}/docs/assets/macos-open-anyway.png)\n')
+        + f'![Privacy & Security / 隐私与安全](https://raw.githubusercontent.com/wassryan/HerderPulse/v{version}/docs/assets/macos-open-anyway.png)\n')
 combined.write_text(body)
 PY
 gh release create "$task_tag" "$task_dmg" "$task_output/appcast.xml" ${task_windows[@]+"${task_windows[@]}"} --verify-tag --draft \

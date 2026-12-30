@@ -6,7 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The original Codex-only multi-bucket bars, including nonstandard windows.
 internal sealed class LegacyQuotaView : StackPanel

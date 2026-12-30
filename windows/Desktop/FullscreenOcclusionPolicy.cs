@@ -1,6 +1,6 @@
 using System;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal readonly record struct ScreenRectangle(int Left, int Top, int Right, int Bottom)
 {

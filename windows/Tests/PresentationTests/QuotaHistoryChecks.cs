@@ -13,7 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class QuotaHistoryChecks
 {
@@ -34,7 +34,7 @@ internal static class QuotaHistoryChecks
         var surface = new Border { Width = 529, Background = dark ? Brushes.Black : Brushes.White, Child = history };
         var window = new Window { Content = surface, SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None,
             ShowActivated = false, ShowInTaskbar = false, IsHitTestVisible = false };
-        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/CodexPacer;component/SettingsStyles.xaml", UriKind.Relative) });
+        window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/HerdrPulse;component/SettingsStyles.xaml", UriKind.Relative) });
         SettingsPalette.Apply(window.Resources, dark, true); history.Update(data);
         try
         {

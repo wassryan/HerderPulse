@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record GuideItem(string Symbol, string Title, string Detail, string? Control);
 internal sealed record GuideRelease(string Version, string Title, IReadOnlyList<GuideItem> Items);
@@ -64,7 +64,7 @@ internal static class GuideLinks
         if (action is not ("repository" or "star" or "feature" or "bug" or "donate" or "manual" or "issues" or "releaseNotes")
             || !catalog.Links.TryGetValue(action, out string? text) || !Uri.TryCreate(text, UriKind.Absolute, out var uri)
             || uri.Scheme != "https" || uri.UserInfo.Length != 0 || uri.Port != 443
-            || (uri.Host != "github.com" && uri.Host != "buymeacoffee.com")) return false;
+            || uri.Host != "github.com") return false;
         try
         {
             if (launch != null) return launch(uri);

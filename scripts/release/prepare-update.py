@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 import sparkle_key
 
-REPOSITORY = "wassryan/Herder-Pacer-Plugin"
+REPOSITORY = "wassryan/HerderPulse"
 KEY_ACCOUNT = "com.wassryan.herdrpulse"
 NAMESPACE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 XML_LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"

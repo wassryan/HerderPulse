@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 public sealed class RevealHost : Grid
 {

@@ -6,7 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The original local-day pricing strip. The engine chooses the day's
 /// intervals; the host uses their fractions without calculating prices.

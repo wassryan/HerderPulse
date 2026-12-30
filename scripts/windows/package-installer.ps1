@@ -42,9 +42,9 @@ $taskInfo.files = @(Get-ChildItem -LiteralPath $taskPayload -File -Recurse | Whe
     @{ path=[IO.Path]::GetRelativePath($taskPayload, $_.FullName).Replace([char]92,[char]47); sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
 })
 [IO.File]::WriteAllText($taskInfoFile, ($taskInfo | ConvertTo-Json -Depth 12), [Text.UTF8Encoding]::new($false))
-$taskName = 'CodexPacer-' + $taskVersion.version + '-windows-' + $Architecture + '-setup-' + $taskInfo.sourceCommit.Substring(0,7)
+$taskName = 'HerdrPulse-' + $taskVersion.version + '-windows-' + $Architecture + '-setup-' + $taskInfo.sourceCommit.Substring(0,7)
 if ($taskInfo.sourceDirty) { $taskName += '-worktree' }
-$taskAppId = 'CodexPacer.Windows'; $taskAppName = 'Codex Pacer'
+$taskAppId = 'HerdrPulse.Windows'; $taskAppName = 'HerdrPulse'
 if ($taskScope -ne 'default') {
     $taskName += '-qa-' + $taskScope
     $taskAppId += '.QA.' + $taskScope
@@ -76,7 +76,7 @@ function Invoke-PacerInno([string]$Source, [string]$Name, [string]$Log, [string[
         ('/DPacerVersion=' + $taskVersion.version), ('/DPacerFileVersion=' + $taskVersion.version + '.' + $taskVersion.build),
         ('/DPacerScope=' + $taskScope), ('/DPacerAppId=' + $taskAppId), ('/DPacerAppName=' + $taskAppName),
         ('/DArtifactName=' + $Name), ('/DPacerArchitecture=' + $Architecture), ('/DPacerCompression=' + $Compression)
-    ) + $Extra + @((Join-Path $taskRoot 'windows/Installer/CodexPacer.iss'))) { $taskStart.ArgumentList.Add($taskArgument) }
+    ) + $Extra + @((Join-Path $taskRoot 'windows/Installer/HerdrPulse.iss'))) { $taskStart.ArgumentList.Add($taskArgument) }
     $taskCompiler = [Diagnostics.Process]::Start($taskStart)
     try {
         $taskCompilerOut = $taskCompiler.StandardOutput.ReadToEndAsync()

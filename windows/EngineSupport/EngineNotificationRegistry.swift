@@ -15,7 +15,7 @@ struct EngineNotificationRegistry {
         let files: any PlatformFileSystem
         static var applicationDefault: Self {
             .init(url: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-                .appendingPathComponent("CodexPacer/Notifications/actions-v1.json"), files: WindowsFileSystem())
+                .appendingPathComponent("HerdrPulse/Notifications/actions-v1.json"), files: WindowsFileSystem())
         }
     }
     private(set) var records: [Record]

@@ -167,7 +167,7 @@ def flock(fd, kind):
     # sessions. The bounded kernel wait consumes no polling CPU.
     identity = (str(info.volume) + ':' + str(info.index_high) + ':' + str(info.index_low)).encode()
     identity += ctypes.string_at(owners[0][1], sid_length(owners[0][1]))
-    handle = create_mutex(None, False, 'Global\\CodexPacer.ClaudeHook.v1.' + hashlib.sha256(identity).hexdigest())
+    handle = create_mutex(None, False, 'Global\\HerdrPulse.ClaudeHook.v1.' + hashlib.sha256(identity).hexdigest())
     if not handle:
         raise OSError('lock unavailable')
     result = wait(handle, 2000)

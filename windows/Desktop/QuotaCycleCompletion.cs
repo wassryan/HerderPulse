@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 // The next hold is ready only after the finite clocks have been removed.
 internal sealed class QuotaCycleCompletion

@@ -7,7 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Ephemeral input to the original read-only client. Never a preference, history entry or snapshot.
 internal sealed class ClaudeWebSessionValue(string cookieHeader, string sessionHash, string? organizationID, string? userAgent)

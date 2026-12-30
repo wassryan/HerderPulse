@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// The collapsed bar's status words after they slide in: a finished slide and
 /// an interrupted one both leave the words at their resting place, opaque and

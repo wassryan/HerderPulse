@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The original classic row: shared slots decide provider/period ordering;
 /// per-provider recovery follows its own summary, or the single-provider row.

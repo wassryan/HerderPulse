@@ -1,5 +1,5 @@
 using System.Text.Json;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Win32;
 
 internal static class InstallationServiceChecks
@@ -130,12 +130,12 @@ internal static class InstallationServiceChecks
                 string path = Path.Combine(identity.Root, relative.Replace('/', Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text);
             }
-            Write("CodexPacer.exe", "synthetic executable"); Write("Same.dll", "same"); Write("Changed.dll", "old");
+            Write("HerdrPulse.exe", "synthetic executable"); Write("Same.dll", "same"); Write("Changed.dll", "old");
             string installed = Path.Combine(identity.Root, "build-info.json");
-            File.WriteAllText(installed, JsonSerializer.Serialize(new { schemaVersion = 1, files = new[] { Entry("CodexPacer.exe", "synthetic executable"), Entry("Same.dll", "same"), Entry("Changed.dll", "old") } }));
+            File.WriteAllText(installed, JsonSerializer.Serialize(new { schemaVersion = 1, files = new[] { Entry("HerdrPulse.exe", "synthetic executable"), Entry("Same.dll", "same"), Entry("Changed.dll", "old") } }));
             string temporary = Path.Combine(fixture, "setup temp"); Directory.CreateDirectory(temporary);
             File.WriteAllText(Path.Combine(temporary, "build-info.json"), JsonSerializer.Serialize(new { schemaVersion = 1, files = new[]
-                { Entry("CodexPacer.exe", "synthetic executable"), Entry("Same.dll", "same"), Entry("Changed.dll", "new"), Entry("Added/new.txt", "added") } }));
+                { Entry("HerdrPulse.exe", "synthetic executable"), Entry("Same.dll", "same"), Entry("Changed.dll", "new"), Entry("Added/new.txt", "added") } }));
             string patch = Path.Combine(temporary, WindowsInstallationOperations.PatchFile);
             // The same camelCase shape package-installer.ps1 writes.
             File.WriteAllText(patch, JsonSerializer.Serialize(new { schemaVersion = 1, baseBuild = "1.2.3.4",
@@ -165,7 +165,7 @@ internal static class InstallationServiceChecks
     }
     private static void NotificationOwnership()
     {
-        const string executable = @"C:\synthetic test\Pacer\CodexPacer.exe";
+        const string executable = @"C:\synthetic test\Pacer\HerdrPulse.exe";
         var store = new StartupRegistrationChecks.Store();
         Check(NotificationRegistration.Find(executable, store) == null && store.Snapshot().Count == 0,
             "Uninstall of an app without notifications must not create a new SDK registration");
@@ -201,14 +201,14 @@ internal static class InstallationServiceChecks
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text); return path;
             }
             static object Entry(string path, string text) => new { path, sha256 = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text))) };
-            string kept = Write("CodexPacer.dll", "same"), old = Write("WinSparkle.dll", "old"), changed = Write("de/Edited.resources.dll", "original"), notice = Write("Licenses/Old/notice.txt", "notice");
-            File.WriteAllText(changed, "edited after install"); Write("CodexPacer.exe", "synthetic executable");
+            string kept = Write("HerdrPulse.dll", "same"), old = Write("WinSparkle.dll", "old"), changed = Write("de/Edited.resources.dll", "original"), notice = Write("Licenses/Old/notice.txt", "notice");
+            File.WriteAllText(changed, "edited after install"); Write("HerdrPulse.exe", "synthetic executable");
             string outside = Path.Combine(fixture, "outside.txt"); File.WriteAllText(outside, "outside");
             File.WriteAllText(Path.Combine(identity.Root, "build-info.json"), JsonSerializer.Serialize(new { schemaVersion = 1, files = new[]
-                { Entry("CodexPacer.dll", "same"), Entry("WinSparkle.dll", "old"), Entry("de/Edited.resources.dll", "original"), Entry("Licenses/Old/notice.txt", "notice"), Entry("../outside.txt", "outside") } }));
+                { Entry("HerdrPulse.dll", "same"), Entry("WinSparkle.dll", "old"), Entry("de/Edited.resources.dll", "original"), Entry("Licenses/Old/notice.txt", "notice"), Entry("../outside.txt", "outside") } }));
             string temporary = Path.Combine(fixture, "setup temp"); Directory.CreateDirectory(temporary);
             string payload = Path.Combine(temporary, "build-info.json");
-            File.WriteAllText(payload, JsonSerializer.Serialize(new { schemaVersion = 1, files = new[] { Entry("CodexPacer.dll", "same") } }));
+            File.WriteAllText(payload, JsonSerializer.Serialize(new { schemaVersion = 1, files = new[] { Entry("HerdrPulse.dll", "same") } }));
             var operations = new WindowsInstallationOperations(identity, new StartupRegistrationChecks.Store(), new Links());
             operations.PrepareAsync(payload, CancellationToken.None).GetAwaiter().GetResult();
             string list = Path.Combine(temporary, WindowsInstallationOperations.StaleList);

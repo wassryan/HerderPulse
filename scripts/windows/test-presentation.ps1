@@ -13,7 +13,7 @@ try {
     dotnet build windows/Tests/PresentationTests/Pacer.PresentationTests.csproj --configuration $Configuration -warnaserror "-p:Version=$($taskVersion.version)" "-p:FileVersion=$($taskVersion.version).$($taskVersion.build)"
     if ($LASTEXITCODE -ne 0) { throw 'Presentation test build failed.' }
     $taskOutput = Join-Path $taskRoot 'output/windows/presentation'
-    $taskDesktop = Join-Path $taskRoot ('windows/Desktop/bin/' + $Configuration + '/net10.0-windows/CodexPacer.exe')
+    $taskDesktop = Join-Path $taskRoot ('windows/Desktop/bin/' + $Configuration + '/net10.0-windows/HerdrPulse.exe')
     $taskDisplayArgs = @()
     if ($Display) { $taskDisplayArgs = @($Display) }
     if ($Display -eq 'virtual') {

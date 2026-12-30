@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Media.Animation;
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 // Finite WPF badge tracks; they do not depend on captured animation samples.
 internal static class NativeBadgeCurves
 {

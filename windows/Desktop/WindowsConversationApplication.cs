@@ -11,7 +11,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Protocol launches target the registered provider package, rather than an
 /// arbitrary default handler. Host capabilities stay inside the engine.

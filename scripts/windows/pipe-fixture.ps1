@@ -4,7 +4,7 @@ function Get-DesktopPipeFixture {
     $taskPipeExe = Join-Path $taskPipeOutput 'Pacer.DesktopPipeFixture.exe'
     $taskPipeReceipt = Join-Path $taskPipeOutput 'source.sha256'
     $taskPipeHash = (Get-FileHash -LiteralPath (Join-Path $taskPipeSource 'DesktopPipe.csproj')).Hash + (Get-FileHash -LiteralPath (Join-Path $taskPipeSource 'Program.cs')).Hash
-    $taskPipeMutex = [Threading.Mutex]::new($false, 'Local\CodexPacer.DesktopPipeFixture')
+    $taskPipeMutex = [Threading.Mutex]::new($false, 'Local\HerdrPulse.DesktopPipeFixture')
     $taskPipeLocked = $false
     try {
         try { $taskPipeLocked = $taskPipeMutex.WaitOne(30000) }

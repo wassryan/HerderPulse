@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The Mac's accent choice: Multicolor keeps each service's own color and lets
 /// the window's controls follow the system accent; a single color tints the

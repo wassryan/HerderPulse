@@ -16,19 +16,19 @@ HerdrPulse keeps an eye on every task for you, so you stay focused and get more 
 </picture>
 </p>
 
-HerdrPulse is based on [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer). Download the macOS build (Apple silicon & Intel) or [build from source](docs/development.md#build-run-and-demo). The Windows button links to upstream Codex Pacer.
+HerdrPulse is based on [Codex Pacer](https://github.com/RyanZhangNTU/codex-pacer). Download a release build or [build from source](docs/development.md#build-run-and-demo).
 
-<a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.png" height="56" alt="Download for macOS"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-mac.png" height="56" alt="Download for macOS"></a>
 &nbsp;
-<a href="https://github.com/RyanZhangNTU/codex-pacer/releases/latest"><img src="docs/assets/download-windows.png" height="56" alt="Download for Windows"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-windows.png" height="56" alt="Download for Windows"></a>
 
-[HerdrPulse Releases](https://github.com/wassryan/Herder-Pacer-Plugin/releases)
+[HerdrPulse Releases](https://github.com/wassryan/HerderPulse/releases)
 
 ![macOS 14 or later](docs/assets/badge-macos.svg)
 ![Windows 10 or later](docs/assets/badge-windows.svg)
 [![MIT License](docs/assets/badge-license.svg)](LICENSE)
 
-[Features](#features) · [Supported agents](#supported-agents) · [Install](#install) · [User Guide](docs/guide.md) · [Community](#community) · [简体中文](README.zh-CN.md)
+[Features](#features) · [Supported agents](#supported-agents) · [Install](#install) · [User Guide](docs/guide.md) · [Privacy](#privacy) · [简体中文](README.zh-CN.md)
 
 <p><img src="docs/assets/readme-hero.png" width="100%" alt="HerdrPulse with sample data: tasks from Antigravity, Codex and Claude Code, each with a progress ring around its icon, its speed and its model, and the Claude task's two subagents listed under it"></p>
 
@@ -102,7 +102,7 @@ The welcome guide walks you through these when you first open HerdrPulse.
 
 | | Once |
 | --- | --- |
-| **Codex** | In Codex, approve the hooks listed under **Codex Pacer**. Quota needs nothing else. |
+| **Codex** | In Codex, approve the hooks listed under **HerdrPulse**. Quota needs nothing else. |
 | **Claude Code** | Enable the Claude module and restart running sessions once to see local tasks. Sign in to Claude in HerdrPulse's window to see quota. |
 | **DeepSeek Harness** | Sign in to the DeepSeek platform in HerdrPulse's window, or paste an API key, to see the balance. |
 | **WorkBuddy** | Trust HerdrPulse's progress tool in WorkBuddy; HerdrPulse shows each click. Sign in to see credits. |
@@ -147,18 +147,18 @@ Keep it at the top center of the screen, or drag it anywhere and let it snap to 
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest"><img src="docs/assets/download-mac.png" height="48" alt="Download for macOS"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-mac.png" height="48" alt="Download for macOS"></a>
 
-Quit the earlier version, open the DMG and drag **HerdrPulse.app** into Applications. HerdrPulse copies common settings on first launch and keeps the original files.
+Quit the earlier version, open the DMG and drag **HerdrPulse.app** into Applications.
 
 <sub>macOS 14 or later, Apple silicon or Intel. This build is ad hoc signed and has not been notarized by Apple.</sub>
 
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/RyanZhangNTU/codex-pacer/releases/latest"><img src="docs/assets/download-windows.png" height="48" alt="Download for Windows"></a>
+<a href="https://github.com/wassryan/HerderPulse/releases/latest"><img src="docs/assets/download-windows.png" height="48" alt="Download for Windows"></a>
 
-Windows installers are for upstream Codex Pacer. Run the `x64` installer, or `arm64` on an ARM PC. No administrator rights needed.
+Run the `x64` installer, or `arm64` on an ARM PC. No administrator rights needed.
 
 <sub>Windows 10 version 2004 or later, x64 or ARM64.</sub>
 
@@ -171,7 +171,7 @@ Windows installers are for upstream Codex Pacer. Run the `x64` installer, or `ar
 
 On first launch, a short guide helps you pick a layout and the agents to follow. On Mac, choose **View Latest Release** to download updates manually from GitHub. You need at least one of Codex, Claude Code, DeepSeek Harness, WorkBuddy or Antigravity, installed and signed in. Liquid Glass needs macOS 26 or Windows 11 22H2.
 
-<a id="community"></a>
+<a id="privacy"></a>
 
 ## Privacy
 
@@ -182,10 +182,10 @@ On first launch, a short guide helps you pick a layout and the agents to follow.
 ## Star history
 
 <div align="center">
-<a href="https://star-history.com/#RyanZhangNTU/codex-pacer&Date">
+<a href="https://star-history.com/#wassryan/HerderPulse&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=RyanZhangNTU/codex-pacer&type=Date&theme=dark">
-    <img alt="Star history of Codex Pacer" src="https://api.star-history.com/svg?repos=RyanZhangNTU/codex-pacer&type=Date" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wassryan/HerderPulse&type=Date&theme=dark">
+    <img alt="Star history of HerdrPulse" src="https://api.star-history.com/svg?repos=wassryan/HerderPulse&type=Date" width="720">
   </picture>
 </a>
 </div>

@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class PreferencesPersistenceChecks
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class WindowsPlatformPolicy
 {

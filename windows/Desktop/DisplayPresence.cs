@@ -4,7 +4,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Whether anyone can see this session's desktop: it is unlocked, attached
 /// to a console or remote display, and that display is powered on. Cosmetic

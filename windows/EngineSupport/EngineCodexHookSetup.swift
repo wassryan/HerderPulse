@@ -52,7 +52,7 @@ struct EngineCodexHookServices: Sendable {
         Self(platform: platform, fileChanges: { home in
             WindowsHookFileEvents.changes(home: home, policy: (platform as? WindowsCodexHookPlatform)?.policyFilesForWatching() ?? [])
         }, noticeMarker: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("CodexPacer/Notifications/codex-hooks-approval-v1"),
+            .appendingPathComponent("HerdrPulse/Notifications/codex-hooks-approval-v1"),
         opensSettings: { !WindowsCodexExecutableDiscovery.packageLocations().isEmpty },
         findsExecutable: { WindowsCodexExecutableDiscovery.hookExecutable(customPath: $0) != nil })
     }

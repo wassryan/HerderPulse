@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Text.Json;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Bounded, atomic display/source preferences; credentials live elsewhere.
 internal sealed class PreferencesStore
@@ -21,12 +21,12 @@ internal sealed class PreferencesStore
     internal bool HasFutureVersion { get; private set; }
     internal string? TakeRecoveryFileName() { lock (gate) { string? name = recoveryFileName; recoveryFileName = null; return name; } }
     private static (DesktopPreferences Value, bool Unavailable) Unavailable() => (new() { HideProjects = true, ShowClaudeCloudProjects = true }, true);
-    internal static string DefaultFile => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CodexPacer", "preferences-v1.json"));
+    internal static string DefaultFile => Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HerdrPulse", "preferences-v1.json"));
     internal PreferencesStore(string? file = null, bool recoverDamagedFiles = true)
     {
         this.recoverDamagedFiles = recoverDamagedFiles;
         this.file = Path.GetFullPath(file ?? DefaultFile);
-        mutexName = "Local\\CodexPacer.Preferences." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(this.file.ToUpperInvariant())));
+        mutexName = "Local\\HerdrPulse.Preferences." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(this.file.ToUpperInvariant())));
     }
     private void CheckPath()
     {

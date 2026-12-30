@@ -6,7 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading.Tasks;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class CpuProbe
 {

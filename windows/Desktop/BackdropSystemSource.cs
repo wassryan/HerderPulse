@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using Windows.UI.ViewManagement;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed class BackdropSystemSource : IBackdropSystemSource
 {

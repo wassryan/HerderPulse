@@ -9,7 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The Collapsed Bar page's preview, as on the Mac: the bar on a desktop,
 /// drawn with the island's own components and live values. Clicking a

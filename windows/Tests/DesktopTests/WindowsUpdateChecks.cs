@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Text;
 using System.Xml.Linq;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto.Signers;
 using Org.BouncyCastle.Security;
@@ -133,8 +133,8 @@ internal static class WindowsUpdateChecks
     internal static async Task Run()
     {
         InstallerIdentityChecks();
-        Check(UpdateHandoff.InstallerArguments(@"C:\Users\Synthetic 中文\Codex Pacer", @"C:\Users\Synthetic 中文\Updates\s\install.log", "zh-Hans").SequenceEqual(
-            new[] { "/SP-", "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LANG=chinesesimplified", @"/LOG=C:\Users\Synthetic 中文\Updates\s\install.log", @"/DIR=C:\Users\Synthetic 中文\Codex Pacer" }),
+        Check(UpdateHandoff.InstallerArguments(@"C:\Users\Synthetic 中文\HerdrPulse", @"C:\Users\Synthetic 中文\Updates\s\install.log", "zh-Hans").SequenceEqual(
+            new[] { "/SP-", "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LANG=chinesesimplified", @"/LOG=C:\Users\Synthetic 中文\Updates\s\install.log", @"/DIR=C:\Users\Synthetic 中文\HerdrPulse" }),
             "An accepted update installs without wizard pages or prompts, in the app's language, logs beside its session, keeps each path as one argument and never restarts Windows");
         Check(UpdateHandoff.InstallerLanguage("en") == "english" && UpdateHandoff.InstallerLanguage("fr") == "english", "Other UI languages install in English");
         NotesChecks();
@@ -187,11 +187,11 @@ internal static class WindowsUpdateChecks
     }
     private static void NotesChecks()
     {
-        var blocks = ReleaseNotesMarkdown.Parse("Codex Pacer 4.2.2 comes to **Windows**.\r\n\r\n- **Codex Pacer for Windows.** The same island.\n* `/code-review` ends.\n\n### Install\n\n12. Run it\n" +
-            "See the [user guide](https://github.com/RyanZhangNTU/codex-pacer/blob/main/docs/guide.md), [elsewhere](https://example.com/x) and \\*not bold\\*.\n<script>alert(1)</script>");
+        var blocks = ReleaseNotesMarkdown.Parse("HerdrPulse 4.2.2 comes to **Windows**.\r\n\r\n- **HerdrPulse for Windows.** The same island.\n* `/code-review` ends.\n\n### Install\n\n12. Run it\n" +
+            "See the [user guide](https://github.com/wassryan/HerderPulse/blob/main/docs/guide.md), [elsewhere](https://example.com/x) and \\*not bold\\*.\n<script>alert(1)</script>");
         Check(blocks.Select(block => block.Kind).SequenceEqual([NoteBlockKind.Paragraph, NoteBlockKind.Bullet, NoteBlockKind.Bullet, NoteBlockKind.Heading, NoteBlockKind.Numbered, NoteBlockKind.Paragraph]),
             "Release notes keep their paragraphs, lists and headings");
-        Check(blocks[0].Spans.Select(span => (span.Kind, span.Text)).SequenceEqual([(NoteSpanKind.Text, "Codex Pacer 4.2.2 comes to "), (NoteSpanKind.Strong, "Windows"), (NoteSpanKind.Text, ".")])
+        Check(blocks[0].Spans.Select(span => (span.Kind, span.Text)).SequenceEqual([(NoteSpanKind.Text, "HerdrPulse 4.2.2 comes to "), (NoteSpanKind.Strong, "Windows"), (NoteSpanKind.Text, ".")])
             && blocks[2].Spans[0] == new NoteSpan(NoteSpanKind.Code, "/code-review") && blocks[3] is { Level: 3 } && blocks[4].Number == 12,
             "Strong text, code, heading levels and list numbers survive");
         var links = blocks[5].Spans;
@@ -374,7 +374,7 @@ internal static class WindowsUpdateChecks
             && !production.AllowsRedirect(new Uri("https://github.com:8443/asset")), "Redirects stay on GitHub's HTTPS release hosts");
         Reject(() => (production with { TestScope = Guid.NewGuid(), TestCertificateSHA256 = new string('a', 64) }).Validate(), "A QA channel cannot inherit release redirects");
         var channel = production with { PublicKey = key.Public };
-        const string release = "https://github.com/RyanZhangNTU/codex-pacer/releases/download/v1.2.3/", assets = "https://release-assets.githubusercontent.com/synthetic/";
+        const string release = "https://github.com/wassryan/HerderPulse/releases/download/v1.2.3/", assets = "https://release-assets.githubusercontent.com/synthetic/";
         var routes = new Routes();
         routes.Redirect(WindowsUpdateChannel.ReleaseFeed, release + "appcast-windows.xml");
         routes.Redirect(release + "appcast-windows.xml", assets + "feed");

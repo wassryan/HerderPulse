@@ -11,7 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Rectangle = System.Windows.Shapes.Rectangle;
 using PathShape = System.Windows.Shapes.Path;
 

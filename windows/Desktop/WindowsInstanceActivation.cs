@@ -8,7 +8,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal enum InstanceAction { Show = 1, Settings = 2 }
 
@@ -49,7 +49,7 @@ internal sealed class WindowsInstanceActivation : IDisposable
         using var identity = WindowsIdentity.GetCurrent();
         string sid = identity.User?.Value ?? throw new InvalidOperationException("The current user is unavailable.");
         string user = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sid))).Substring(0, 24);
-        return "CodexPacer.Activate.v1." + user + "." + Process.GetCurrentProcess().SessionId + (qa is Guid id ? ".QA." + id.ToString("N") : "");
+        return "HerdrPulse.Activate.v1." + user + "." + Process.GetCurrentProcess().SessionId + (qa is Guid id ? ".QA." + id.ToString("N") : "");
     }
     private void Initialized(object? sender, EventArgs args) => Attach();
     private void Closed(object? sender, EventArgs args) => Dispose();

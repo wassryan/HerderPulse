@@ -10,7 +10,7 @@ using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// Settings → Collaboration with a demo engine and synthetic preferences: the
 /// pair card and its switch, the basic choices with Follow Codex | Pick and

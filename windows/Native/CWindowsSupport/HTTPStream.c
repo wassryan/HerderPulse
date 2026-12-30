@@ -168,7 +168,7 @@ int pacer_http_local_post(void *value, uint16_t port, const uint16_t *path, cons
     if (!stream || !body || length > sizeof(stream->buffer)) return -1;
     if (GetTickCount64() >= deadline_ms) return -2;
     stream->deadline_ms = deadline_ms;
-    return open_request(value, (const uint16_t *)L"127.0.0.1", port, 0, path, headers, (const uint16_t *)L"CodexPacer",
+    return open_request(value, (const uint16_t *)L"127.0.0.1", port, 0, path, headers, (const uint16_t *)L"HerdrPulse",
                         NULL, 2000, status, 0, body, (DWORD)length);
 }
 

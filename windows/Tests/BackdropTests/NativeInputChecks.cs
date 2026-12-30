@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Interop;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 // A native input regression limited to this process's protected synthetic
 // island and its owned scene. It never dispatches into a foreign HWND.

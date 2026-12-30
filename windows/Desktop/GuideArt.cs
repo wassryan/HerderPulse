@@ -9,7 +9,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// Drawings for the guide windows, sized like the Mac welcome guide.
 internal static class GuideArt

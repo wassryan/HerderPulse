@@ -29,7 +29,7 @@ final class ClaudeCloudProjectsPreferenceTests: XCTestCase {
         let files = FileManager.default
         let home = files.temporaryDirectory.appendingPathComponent("pacer-cloud-migration-" + UUID().uuidString)
         defer { try? files.removeItem(at: home) }
-        let appData = home.appendingPathComponent("Library/Application Support/CodexPacerIsland")
+        let appData = home.appendingPathComponent("Library/Application Support/HerdrPulse")
         func priorData() -> Bool {
             ClaudeCloudProjectsPreference.hasPriorData(appData: appData)
         }

@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Media.Effects;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The island's shoulders and shadow, kept out of its own window so they never
 /// take a click: concave fillets where an attached island meets the screen

@@ -6,7 +6,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The Expanded Panel page's sample task row: a DeepSeek task drawn as the
 /// panel draws a row, showing only the details chosen and shrinking to one

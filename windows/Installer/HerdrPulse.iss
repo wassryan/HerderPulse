@@ -14,13 +14,13 @@
   #define PacerScope "default"
 #endif
 #ifndef PacerAppId
-  #define PacerAppId "CodexPacer.Windows"
+  #define PacerAppId "HerdrPulse.Windows"
 #endif
 #ifndef PacerAppName
   #define PacerAppName "HerdrPulse"
 #endif
 #ifndef ArtifactName
-  #define ArtifactName "CodexPacer-setup"
+  #define ArtifactName "HerdrPulse-setup"
 #endif
 #ifndef PacerArchitecture
   #define PacerArchitecture "x64"
@@ -47,7 +47,7 @@ VersionInfoDescription={#PacerAppName} Setup
 AppVersion={#PacerVersion}
 VersionInfoVersion={#PacerFileVersion}
 AppPublisher=HerdrPulse contributors
-AppPublisherURL=https://github.com/wassryan/Herder-Pacer-Plugin
+AppPublisherURL=https://github.com/wassryan/HerderPulse
 DefaultDirName={localappdata}\Programs\{#PacerAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -95,10 +95,10 @@ english.PacerCleanupClaude=Claude configuration could not be cleaned. The affect
 chinesesimplified.PacerCleanupClaude=无法清理 Claude 配置。涉及 Claude 配置文件夹中的 settings.json 和 pacer\installation.json：%CLAUDE_CONFIG_DIR%，未设置时为 %USERPROFILE%\.claude，以及 Pacer 设置中选择的 Claude Home。
 english.PacerCleanupClaudeManual=Manual cleanup: in settings.json, remove only Pacer command entries under hooks that launch pacer/hook.py. If statusLine.command launches that Pacer wrapper, restore previousStatusLine from pacer\installation.json (or remove statusLine when the saved value is null). Remove an env value only when it still equals the value recorded in addedEnvironment. Preserve all user and other application entries. Then remove pacer\installation.json.
 chinesesimplified.PacerCleanupClaudeManual=手动清理：在 settings.json 中，只删除 hooks 下启动 pacer/hook.py 的 Pacer 命令条目。如果 statusLine.command 启动的是 Pacer 的包装程序，请用 pacer\installation.json 中的 previousStatusLine 恢复（保存的值为 null 时删除 statusLine）。只有当 env 中的值仍等于 addedEnvironment 记录的值时才删除它。保留所有用户和其他应用的条目，最后删除 pacer\installation.json。
-english.PacerCleanupRegistrations=Some Windows registrations could not be cleaned. Retained items may include this installation's current-user Run/StartupApproved entry, Start menu or desktop shortcut, Software\CodexPacer\Installations marker, or notification activation registration. Remove only entries that still point to this installation; leave other entries unchanged.
-chinesesimplified.PacerCleanupRegistrations=部分 Windows 注册项无法清理。保留的项目可能包括此安装的当前用户 Run/StartupApproved 启动项、开始菜单或桌面快捷方式、Software\CodexPacer\Installations 标记或通知激活注册。只删除仍指向此安装的条目，其他条目保持不变。
-english.PacerCleanupRuntime=The shared Python runtime is under %LOCALAPPDATA%\CodexPacer\ClaudeRuntime. Keep versions still referenced by any hook, and preserve unknown or modified files.
-chinesesimplified.PacerCleanupRuntime=共享的 Python 运行时位于 %LOCALAPPDATA%\CodexPacer\ClaudeRuntime。请保留仍被任何 hook 引用的版本，以及未知或已修改的文件。
+english.PacerCleanupRegistrations=Some Windows registrations could not be cleaned. Retained items may include this installation's current-user Run/StartupApproved entry, Start menu or desktop shortcut, Software\HerdrPulse\Installations marker, or notification activation registration. Remove only entries that still point to this installation; leave other entries unchanged.
+chinesesimplified.PacerCleanupRegistrations=部分 Windows 注册项无法清理。保留的项目可能包括此安装的当前用户 Run/StartupApproved 启动项、开始菜单或桌面快捷方式、Software\HerdrPulse\Installations 标记或通知激活注册。只删除仍指向此安装的条目，其他条目保持不变。
+english.PacerCleanupRuntime=The shared Python runtime is under %LOCALAPPDATA%\HerdrPulse\ClaudeRuntime. Keep versions still referenced by any hook, and preserve unknown or modified files.
+chinesesimplified.PacerCleanupRuntime=共享的 Python 运行时位于 %LOCALAPPDATA%\HerdrPulse\ClaudeRuntime。请保留仍被任何 hook 引用的版本，以及未知或已修改的文件。
 english.PacerCleanupCodex=Codex progress reporting could not be removed. In the affected Codex profiles, remove only the herdrpulse_progress MCP entry that launches HerdrPulse's CodexProgressRuntime.
 chinesesimplified.PacerCleanupCodex=未能移除 Codex 进度上报。请在受影响的 Codex 配置中，只移除启动 HerdrPulse 的 CodexProgressRuntime 的 herdrpulse_progress MCP 条目。
 english.PacerCleanupDeepSeek=DeepSeek Harness progress reporting could not be removed. In cordis.patch.yml in the Harness data folder (%USERPROFILE%\.dsh, DSH_HOME or the folder chosen in HerdrPulse), remove only the lines from "# BEGIN HerdrPulse DeepSeek progress" to "# END HerdrPulse DeepSeek progress", including both marker lines, then delete the pacer\deepseek-progress folder there.
@@ -139,9 +139,9 @@ Name: "{app}"; Flags: uninsalwaysuninstall
 Filename: "{app}\Maintenance\PacerMaintenance.exe"; Parameters: "shortcut {#PacerScope} ""{app}"" desktop"; Description: "{cm:CreateDesktopIcon}"; Flags: postinstall runhidden waituntilterminated; Check: OfferShortcuts
 Filename: "{app}\Maintenance\PacerMaintenance.exe"; Parameters: "shortcut {#PacerScope} ""{app}"" start-menu"; Description: "{cm:PacerStartMenuShortcut}"; Flags: postinstall runhidden waituntilterminated; Check: OfferShortcuts
 #if PacerScope == "default"
-Filename: "{app}\CodexPacer.exe"; Description: "{cm:LaunchProgram,{#PacerAppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\HerdrPulse.exe"; Description: "{cm:LaunchProgram,{#PacerAppName}}"; Flags: nowait postinstall skipifsilent
 #else
-Filename: "{app}\CodexPacer.exe"; Parameters: "--demo --reference-fixture --activation-qa {#PacerScope}"; Description: "{cm:LaunchProgram,{#PacerAppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\HerdrPulse.exe"; Parameters: "--demo --reference-fixture --activation-qa {#PacerScope}"; Description: "{cm:LaunchProgram,{#PacerAppName}}"; Flags: nowait postinstall skipifsilent
 #endif
 
 [Files]

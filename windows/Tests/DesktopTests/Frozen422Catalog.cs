@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// The feed parser exactly as Windows 4.2.2 shipped it (UpdateCatalog.Parse at
 /// 98892af). Installed 4.2.2 clients read every later feed with this code, so

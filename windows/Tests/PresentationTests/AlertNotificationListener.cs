@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Threading;
 using System.Windows.Automation;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 // The synthetic engine runs this UIA client outside the WPF process, like a screen reader.
 internal sealed class AlertNotificationListener : IDisposable

@@ -9,7 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The main window's sidebar, as on the Mac: search, then Overview and History,
 /// the services and the preferences, with Help & Updates and Support & Feedback

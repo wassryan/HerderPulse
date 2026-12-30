@@ -7,7 +7,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The expanded panel's blocks. Core resolves the saved layout into sections
 /// (Core's ExpandedPanelPresentation, through the engine snapshot); this file

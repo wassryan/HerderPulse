@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed class AccountProfileCredential
 {
@@ -45,7 +45,7 @@ internal sealed class AccountCookie
 internal sealed class AccountCredentialStore(string profile, string provider)
 {
     private readonly string file = Path.Combine(Path.GetFullPath(profile), "pacer-account-v1.bin");
-    private readonly byte[] purpose = Encoding.UTF8.GetBytes("CodexPacer/account/v1/" + provider);
+    private readonly byte[] purpose = Encoding.UTF8.GetBytes("HerdrPulse/account/v1/" + provider);
 
     internal AccountProfileCredential? Read()
     {

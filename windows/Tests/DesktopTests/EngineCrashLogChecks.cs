@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// <summary>The host's part of an engine crash report, alone and with the real engine.</summary>
 internal static class EngineCrashLogChecks

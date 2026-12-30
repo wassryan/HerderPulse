@@ -14,7 +14,7 @@ using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
@@ -155,7 +155,7 @@ internal static class DeepSeekWebSessionChecks
                     if (Hold) { pending = e; pendingCore = core; Deferred = e.GetDeferral(); return; }
                     Summary(core, e);
                 }
-                else if (url.StartsWith("https://platform.deepseek.com/.codex-pacer/balance/", StringComparison.Ordinal))
+                else if (url.StartsWith("https://platform.deepseek.com/.herdrpulse/balance/", StringComparison.Ordinal))
                     Respond(core, e, 403, "", "Cache-Control: no-store"); // The reader replaces this with its own blank document.
                 else { Outside++; if (Blocked.Count < 8) Blocked.Add(new Uri(url).GetLeftPart(UriPartial.Path)); Respond(core, e, 403, "", "Cache-Control: no-store"); }
             };

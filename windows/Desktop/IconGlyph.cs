@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// <summary>Original vector paths for the outline status and action family.</summary>
 /// <remarks>No font glyphs, emoji, vendor logos or exported Apple symbol assets.</remarks>

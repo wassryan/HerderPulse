@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Windows;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class Program
 {
@@ -12,7 +12,7 @@ internal static class Program
         string output = Path.GetFullPath(args[1]); Directory.CreateDirectory(output);
         int result = 1;
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown,
-            Resources = new ResourceDictionary { Source = new Uri("/CodexPacer;component/PacerTheme.xaml", UriKind.Relative) } };
+            Resources = new ResourceDictionary { Source = new Uri("/HerdrPulse;component/PacerTheme.xaml", UriKind.Relative) } };
         app.DispatcherUnhandledException += (_, error) => { File.WriteAllText(Path.Combine(output, "failure.txt"), error.Exception.ToString()); error.Handled = true; app.Shutdown(1); };
         app.Startup += async (_, _) =>
         {

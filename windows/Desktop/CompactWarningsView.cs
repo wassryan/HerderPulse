@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// One mark of the collapsed bar's single capsule family, shared by the live
 /// header, the vertical strip and settings samples. An outline asks to be

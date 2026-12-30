@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 [JsonConverter(typeof(JsonStringEnumConverter<IslandEdge>))]
 internal enum IslandEdge { Free, Top, Bottom, Left, Right }

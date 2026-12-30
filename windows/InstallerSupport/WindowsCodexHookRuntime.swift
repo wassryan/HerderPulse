@@ -66,7 +66,7 @@ public struct WindowsCodexHookRuntime {
         let interpreter = try batchPath(python, environment: environment)
         let lines = [
             "@echo off",
-            "rem Codex Pacer's Codex hook launcher. Each Pacer release may rewrite this file;",
+            "rem HerdrPulse's Codex hook launcher. Each Pacer release may rewrite this file;",
             "rem the trusted Codex hook definition that starts it never changes.",
             "setlocal",
             "for %%I in (\"%~dp0..\\..\") do set \"PACER_CODEX_HOME=%%~fI\"",

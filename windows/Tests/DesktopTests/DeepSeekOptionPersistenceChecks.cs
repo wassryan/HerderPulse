@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class DeepSeekOptionPersistenceChecks
 {

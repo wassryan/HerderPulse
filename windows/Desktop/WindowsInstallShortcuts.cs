@@ -5,7 +5,7 @@ using System.Runtime.InteropServices.ComTypes;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal interface IInstallationShortcut
 {

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal sealed record DisplayMonitor(IntPtr Handle, string DevicePath, string Name, string DeviceName,
     ScreenRectangle Bounds, ScreenRectangle Work, bool Primary)

@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class MotionProbe
 {

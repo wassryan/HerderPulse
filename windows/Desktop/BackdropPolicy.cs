@@ -1,6 +1,6 @@
 using System;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal enum BackdropReason { Classic, Available, OldSystem, TransparencyOff, HighContrast, SystemUnavailable, GraphicsUnavailable, DeviceLost }
 internal readonly record struct BackdropSystemState(int Build, bool Transparency, bool HighContrast, bool Available = true);

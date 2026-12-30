@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// Samples the composed screen over the synthetic scene while the island opens
 /// and closes, and reports every sample after the last applied frame whose

@@ -1,6 +1,6 @@
 # Sourced after task_root/task_build are set. Sources and build outputs stay
 # isolated per invocation; pinned dependencies and compiler modules are reusable.
-task_cache="/private/tmp/codex-pacer-swiftpm-$(id -u)"
+task_cache="/private/tmp/herdrpulse-swiftpm-$(id -u)"
 (umask 077; mkdir -p "$task_cache")
 export CLANG_MODULE_CACHE_PATH="$task_cache/module-cache"
 export SWIFTPM_MODULECACHE_OVERRIDE="$task_cache/module-cache"

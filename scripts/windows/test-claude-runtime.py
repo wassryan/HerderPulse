@@ -25,7 +25,7 @@ fixture = workspace / 'out' / ('pacer-claude-runtime-' + uuid.uuid4().hex[:8])
 app = fixture / '安装 空格' / 'Engine'
 homes = [fixture / 'Claude 一号', fixture / 'Claude 二号']
 local = fixture / '本地 数据'
-runtime = local / 'CodexPacer' / 'ClaudeRuntime'
+runtime = local / 'HerdrPulse' / 'ClaudeRuntime'
 checks = []
 timings = []
 original = {'hooks': {'Stop': [{'hooks': [{'type': 'command', 'command': 'echo synthetic-user'}]}]},
@@ -254,7 +254,7 @@ try:
     if safe is not None and direct_safe(safe):
         direct_home=safe/'ClaudeDirect';direct_home.mkdir()
         (direct_home/'settings.json').write_text(json.dumps(original),encoding='utf-8')
-        direct_runtime=safe/'Direct/CodexPacer/ClaudeRuntime'
+        direct_runtime=safe/'Direct/HerdrPulse/ClaudeRuntime'
         direct_report=json.loads(helper('--ensure',direct_home,direct_runtime))
         assert direct_report['state']=='ready' and direct_report['launchMode']=='direct'
         routes.append(('direct',direct_home,direct_runtime))

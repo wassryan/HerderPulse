@@ -48,7 +48,7 @@
           "Microsoft.WindowsAppSDK.Base": "2.6.4"
         }
       },
-      "CodexPacer": {
+      "HerdrPulse": {
         "type": "Project",
         "dependencies": {
           "BouncyCastle.Cryptography": "[2.7.0, 2.7.0]",

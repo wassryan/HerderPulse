@@ -11,7 +11,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 /// Codex for Claude runs under their Claude task, from a synthetic row: one
 /// line each with the ring or end mark, label, speed, time, model and effort

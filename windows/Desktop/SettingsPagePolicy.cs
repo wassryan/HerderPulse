@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 internal static class SettingsPagePolicy
 {
@@ -15,7 +15,7 @@ internal static class SettingsPagePolicy
     internal static Uri PricingDocumentation(string language)
         => new("https://api-docs.deepseek.com/" + (language == "zh-Hans" ? "zh-cn/" : "") + "quick_start/pricing");
     /// Where a failed update can be downloaded by hand, as the Mac's Download from GitHub.
-    internal static readonly Uri DownloadPage = new("https://github.com/wassryan/Herder-Pacer-Plugin/releases/latest");
+    internal static readonly Uri DownloadPage = new("https://github.com/wassryan/HerderPulse/releases/latest");
     internal static bool OpenDownloadPage(Func<Uri, bool>? launch = null) => Open(DownloadPage, launch);
     internal static bool OpenTransparency(Func<Uri, bool>? launch = null)
         => Open(new("ms-settings:easeofaccess-visualeffects"), launch);

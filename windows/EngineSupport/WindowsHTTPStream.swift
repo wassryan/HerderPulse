@@ -34,7 +34,7 @@ final class WindowsHTTPStream: WindowsHTTPRead, @unchecked Sendable {
     /// when its session opens. Nil when a header could start another line.
     static func fields(of request: URLRequest) -> (agent: String, headers: [(name: String, value: String)])? {
         let fields = (request.allHTTPHeaderFields ?? [:]).sorted { $0.key < $1.key }
-        let agent = fields.last { $0.key.lowercased() == "user-agent" }?.value ?? "CodexPacer"
+        let agent = fields.last { $0.key.lowercased() == "user-agent" }?.value ?? "HerdrPulse"
         let headers = fields.filter { $0.key.lowercased() != "user-agent" }.map { (name: $0.key, value: $0.value) }
         guard headerBlock(headers) != nil, valid(agent) else { return nil }
         return (agent, headers)

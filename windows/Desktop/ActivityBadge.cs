@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Interop;
 using System.Windows.Shapes;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// The badge's component choices: what the core shows for one task and what
 /// the ring shows while several run.

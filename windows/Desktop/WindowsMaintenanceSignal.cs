@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CodexPacer.Windows;
+namespace HerdrPulse.Windows;
 
 /// One maintenance request, scoped to the current user/session and exact exe.
 /// A running app only receives a window message; it has no polling timer.
@@ -21,7 +21,7 @@ internal static class WindowsMaintenanceSignal
         using var user = WindowsIdentity.GetCurrent();
         string sid = user.User?.Value ?? throw new IOException("The current user is unavailable.");
         string input = sid + "|" + Process.GetCurrentProcess().SessionId + "|" + Path.GetFullPath(executable).ToUpperInvariant();
-        return "CodexPacer.Maintenance.v1." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input)));
+        return "HerdrPulse.Maintenance.v1." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(input)));
     }
     internal static async Task StopAsync(string executable, CancellationToken cancellation)
     {

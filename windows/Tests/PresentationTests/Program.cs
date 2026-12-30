@@ -15,7 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
-using CodexPacer.Windows;
+using HerdrPulse.Windows;
 
 internal static class Program
 {
@@ -66,7 +66,7 @@ internal static class Program
         Directory.CreateDirectory(output);
         int result = 1;
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown,
-            Resources = new ResourceDictionary { Source = new Uri("/CodexPacer;component/PacerTheme.xaml", UriKind.Relative) } };
+            Resources = new ResourceDictionary { Source = new Uri("/HerdrPulse;component/PacerTheme.xaml", UriKind.Relative) } };
         app.DispatcherUnhandledException += (_, error) =>
         {
             Errors.Add(error.Exception.ToString()); Console.Error.WriteLine(error.Exception);
