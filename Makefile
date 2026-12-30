@@ -1,5 +1,5 @@
 .PHONY: build dmg test release publish release-unsigned publish-unsigned
-export TEST_FILTER
+export TEST_FILTER PACER_UNIVERSAL
 build:
 	bash scripts/native/build-island.sh
 test:

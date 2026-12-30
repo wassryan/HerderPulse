@@ -2,7 +2,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' native/Info.plist)"
-name="HerdrPulse-$version-$(uname -m).dmg"
+# 默认打通用包以同时支持 Apple 芯片与 Intel Mac；本地快速验证可设 PACER_UNIVERSAL=0。
+universal="${PACER_UNIVERSAL:-1}"
+case "$universal" in
+    1) arch_suffix="universal" ;;
+    0) arch_suffix="$(uname -m)" ;;
+    *) echo "Invalid PACER_UNIVERSAL value: $universal (expected 0 or 1)" >&2; exit 2 ;;
+esac
+name="HerdrPulse-$version-$arch_suffix.dmg"
 output="$PWD/output/releases/$version/local"
 scratch="$(mktemp -d /private/tmp/herdrpulse-dmg.XXXXXX)"
 app="$scratch/HerdrPulse.app"
@@ -11,7 +18,7 @@ if [[ ! -x "$python" ]]; then
     echo "Set PACER_DMG_PYTHON or install the DMG tools as described in docs/releasing.md." >&2
     exit 1
 fi
-PACER_UNIVERSAL=0 bash scripts/native/build-island.sh "$app"
+PACER_UNIVERSAL="$universal" bash scripts/native/build-island.sh "$app"
 "$python" scripts/release/package-dmg.py "$app" "$scratch/$name"
 mount="$scratch/mount"
 mkdir "$mount"

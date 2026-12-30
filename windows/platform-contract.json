@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "protectedFiles": {
-    "scripts/native/build-dmg.sh": "03160a9c5c9f2f131e2f69a5fc5494ce3fe5ad2e75a22496878ebd749a9cb796",
+    "scripts/native/build-dmg.sh": "30930d8361d520df8b39113383cc7738388f23d4b7e3e30ed36e35bbf0d92089",
     "native/Resources/HerdrPulse.icns": "6918ecc13a9aff56bd43ce60a82aba6a958d68b6b404727f34d7d1e55f953de6",
     "native/Info.plist": "cdc3e7875ca6fa4e4f957c275cd33b343d7301fcdc1e41c8269fadc873c1dc65",
     "native/Package.resolved": "7658c033856118a55e157006b40a447836b2a8811568f40e30e353e60c7afdff",
@@ -10,7 +10,7 @@
     "native/Resources/Pacer.svg": "8bc913d79df8056166fc80d52bedd3ab22fac8d4a5f29d41141c1a02106588fb",
     "native/Resources/Sparkle-LICENSE.txt": "816be66341dd11b22806862dffd8392b240babaced1cdf24da2ff413ef00c3fd",
     "native/Sources/PacerRelaunch/RelaunchMain.swift": "5496c9c7fb322984eab15ceb9e73a6a002de0d2a81ada63aac220731d2faf41d",
-    "scripts/native/build-island.sh": "efd91a36304d0a790b13c99ee231b463a076631fb1e08b7164c1cb14eb6a3c3e",
+    "scripts/native/build-island.sh": "eed79a1f57a252d1d0eed2a67ea513a7c21587744e279363f0fd2890c889412e",
     "scripts/native/ci-test.py": "f56700cbad4006fb2d06fbc2ec8cd032cbe4705c853864163423b97abbebfa6a",
     "scripts/native/embed-sparkle.py": "3a64fc650f814236f383e22b77c0bb0aa51606eb0072293d2b6a14dc445afe26",
     "scripts/native/render-app-icon.swift": "003e374674b47ffc60e1db39199f5eee8d362b759f2425a516c6f7857b54b068",
