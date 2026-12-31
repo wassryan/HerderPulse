@@ -82,7 +82,8 @@ enum WindowsProviderInstallation {
             if definition.descriptor.id == .antigravity {
                 let home = definition.resolveHome(override: WindowsEnvironment.value(definition.homeEnvironmentKey, in: environment),
                     isAbsolute: WindowsCodexExecutableDiscovery.absolute, userHome: userHome)
-                if definition.hasLocalData(home: home) { return true }
+                if ([home] + definition.defaultHomes(userHome: userHome)).contains(where: definition.hasLocalData) ||
+                    definition.cliExecutables.contains(where: cli) { return true }
                 if let applicationURLs {
                     return WindowsAntigravityInstallation().resolve { applicationURLs[.antigravity] ?? [] } != nil
                 }

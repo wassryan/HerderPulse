@@ -112,9 +112,11 @@ package struct LocalHarnessDefinition: Sendable {
     package let descriptor: HarnessDescriptor
     package let platforms: Set<HarnessPlatform>
     package let home: String
+    package var additionalHomes: [String] = []
     package var detectsDataDirectory = false
     package let dataFile: String
     package let windowsExecutables: [String]
+    package var cliExecutables: [String] = []
     package var macApplicationNames: [String] = []
     package var macBundleIdentifiers: Set<String> = []
     package var macSigningOrganization: String?
@@ -144,6 +146,10 @@ package struct LocalHarnessDefinition: Sendable {
 
     package func defaultHome(userHome: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL {
         userHome.appendingPathComponent(home, isDirectory: true)
+    }
+
+    package func defaultHomes(userHome: URL = FileManager.default.homeDirectoryForCurrentUser) -> [URL] {
+        ([home] + additionalHomes).map { userHome.appendingPathComponent($0, isDirectory: true) }
     }
 
     package var homeEnvironmentKey: String {

@@ -35,6 +35,16 @@ final class HerdrFocusTests: XCTestCase {
         }
     }
 
+    func testAntigravityTaskFocusRequiresRemoteAntigravityAndVerifiedSelection() async throws {
+        let success = try await exchange(replies: [snapshot(app: "antigravity"), Data(#"{"ok":true}"#.utf8), selected(terminal)], provider: .antigravity)
+        XCTAssertNoThrow(try success.get())
+        for replies in [[snapshot()], [snapshot(app: "antigravity", machine: nil)],
+                        [snapshot(app: "antigravity"), Data(#"{"ok":true}"#.utf8), selected("other/t1")]] {
+            let result = try await exchange(replies: replies, provider: .antigravity)
+            XCTAssertThrowsError(try result.get()) { XCTAssertEqual($0 as? HerdrAppError, .focusFailed) }
+        }
+    }
+
     func testAgentListCanFocusLocalAndOtherProviderAgentsButRejectsStaleIdentity() async throws {
         for body in [snapshot(app: "codex", machine: nil), snapshot(app: "claude-code")] {
             let agent = try XCTUnwrap(HerdrSnapshot.decode(body).first)

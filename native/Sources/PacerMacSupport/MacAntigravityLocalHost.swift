@@ -26,6 +26,41 @@ package struct MacAntigravityLocalHost: AntigravityLocalHost {
         processInfo(pid).map { identity(pid, $0) }
     }
 
+    static func isTrustedExecutable(_ executable: URL, hub: URL) -> Bool {
+        let name = executable.lastPathComponent
+        if hub.lastPathComponent.hasPrefix("cli_") {
+            // `agy` runs as `agy`, `agy-bin`, or `agy.<timestamp>.old` during self-update.
+            return name == "agy" || name.hasPrefix("agy.") || name.hasPrefix("agy-") ||
+                name.hasPrefix("antigravity") || name.hasPrefix("language_server")
+        }
+        return name.hasPrefix("language_server") && executable.pathComponents.contains("Antigravity.app")
+    }
+
+    package func ownedConversations(pid: Int32, home: URL) -> Set<String> {
+        let resolvedHome = MacFileSystem().resolvedDirectory(home).standardizedFileURL
+        let presenceDir = resolvedHome.appendingPathComponent("presence", isDirectory: true).path + "/"
+        let conversationsDir = resolvedHome.appendingPathComponent("conversations", isDirectory: true).path + "/"
+        let open = CodexRolloutOwners.openFiles(pid) { name in
+            name.hasSuffix(".lock") || name.hasSuffix(".db") || name.hasSuffix(".db-wal") || name.hasSuffix(".db-shm")
+        }
+        var result = Set<String>()
+        for file in open {
+            let path = file.standardizedFileURL.resolvingSymlinksInPath().path
+            let name = file.lastPathComponent
+            if path.hasPrefix(presenceDir), name.hasSuffix(".lock") {
+                let raw = String(name.dropLast(5))
+                if let id = UUID(uuidString: raw)?.uuidString.lowercased() { result.insert(id) }
+            } else if path.hasPrefix(conversationsDir) {
+                for suffix in [".db-wal", ".db-shm", ".db"] where name.hasSuffix(suffix) {
+                    let raw = String(name.dropLast(suffix.count))
+                    if let id = UUID(uuidString: raw)?.uuidString.lowercased() { result.insert(id) }
+                    break
+                }
+            }
+        }
+        return result
+    }
+
     package func serverIdentity(hub: URL, pid: Int32, httpPort: UInt16) -> String? {
         var file = stat()
         guard lstat(hub.path, &file) == 0, file.st_uid == geteuid(), (file.st_mode & S_IFMT) == S_IFREG,
@@ -33,8 +68,7 @@ package struct MacAntigravityLocalHost: AntigravityLocalHost {
         var path = [CChar](repeating: 0, count: 4096)
         guard proc_pidpath(pid, &path, UInt32(path.count)) > 0 else { return nil }
         let executable = URL(fileURLWithPath: String(cString: path))
-        guard executable.lastPathComponent.hasPrefix("language_server"),
-              executable.pathComponents.contains("Antigravity.app"),
+        guard Self.isTrustedExecutable(executable, hub: hub),
               trustedServer(pid), ownsListener(pid, port: httpPort) else { return nil }
         return identity(pid, info)
     }

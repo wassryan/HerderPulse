@@ -5,8 +5,10 @@ enum AntigravityHarness {
         brand: .init(dark: .init(0xA5CAFF), light: .init(0x285CAD), accentLift: 0.32, accentLuminance: 0.105),
         website: URL(string: "https://antigravity.google/"), balance: .quotaWindows, hasRateDisplay: true,
         hasTaskProgress: true, progressConnector: true, quotaGroups: AntigravityQuotaGroup.options),
-        platforms: [.macOS, .windows], home: ".gemini/antigravity", detectsDataDirectory: true, dataFile: "conversation_summaries.db",
+        platforms: [.macOS, .windows], home: ".gemini/antigravity", additionalHomes: [".gemini/antigravity-cli"],
+        detectsDataDirectory: true, dataFile: "conversation_summaries.db",
         windowsExecutables: ["antigravity/Antigravity.exe", "Programs/antigravity/Antigravity.exe"],
+        cliExecutables: ["agy"],
         macApplicationNames: ["Antigravity"], macBundleIdentifiers: ["com.google.antigravity"], macTeamIdentifier: "EQHXZ8M8AV",
         installsProgressPlugin: true,
         makeMonitor: { AntigravityMonitor(io: $0) })
@@ -16,6 +18,31 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
     private var quotaObserver: (@Sendable (LocalQuotaFactory?) async -> Void)?
     func observeQuota(_ observer: @escaping @Sendable (LocalQuotaFactory?) async -> Void) {
         quotaObserver = observer
+    }
+
+    private static func resolvedHome(_ url: URL, files: any PlatformFileSystem) -> URL {
+        let standardized = url.standardizedFileURL
+        if files.metadata(standardized) != nil { return files.resolvedDirectory(standardized) }
+        var tail: [String] = []
+        var cursor = standardized
+        while files.metadata(cursor) == nil {
+            let parent = cursor.deletingLastPathComponent()
+            if parent.path == cursor.path || parent.path.isEmpty { return standardized }
+            tail.append(cursor.lastPathComponent)
+            cursor = parent
+        }
+        var resolved = files.resolvedDirectory(cursor)
+        for component in tail.reversed() {
+            resolved = resolved.appendingPathComponent(component, isDirectory: true)
+        }
+        return resolved
+    }
+
+    static func sourceHomes(for home: URL, files: any PlatformFileSystem) -> [URL] {
+        let resolved = resolvedHome(home, files: files)
+        guard resolved.lastPathComponent.lowercased() == "antigravity" else { return [resolved] }
+        let cli = resolvedHome(resolved.deletingLastPathComponent().appendingPathComponent("antigravity-cli", isDirectory: true), files: files)
+        return cli == resolved ? [resolved] : [resolved, cli]
     }
 
     private struct Cached {
@@ -63,23 +90,44 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         var gap: Date?
     }
 
+    private struct Source {
+        let store: AntigravityStore
+        let client: AntigravityLocalClient
+        let scope: String
+        var summaryCache: (stamps: [PlatformFileMetadata?], rows: [AntigravityStore.Summary])?
+        var cache: [String: Cached] = [:]
+        var lastProgressToolAt: Date?
+        var watermark: Date?
+        var hubGeneration: UInt64?
+        var previousActivities: [SessionActivity] = []
+    }
+
+    private struct SourcePass {
+        let status: HarnessSourceStatus
+        let activities: [SessionActivity]
+        let requests: [PendingAttentionRequest]
+        let missedProgressConversation: MissedProgressConversation?
+        let lastProgressToolAt: Date?
+        let watched: [URL]
+        let summaryCache: (stamps: [PlatformFileMetadata?], rows: [AntigravityStore.Summary])?
+        let cache: [String: Cached]
+        let clearWatermark: Bool
+        let markWatermark: Bool
+    }
+
     private let io: LocalHarnessIO
-    private var store: AntigravityStore?
-    private var client: AntigravityLocalClient?
+    private var sources: [Source] = []
+    private var primaryScope = ""
+    private var activeQuotaSource: (index: Int, session: UInt64)?
     private var watcher: ActivityLogWatcher?
     private var urls: [URL] = []
     private let schedule: ActivityLogWatcher.Schedule
-    private var summaryCache: (stamps: [PlatformFileMetadata?], rows: [AntigravityStore.Summary])?
     private var retryFiles = false
     private var publish: (@Sendable (HarnessActivity) async -> Void)?
     private var generation: UInt64 = 0
     private var reading = false, dirty = false
     private var disagreements = Set<String>()
     private var policy = ActivityRefreshPolicy.collapsed
-    private var cache: [String: Cached] = [:]
-    private var lastProgressToolAt: Date?
-    private var watermark: Date?
-    private var hubGeneration: UInt64?
     private var pass: UInt64 = 0
     private var previous: HarnessActivity?
 
@@ -90,19 +138,29 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
     func start(home: URL, policy: ActivityRefreshPolicy, publish: @escaping @Sendable (HarnessActivity) async -> Void) async {
         let old = reset()
         let current = generation
-        await old?.revoke()
+        for client in old { await client.revoke() }
         guard generation == current else { return }
-        let store = AntigravityStore(home: home, files: io.files)
-        self.store = store; self.policy = policy; self.publish = publish
-        client = AntigravityLocalClient(home: home, io: io)
+        let homes = Self.sourceHomes(for: home, files: io.files)
+        sources = homes.map { folder in
+            let store = AntigravityStore(home: folder, files: io.files)
+            let scope = CompletionDismissalStore.digest(["antigravity-home", store.home.standardizedFileURL.path])
+            return Source(store: store, client: AntigravityLocalClient(home: store.home, io: io), scope: scope)
+        }
+        primaryScope = sources[0].scope
+        self.policy = policy; self.publish = publish
         let watcher = ActivityLogWatcher(files: io.files, events: io.events, interval: policy.interval, fileExtensions: nil, schedule: schedule) { [weak self] discover in
             Task { await self?.refresh(ifCurrent: current, discover: discover) }
         }
         self.watcher = watcher
-        urls = baseURLs(store)
+        urls = deduplicated(sources.flatMap { baseURLs($0.store) })
         watcher.update(urls, interval: policy.interval)
         _ = await watcher.activeWatchCount()
         await refresh(ifCurrent: current)
+    }
+
+    private func deduplicated(_ list: [URL]) -> [URL] {
+        var seen = Set<String>()
+        return list.filter { seen.insert($0.standardizedFileURL.path).inserted }
     }
 
     private func baseURLs(_ store: AntigravityStore) -> [URL] {
@@ -118,14 +176,17 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
 
     private func sidecar(_ url: URL) -> URL { URL(fileURLWithPath: url.path + "-wal", isDirectory: false) }
 
-    private func reset() -> AntigravityLocalClient? {
+    private func reset() -> [AntigravityLocalClient] {
         generation &+= 1; reading = false; dirty = false
-        watcher?.stop(); watcher = nil; summaryCache = nil
-        store = nil; publish = nil; cache = [:]; previous = nil; lastProgressToolAt = nil; watermark = nil; hubGeneration = nil
-        defer { client = nil }
-        return client
+        watcher?.stop(); watcher = nil
+        let old = sources.map(\.client)
+        sources = []; primaryScope = ""; activeQuotaSource = nil
+        publish = nil; previous = nil
+        return old
     }
-    func stop() async { await reset()?.revoke() }
+    func stop() async {
+        for client in reset() { await client.revoke() }
+    }
     func updatePolicy(_ policy: ActivityRefreshPolicy) async {
         guard policy != self.policy else { return }
         self.policy = policy
@@ -135,14 +196,18 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         guard current == generation else { return }
         // A new conversation DB can appear while the open summary DB and WAL
         // still have their old Windows timestamps.
-        if discover { summaryCache = nil }
+        if discover {
+            for index in sources.indices { sources[index].summaryCache = nil }
+        }
         await refresh()
     }
     func refresh() async {
-        guard let store, let client, let publish else { return }
+        guard !sources.isEmpty, let publish else { return }
         if reading {
             dirty = true
-            if let hubGeneration { _ = await client.isCurrent(hubGeneration) }
+            for source in sources {
+                if let hubGeneration = source.hubGeneration { _ = await source.client.isCurrent(hubGeneration) }
+            }
             return
         }
         reading = true
@@ -154,7 +219,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             dirty = false
             let retryIDs = disagreements
             disagreements.removeAll(); retryFiles = false
-            let observation = await reconcile(store, client: client, generation: current, rechecking: retryIDs)
+            let observation = await reconcile(generation: current, rechecking: retryIDs, allowRetrySoon: attempts < 3)
             guard current == generation else { return }
             if !disagreements.isEmpty && !rechecked {
                 rechecked = true
@@ -165,25 +230,42 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             if let observation, !dirty, observation != previous { previous = observation; await publish(observation) }
             guard current == generation else { return }
             if !dirty || attempts >= 3 { break }
+            if retryFiles {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+                guard current == generation else { return }
+            }
         } while true
         reading = false
         let active = previous?.activities.contains { [.running, .waitingForInput].contains($0.phase) } == true ||
-            cache.values.contains { $0.summary?.running == true || $0.summary?.background == true }
+            sources.contains { $0.cache.values.contains { $0.summary?.running == true || $0.summary?.background == true } }
+        let hasHub = sources.contains { $0.hubGeneration != nil }
         if dirty || !disagreements.isEmpty || retryFiles || active {
             watcher?.poll(after: policy.interval)
         } else {
-            watcher?.poll(after: hubGeneration == nil ? 60 : 15, requiresDiscovery: true)
+            watcher?.poll(after: hasHub ? 15 : 60, requiresDiscovery: true)
         }
     }
 
-    private func reconcile(_ store: AntigravityStore, client: AntigravityLocalClient, generation current: UInt64, rechecking: Set<String>) async -> HarnessActivity? {
-        let session = await client.discover()
-        guard current == generation else { return nil }
-        if session != hubGeneration {
-            watermark = nil
-            for key in cache.keys { cache[key]?.metadata = .init(); cache[key]?.witnessed = nil; cache[key]?.gap = nil }
-            hubGeneration = session
-            if let session {
+    private func reconcile(generation current: UInt64, rechecking: Set<String>, allowRetrySoon: Bool) async -> HarnessActivity? {
+        for index in sources.indices {
+            let session = await sources[index].client.discover()
+            guard current == generation else { return nil }
+            if session != sources[index].hubGeneration {
+                sources[index].watermark = nil
+                for key in sources[index].cache.keys {
+                    sources[index].cache[key]?.metadata = .init()
+                    sources[index].cache[key]?.witnessed = nil
+                    sources[index].cache[key]?.gap = nil
+                }
+                sources[index].hubGeneration = session
+            }
+        }
+        let nextQuota = sources.indices.first { sources[$0].hubGeneration != nil }.map { ($0, sources[$0].hubGeneration!) }
+        if nextQuota?.0 != activeQuotaSource?.index || nextQuota?.1 != activeQuotaSource?.session {
+            activeQuotaSource = nextQuota
+            if let nextQuota {
+                let client = sources[nextQuota.0].client
+                let session = nextQuota.1
                 await quotaObserver? { home, credential, history, output in
                     AntigravityQuotaCoordinator(client: client, session: session, home: home, credential: credential,
                                                 history: history, output: output)
@@ -191,28 +273,122 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             } else { await quotaObserver?(nil) }
             guard current == generation else { return nil }
         }
+
+        pass &+= 1
+        var results: [SourcePass] = []
+        results.reserveCapacity(sources.count)
+        for index in sources.indices {
+            guard let result = await reconcileSource(index, generation: current, rechecking: rechecking, allowRetrySoon: allowRetrySoon) else { return nil }
+            guard current == generation else { return nil }
+            results.append(result)
+        }
+        guard !dirty, disagreements.isEmpty || !rechecking.isEmpty else { return nil }
+
+        let now = io.now()
+        var mergedStatus = HarnessSourceStatus.missing
+        var activitiesByID: [String: SessionActivity] = [:]
+        var activityOrder: [String] = []
+        var requestsByID: [String: PendingAttentionRequest] = [:]
+        var requestOrder: [String] = []
+        var missed: MissedProgressConversation?
+        var maxProgressToolAt: Date?
+        var watched: [URL] = []
+
+        for (index, result) in results.enumerated() {
+            sources[index].summaryCache = result.summaryCache
+            sources[index].cache = result.cache
+            sources[index].lastProgressToolAt = result.lastProgressToolAt
+            sources[index].previousActivities = result.activities
+            if result.clearWatermark { sources[index].watermark = nil }
+            else if result.markWatermark, sources[index].watermark == nil { sources[index].watermark = now }
+
+            if statusPriority(result.status) > statusPriority(mergedStatus) { mergedStatus = result.status }
+            for activity in result.activities {
+                if let existing = activitiesByID[activity.id] {
+                    if prefersActivity(activity, over: existing) { activitiesByID[activity.id] = activity }
+                } else {
+                    activitiesByID[activity.id] = activity
+                    activityOrder.append(activity.id)
+                }
+            }
+            for request in result.requests where requestsByID[request.id] == nil {
+                requestsByID[request.id] = request
+                requestOrder.append(request.id)
+            }
+            if let candidate = result.missedProgressConversation,
+               candidate.firstInputAt > (missed?.firstInputAt ?? .distantPast) {
+                missed = candidate
+            }
+            if let at = result.lastProgressToolAt {
+                maxProgressToolAt = max(maxProgressToolAt ?? .distantPast, at)
+            }
+            watched += result.watched
+        }
+
+        var value = HarnessActivity(status: mergedStatus)
+        value.scope = primaryScope
+        value.activities = activityOrder.compactMap { activitiesByID[$0] }
+        value.requests = requestOrder.compactMap { requestsByID[$0] }
+        value.missedProgressConversation = missed
+        if value.requestsProgressApproval || (value.missedProgressConversation?.firstInputAt ?? .distantPast) <= (maxProgressToolAt ?? .distantPast) {
+            value.missedProgressConversation = nil
+        }
+        urls = deduplicated(watched)
+        watcher?.update(urls, interval: policy.interval)
+        return value
+    }
+
+    private func statusPriority(_ status: HarnessSourceStatus) -> Int {
+        switch status {
+        case .missing: 0
+        case .incompatible: 1
+        case .unavailable: 2
+        case .ready: 3
+        }
+    }
+
+    private func prefersActivity(_ candidate: SessionActivity, over existing: SessionActivity) -> Bool {
+        func rank(_ phase: ActivityPhase) -> Int {
+            switch phase {
+            case .waitingForInput: 3
+            case .running: 2
+            case .completed, .interrupted: 1
+            default: 0
+            }
+        }
+        let lhs = rank(candidate.phase), rhs = rank(existing.phase)
+        if lhs != rhs { return lhs > rhs }
+        return (candidate.lastObserved ?? .distantPast) > (existing.lastObserved ?? .distantPast)
+    }
+
+    private func reconcileSource(_ index: Int, generation current: UInt64, rechecking: Set<String>, allowRetrySoon: Bool) async -> SourcePass? {
+        let source = sources[index]
+        let store = source.store, client = source.client, session = source.hubGeneration
         let summaryFiles = [store.summariesURL, sidecar(store.summariesURL),
                             URL(fileURLWithPath: store.summariesURL.path + "-shm", isDirectory: false),
                             URL(fileURLWithPath: store.summariesURL.path + "-journal", isDirectory: false)]
         let summaryStamps = summaryFiles.map { io.files.metadata($0) }
         let rows: [AntigravityStore.Summary]
         do {
-            if let summaryCache, summaryCache.stamps == summaryStamps { rows = summaryCache.rows }
+            if let summaryCache = source.summaryCache, summaryCache.stamps == summaryStamps { rows = summaryCache.rows }
             else { rows = try store.summaries(includeDatabaseDates: false) }
         } catch {
-            retryFiles = error as? AntigravityStore.Failure == .retrySoon
-            watermark = nil; cache = [:]; summaryCache = nil
-            var value = HarnessActivity(status: .unavailable)
-            if let failure = error as? AntigravityStore.Failure {
-                switch failure { case .missing: value.status = .missing; case .incompatible: value.status = .incompatible; default: break }
+            if error as? AntigravityStore.Failure == .retrySoon {
+                retryFiles = true
+                if allowRetrySoon { dirty = true; return nil }
             }
-            value.activities = previous?.activities.map { old in
+            var status = HarnessSourceStatus.unavailable
+            if let failure = error as? AntigravityStore.Failure {
+                switch failure { case .missing: status = .missing; case .incompatible: status = .incompatible; default: break }
+            }
+            let degraded = source.previousActivities.map { old in
                 var row = old
                 if [.running, .waitingForInput].contains(row.phase) { row.markSourceUnavailable() }
                 return row
-            } ?? []
-            urls = baseURLs(store); watcher?.update(urls, interval: policy.interval)
-            return value
+            }
+            return SourcePass(status: status, activities: degraded, requests: [], missedProgressConversation: nil,
+                              lastProgressToolAt: source.lastProgressToolAt, watched: baseURLs(store),
+                              summaryCache: nil, cache: [:], clearWatermark: true, markWatermark: false)
         }
         let byID = Dictionary(rows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         // Park orphans, cycles and paths deeper than the grouping layer can resolve.
@@ -229,23 +405,29 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         // Read children first so an idle parent cannot end before its owned descendants.
         family.sort { $0.1.count == $1.1.count ? $0.0.id < $1.0.id : $0.1.count > $1.1.count }
         var next: [String: Cached] = [:], activeParents = Set<String>(), watched = baseURLs(store)
-        pass &+= 1
         var hot = [AntigravityStore.Summary]()
-        for index in family.indices {
-            var row = family[index].0
-            var item = cache[row.id] ?? Cached(store, id: row.id)
+        func disagreementKey(_ id: String) -> String { "\(index):\(id)" }
+        for rowIndex in family.indices {
+            var row = family[rowIndex].0
+            var item = source.cache[row.id] ?? Cached(store, id: row.id)
             let stamps = item.databaseStamps(io.files)
             if let db = stamps[0], db.isRegularFile { row.updated = max(row.updated, db.modified) }
-            family[index].0 = row
+            family[rowIndex].0 = row
             let filesChanged = item.stamps != stamps
             let changed = row != item.summary || filesChanged
-            if changed || item.retryTrajectory || rechecking.contains(row.id) {
+            if changed || item.retryTrajectory || rechecking.contains(disagreementKey(row.id)) {
                 item.retryTrajectory = false
                 let trajectory: AntigravityStore.Trajectory?
                 do { trajectory = try store.trajectory(row) }
                 catch {
+                    let failure = error as? AntigravityStore.Failure
+                    if failure == .retrySoon, allowRetrySoon {
+                        retryFiles = true
+                        dirty = true
+                        return nil
+                    }
                     trajectory = nil
-                    item.retryTrajectory = error as? AntigravityStore.Failure == .unavailable || error as? AntigravityStore.Failure == .retrySoon
+                    item.retryTrajectory = failure == .unavailable || failure == .retrySoon
                     if item.retryTrajectory { retryFiles = true }
                 }
                 let replaced = item.trajectory?.id != trajectory?.id ||
@@ -265,7 +447,7 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             // planner is written. Historical completed planners need no API poll.
             let lacksEnding = item.trajectory?.last.map { $0.status != 6 && !($0.type == 15 && $0.status == 3) } ?? false
             let settled = item.trajectory?.tail.last { $0.type == 15 && AntigravityProjection.Status(database: $0.status)?.settled == true }
-            let needsFinalCall = watermark.map { row.updated > $0 } == true &&
+            let needsFinalCall = source.watermark.map { row.updated > $0 } == true &&
                 settled.map { $0.index != item.metadata.fetchedPlanner } == true
             if needsFinalCall || row.running || row.background || open || lacksEnding || item.metadata.runState == .running ||
                 item.needsInspection || item.metadata.conflictingState {
@@ -280,12 +462,12 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             return a == b ? lhs.updated > rhs.updated : a < b
         }
         let selected = Set(hot.prefix(16).map(\.id))
-        let prior = Dictionary(uniqueKeysWithValues: (previous?.activities ?? []).map { ($0.threadID ?? $0.id, $0) })
+        let prior = Dictionary(uniqueKeysWithValues: source.previousActivities.map { ($0.threadID ?? $0.id, $0) })
         var childEnd: [String: Date] = [:], unconfirmedParents = Set<String>()
-        var value = HarnessActivity(status: .ready)
-        var progressToolAt = lastProgressToolAt
-        let scope = CompletionDismissalStore.digest(["antigravity-home", store.home.standardizedFileURL.path])
-        value.scope = scope
+        var activities: [SessionActivity] = []
+        var requests: [PendingAttentionRequest] = []
+        var missed: MissedProgressConversation?
+        var progressToolAt = source.lastProgressToolAt
         for (row, parents) in family {
             guard var item = next[row.id] else { continue }
             if selected.contains(row.id) { watched += [item.db, item.wal, item.log] }
@@ -301,13 +483,13 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
                 item.metadata.catalog = await client.modelCatalog(for: id, session: session)
                 guard current == generation else { return nil }
             }
-            if item.metadata.conflictingState { disagreements.insert(row.id) }
+            if item.metadata.conflictingState { disagreements.insert(disagreementKey(row.id)) }
             if item.metadata.conflictingFamily { next[row.id] = item; continue }
             let result = AntigravityProjection.project(row, trajectory: item.trajectory, transcript: item.transcript, live: item.metadata,
                 dependent: activeParents.contains(row.id), unconfirmedDependent: unconfirmedParents.contains(row.id),
-                watermark: item.gap ?? watermark, turnCache: &item.turn, witnessed: item.witnessed, previous: prior[row.id],
-                dependentEnded: childEnd[row.id], scope: scope)
-            if result.needsRecheck { disagreements.insert(row.id) }
+                watermark: item.gap ?? source.watermark, turnCache: &item.turn, witnessed: item.witnessed, previous: prior[row.id],
+                dependentEnded: childEnd[row.id], scope: source.scope)
+            if result.needsRecheck { disagreements.insert(disagreementKey(row.id)) }
             if [.running, .waitingForInput].contains(result.activity.phase) {
                 activeParents.formUnion(parents); item.witnessed = result.activity.turnID
             } else if result.activity.phase == .unknown {
@@ -317,13 +499,13 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
                 for parent in parents { childEnd[parent] = max(childEnd[parent] ?? ended, ended) }
             }
             if let miss = item.progressToolHistory.observe(row, trajectory: item.trajectory, transcript: item.transcript, live: item.metadata),
-               miss.firstInputAt > (value.missedProgressConversation?.firstInputAt ?? .distantPast) {
-                value.missedProgressConversation = miss
+               miss.firstInputAt > (missed?.firstInputAt ?? .distantPast) {
+                missed = miss
             }
             if let at = item.progressToolHistory.lastProgressToolAt { progressToolAt = max(progressToolAt ?? .distantPast, at) }
             next[row.id] = item
-            value.activities.append(result.activity)
-            if let request = result.request { value.requests.append(request) }
+            activities.append(result.activity)
+            if let request = result.request { requests.append(request) }
         }
         if let session {
             guard await client.isCurrent(session, checkDirectory: true) else { if current == generation { dirty = true }; return nil }
@@ -334,19 +516,13 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
         if summaryFiles.map({ io.files.metadata($0) }) != summaryStamps, (try? store.summaries(includeDatabaseDates: false)) != rows {
             dirty = true; return nil
         }
-        guard !dirty, disagreements.isEmpty || !rechecking.isEmpty else { return nil }
-        let visible = Set(value.activities.compactMap(\.threadID))
+        let visible = Set(activities.compactMap(\.threadID))
         let orphans = Set(family.compactMap { row, parents in parents.contains(where: { !visible.contains($0) }) ? row.id : nil })
-        value.activities.removeAll { $0.threadID.map(orphans.contains) == true }
-        value.requests.removeAll { orphans.contains($0.threadID) }
-        lastProgressToolAt = progressToolAt
-        if value.requestsProgressApproval || (value.missedProgressConversation?.firstInputAt ?? .distantPast) <= (progressToolAt ?? .distantPast) {
-            value.missedProgressConversation = nil
-        }
-        summaryCache = (summaryStamps, rows)
-        cache = next; urls = watched; watcher?.update(urls, interval: policy.interval)
-        if watermark == nil { watermark = io.now() }
-        return value
+        activities.removeAll { $0.threadID.map(orphans.contains) == true }
+        requests.removeAll { orphans.contains($0.threadID) }
+        return SourcePass(status: .ready, activities: activities, requests: requests, missedProgressConversation: missed,
+                          lastProgressToolAt: progressToolAt, watched: watched, summaryCache: (summaryStamps, rows),
+                          cache: next, clearWatermark: false, markWatermark: true)
     }
 
     private func enrich(_ live: inout AntigravityProjection.Enrichment, row: AntigravityStore.Summary,
@@ -368,11 +544,18 @@ actor AntigravityMonitor: LocalHarnessMonitor, LocalHarnessQuotaSource {
             let data = try await client.call(.steps(id, offset: offset), generation: session)
             live.conflictingState = true
             var steps = try AntigravityProjection.typedSteps(data, offset: offset, anchor: trajectory.anchor?.index, cascade: row.id, trajectory: trajectory.id)
-            guard steps.count == trajectory.tail.count else { return }
-            for index in steps.indices {
+            guard steps.count >= trajectory.tail.count else { return }
+            for index in trajectory.tail.indices {
                 let local = trajectory.tail[index]
                 guard steps[index].index == local.index, steps[index].type == local.type else { return }
                 if steps[index].status == nil { steps[index].status = AntigravityProjection.Status(database: local.status) }
+            }
+            if steps.count > trajectory.tail.count {
+                // `agy` CLI may execute new steps in memory before flushing them to SQLite WAL.
+                // Accept ahead-of-WAL steps only while the same turn is confirmed running.
+                let ahead = steps[trajectory.tail.count...]
+                guard live.runState == .running,
+                      ahead.allSatisfy({ $0.type != 14 && $0.type != 101 }) else { return }
             }
             live.steps = Dictionary(uniqueKeysWithValues: steps.map { ($0.index, $0) })
             live.conflictingState = false

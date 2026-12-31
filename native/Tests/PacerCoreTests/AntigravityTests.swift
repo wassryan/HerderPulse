@@ -70,11 +70,15 @@ private final class FakeHost: AntigravityLocalHost, @unchecked Sendable {
     private var started = 1
     private var verifications = 0
     private var status: Int?
+    private var livePIDs: Set<Int32> = [42]
+    private var ownedByPID: [Int32: Set<String>] = [:]
     var verificationCount: Int { lock.withLock { verifications } }
     func restart() { lock.withLock { started += 1 } }
     func reject(_ code: Int?) { lock.withLock { status = code; refused = false } }
+    func setOwned(_ conversations: Set<String>, for pid: Int32) { lock.withLock { livePIDs.insert(pid); ownedByPID[pid] = conversations } }
     func hubChangeTime(_ hub: URL) -> UInt64? { 1 }
-    func processIdentity(pid: Int32) -> String? { lock.withLock { pid == 42 ? String(started) : nil } }
+    func processIdentity(pid: Int32) -> String? { lock.withLock { livePIDs.contains(pid) ? "\(pid):\(started)" : nil } }
+    func ownedConversations(pid: Int32, home: URL) -> Set<String> { lock.withLock { ownedByPID[pid] ?? [] } }
     func serverIdentity(hub: URL, pid: Int32, httpPort: UInt16) -> String? {
         lock.withLock { verifications += 1 }
         return processIdentity(pid: pid)
@@ -123,18 +127,22 @@ private final class FakeHost: AntigravityLocalHost, @unchecked Sendable {
 }
 
 private final class Fixture {
-    let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-    let host = FakeHost()
+    let home: URL
+    let host: FakeHost
     let files = TestFileSystem()
+    private let ownsHome: Bool
     private var connections: [String: OpaquePointer] = [:]
     struct NoEvents: ActivityFileEvents {
         func watch(_ url: URL, isDirectory: Bool, changed: @escaping @Sendable (ActivityFileEvent) -> Void) -> (any ActivityFileWatch)? { nil }
     }
     var io: LocalHarnessIO { .init(files: files, events: NoEvents(), antigravity: host, now: { epoch }) }
     var store: AntigravityStore { .init(home: home, files: files) }
-    init() throws {
+    init(home: URL? = nil, host: FakeHost = FakeHost(), createHub: Bool = true) throws {
+        self.home = home ?? FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        self.ownsHome = home == nil
+        self.host = host
         for directory in ["daemon", "conversations"] {
-            try FileManager.default.createDirectory(at: home.appendingPathComponent(directory), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: self.home.appendingPathComponent(directory), withIntermediateDirectories: true)
         }
         try sql("""
             PRAGMA journal_mode=WAL;
@@ -142,11 +150,11 @@ private final class Fixture {
                 status TEXT, parent_conversation_id TEXT, nesting_depth INTEGER, last_user_input_time TEXT,
                 not_fully_idle INTEGER, last_user_input_step_index INTEGER, preview TEXT, raw_summary BLOB)
             """)
-        try hub()
+        if createHub { try hub() }
     }
     deinit {
         closeDatabases()
-        try? FileManager.default.removeItem(at: home)
+        if ownsHome { try? FileManager.default.removeItem(at: home) }
     }
     func closeDatabases() {
         for db in connections.values { sqlite3_close(db) }
@@ -180,8 +188,8 @@ private final class Fixture {
             }
         }
     }
-    @discardableResult func hub(_ port: Int = 34001, pid: Int = 42, token: String = "synthetic-token") throws -> URL {
-        let file = home.appendingPathComponent("daemon/hub_\(port).json")
+    @discardableResult func hub(_ port: Int = 34001, pid: Int = 42, token: String = "synthetic-token", prefix: String = "hub_") throws -> URL {
+        let file = home.appendingPathComponent("daemon/\(prefix)\(port).json")
         try JSONSerialization.data(withJSONObject: ["httpPort": port, "pid": pid, "csrfToken": token]).write(to: file, options: .atomic)
         return file
     }
@@ -1648,5 +1656,127 @@ extension AntigravityTests {
         }
         let oversized = Data(repeating: 32, count: AntigravityAppSettings.maximumBytes + 1)
         XCTAssertNil(AntigravityAppSettings.keepsRunning(oversized, platformDefault: false))
+    }
+
+    func testCLIDaemonHubDiscoveryAcceptsCliPrefix() async throws {
+        XCTAssertEqual(AntigravityLocalClient.hubPort(for: "hub_34001.json"), 34001)
+        XCTAssertEqual(AntigravityLocalClient.hubPort(for: "cli_50718.json"), 50718)
+        XCTAssertNil(AntigravityLocalClient.hubPort(for: "cli_0.json"))
+        XCTAssertNil(AntigravityLocalClient.hubPort(for: "cli_050718.json"))
+        XCTAssertNil(AntigravityLocalClient.hubPort(for: "other_50718.json"))
+
+        let f = try Fixture(createHub: false)
+        let client = AntigravityLocalClient(home: f.home, io: f.io)
+        _ = try f.hub(50719, pid: 99, prefix: "cli_")
+        _ = try f.hub(50718, pid: 42, token: "cli-token", prefix: "cli_")
+        let discovered = await client.discover(), generation = try XCTUnwrap(discovered)
+        _ = try await client.call(.list, generation: generation)
+        let request = try XCTUnwrap(f.host.requests.last)
+        XCTAssertEqual(request.port, 50718)
+        XCTAssertEqual(request.headers["x-antigravity-csrf-token"], "cli-token")
+    }
+
+    func testSiblingCLIDataFolderSurfacesTasksAndQuotaAlongsideDesktop() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let desktopHome = root.appendingPathComponent(".gemini/antigravity", isDirectory: true)
+        let cliHome = root.appendingPathComponent(".gemini/antigravity-cli", isDirectory: true)
+        let host = FakeHost()
+        let cli = try Fixture(home: cliHome, host: host, createHub: false)
+        _ = try cli.hub(50718, pid: 42, token: "cli-token", prefix: "cli_")
+        try cli.write([input, Step("RUN_COMMAND", "WAITING", 2, "permission")], state: "RUNNING", at: 3, id: rootID)
+
+        actor QuotaSignal {
+            var count = 0
+            var hasFactory = false
+            func set(_ factory: LocalQuotaFactory?) { count += 1; hasFactory = factory != nil }
+        }
+        let quota = QuotaSignal(), updates = Updates()
+        let monitor = AntigravityMonitor(io: cli.io)
+        await monitor.observeQuota { await quota.set($0) }
+        await monitor.start(home: desktopHome, policy: .collapsed) { await updates.receive($0) }
+
+        var snapshot = await updates.last
+        XCTAssertEqual(snapshot.status, .ready)
+        XCTAssertEqual(snapshot.activities.map(\.threadID), [rootID])
+        XCTAssertEqual(snapshot.activities.first?.phase, .waitingForInput)
+        XCTAssertEqual(snapshot.requests.first?.kind, .approval)
+        let cliQuota = await quota.hasFactory
+        XCTAssertTrue(cliQuota)
+
+        // When Desktop is also active, tasks from both folders are merged and Desktop takes quota priority.
+        let desktop = try Fixture(home: desktopHome, host: host, createHub: false)
+        _ = try desktop.hub(34001, pid: 42, token: "desktop-token")
+        try desktop.write([input, Step("PLANNER_RESPONSE", "GENERATING", 4)], state: "RUNNING", at: 5, id: childID)
+        await monitor.refresh()
+        snapshot = await updates.last
+        XCTAssertEqual(snapshot.status, .ready)
+        XCTAssertEqual(Set(snapshot.activities.compactMap(\.threadID)), [rootID, childID])
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == childID }?.stage, .thinking)
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == rootID }?.phase, .waitingForInput)
+        let quotaSwitches = await quota.count
+        XCTAssertEqual(quotaSwitches, 2)
+        await monitor.stop()
+    }
+
+    func testEmptySummaryStatusProjectsSettledConversationAsCompleted() async throws {
+        let f = try Fixture(), m = try f.monitor(), updates = Updates()
+        try f.write([Step("USER_INPUT", "DONE", -20), Step("PLANNER_RESPONSE", "DONE", -18)], state: "IDLE", at: -14, id: childID)
+        try f.sql("UPDATE conversation_summaries SET status='' WHERE conversation_id='\(childID)'")
+        try f.write([input, Step("PLANNER_RESPONSE", "GENERATING", 2)], state: "RUNNING", at: 3, id: rootID)
+        let summaries = try f.store.summaries()
+        XCTAssertEqual(summaries.first?.id, rootID, "Running rows must sort ahead of empty-status historical rows")
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        let snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == childID }?.phase, .completed)
+        XCTAssertEqual(snapshot.activities.first { $0.threadID == rootID }?.phase, .running)
+        await m.stop()
+    }
+
+    func testAheadOfWALRPCStepsKeepRunningTurnVisibleWithoutUnknown() async throws {
+        let f = try Fixture(), m = try f.monitor(), updates = Updates()
+        try f.write([input, planner], state: "RUNNING", at: 4)
+        f.host.install("RUNNING", steps: [input, planner, Step("RUN_COMMAND", "RUNNING", 5)], id: rootID, parent: nil)
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        var snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first?.phase, .running)
+        XCTAssertEqual(snapshot.activities.first?.stage, .tool)
+
+        f.host.install("RUNNING", steps: [input, planner, Step("RUN_COMMAND", "WAITING", 5, "permission")], id: rootID, parent: nil)
+        await m.refresh()
+        snapshot = await updates.last
+        XCTAssertEqual(snapshot.activities.first?.phase, .waitingForInput)
+        XCTAssertEqual(snapshot.requests.first?.kind, .approval)
+        await m.stop()
+    }
+
+    func testMultipleCLIDaemonsRoutePerConversationAndKeepIdleBackgroundOpenStepRunning() async throws {
+        let f = try Fixture(createHub: false), m = try f.monitor(), updates = Updates()
+        _ = try f.hub(50718, pid: 42, token: "cli-a", prefix: "cli_")
+        _ = try f.hub(62591, pid: 43, token: "cli-b", prefix: "cli_")
+        f.host.setOwned([rootID], for: 42)
+        f.host.setOwned([childID], for: 43)
+
+        try f.write([input, Step("RUN_COMMAND", "RUNNING", 3)], state: "RUNNING", at: 3, id: rootID)
+        // Background task still running (step 1 RUNNING) after planner ended (step 2 DONE) with summary IDLE + not_fully_idle=1.
+        try f.write([input, Step("GENERIC", "RUNNING", 4), planner], state: "IDLE", at: 5, id: childID, hold: true)
+
+        await m.start(home: f.home, policy: .collapsed) { await updates.receive($0) }
+        let snapshot = await updates.last
+        let first = try XCTUnwrap(snapshot.activities.first { $0.threadID == rootID })
+        let second = try XCTUnwrap(snapshot.activities.first { $0.threadID == childID })
+        XCTAssertEqual(first.phase, .running)
+        XCTAssertEqual(first.stage, .tool)
+        XCTAssertEqual(second.phase, .running)
+        XCTAssertEqual(second.stage, .tool)
+        XCTAssertEqual(second.currentBackgroundWait?.kinds, ["background"])
+
+        let rootCalls = f.host.requests.filter { String(decoding: $0.body, as: UTF8.self).contains(rootID) }
+        let childCalls = f.host.requests.filter { String(decoding: $0.body, as: UTF8.self).contains(childID) }
+        XCTAssertFalse(rootCalls.isEmpty)
+        XCTAssertFalse(childCalls.isEmpty)
+        XCTAssertTrue(rootCalls.allSatisfy { $0.port == 50718 })
+        XCTAssertTrue(childCalls.allSatisfy { $0.port == 62591 })
+        await m.stop()
     }
 }
